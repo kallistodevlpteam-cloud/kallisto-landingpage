@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kallisto Local Host Directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: #FCFBF8;
+      color: #131312;
+      font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      max-width: 680px;
+      width: 100%;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    p.sub {
+      color: #67645D;
+      font-size: 15px;
+      margin-top: 0;
+      margin-bottom: 32px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1.5px solid #ECE9E2;
+      border-radius: 16px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover {
+      border-color: #7B5BE6;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    }
+    .card.primary {
+      border-color: #7B5BE6;
+      background: #FDFCFD;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+    .badge-partner { background: #DDD3F8; color: #7B5BE6; }
+    .badge-admin { background: #EAF1FD; color: #2668E8; }
+    .badge-app { background: #E2F2EA; color: #1E9E67; }
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 6px 0;
+    }
+    .card-desc {
+      font-size: 13.5px;
+      color: #67645D;
+      margin: 0;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Kallisto Local Applications</h1>
+    <p class="sub">Select an application to launch locally on port 8000.</p>
+
+    <div class="grid">
+      <a class="card primary" href="./Kallisto%20Partners.dc.html">
+        <div>
+          <span class="badge badge-partner">Partner App</span>
+          <h2 class="card-title">Kallisto Partners</h2>
+          <p class="card-desc">Partner portal and virtual office design brief for partner workspace integrations.</p>
+        </div>
+      </a>
+
+      <a class="card" href="./Kallisto%20Admin.dc.html">
+        <div>
+          <span class="badge badge-admin">Admin Panel</span>
+          <h2 class="card-title">Kallisto Admin</h2>
+          <p class="card-desc">Content management system for pages, blog posts, and site settings.</p>
+        </div>
+      </a>
+
+      <a class="card" href="./Kallisto%20Landing.dc.html">
+        <div>
+          <span class="badge badge-app">Website</span>
+          <h2 class="card-title">Kallisto Landing</h2>
+          <p class="card-desc">Public website and virtual office preview showcase.</p>
+        </div>
+      </a>
+
+      <a class="card" href="./Kallisto%20Franchise.dc.html">
+        <div>
+          <span class="badge badge-app">Franchise</span>
+          <h2 class="card-title">Kallisto Franchise</h2>
+          <p class="card-desc">Franchise hub and workspace commercial application.</p>
+        </div>
+      </a>
+
+      <a class="card" href="./Kallisto%20Onboarding.dc.html">
+        <div>
+          <span class="badge badge-app">Onboarding</span>
+          <h2 class="card-title">Kallisto Onboarding</h2>
+          <p class="card-desc">User onboarding flow and setup wizard.</p>
+        </div>
+      </a>
+
+      <a class="card" href="./Kallisto%20Waitlist.dc.html">
+        <div>
+          <span class="badge badge-app">Waitlist</span>
+          <h2 class="card-title">Kallisto Waitlist</h2>
+          <p class="card-desc">Early access waitlist sign-up application.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..800;1,400..700&family=Caveat:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#F4F3EF;color:#131312;font-family:'Hanken Grotesk',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;
+    --blue:#2668E8; --ink:#131312; --muted:#67645D; --soft:#8F8C84; --line:#ECE9E2; --panel:#F6F5F0; --card:#F7F6F2;
+    --mint:#1E9E67; --mint-pale:#D6EDE0; --red:#CC4433; --purple:#7B5BE6;}
+  a{color:inherit;text-decoration:none}
+  a:hover{color:var(--blue)}
+  ::selection{background:rgba(38,104,232,.15)}
+  input{font-family:'Hanken Grotesk',system-ui,sans-serif}
+  input::placeholder{color:#A5A29A}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+  @keyframes kDrift{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+  @media (max-width:919px){[data-dt]{display:none !important}}
+  @media (min-width:920px){[data-mb]{display:none !important}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;flex-direction:column">
+  <!-- Top bar -->
+  <div style="display: {{ authDisplay }};align-items:center;justify-content:space-between;padding:22px 28px">
+    <a href="Kallisto Landing.dc.html" aria-label="Kallisto home" style="display:none">
+      <svg viewBox="373 417 1155 293" style="height:16px;width:auto;display:block" fill="currentColor" role="img" aria-label="Kallisto"><rect x="816.87" y="417.35" width="54" height="288" rx="10" ry="10"></rect><rect x="897.87" y="417.45" width="54" height="288" rx="10" ry="10"></rect><rect x="978.87" y="507.29" width="54" height="198.05" rx="10" ry="10"></rect><path d="M1295.62,544.33v87.32c0,15.84,12.84,28.68,28.68,28.68h6.3c5.52,0,10,4.48,10,10v25c0,5.52-4.48,10-10,10h-14.98c-40.87,0-74-33.13-74-74v-87c0-5.52-4.48-10-10-10h-7.02c-5.52,0-10-4.48-10-10v-25c0-5.52,4.48-10,10-10h7.02c5.52,0,10-4.48,10-10v-25c0-5.52,4.48-10,10-10h34c5.52,0,10,4.48,10,10v25c0,5.52,4.48,10,10,10h24.98c5.52,0,10,4.48,10,10v25c0,5.52-4.48,10-10,10h-24.98c-5.52,0-10,4.48-10,10Z"></path><rect x="978.87" y="444.29" width="54" height="54" rx="10" ry="10"></rect><path d="M488.05,602.4l50.8,88c3.85,6.67-.96,15-8.66,15h-39.27c-3.57,0-6.87-1.91-8.66-5l-56.58-98c-1.79-3.09-1.79-6.91,0-10l56.58-98c1.79-3.09,5.09-5,8.66-5h39.27c7.7,0,12.51,8.33,8.66,15l-50.8,88c-1.79,3.09-1.79,6.91,0,10Z"></path><rect x="373.3" y="417.33" width="54" height="288" rx="10" ry="10"></rect><path d="M668.16,499.83l-108.31,187.63c-4.59,7.94,1.15,17.87,10.32,17.87h216.77c9.17,0,14.91-9.93,10.32-17.87l-108.31-187.63c-4.62-8-16.17-8-20.79,0Z"></path><path d="M1209.52,647.02c0,20.02-5.28,34.74-15.87,44.17-1.23,1.1-2.54,2.13-3.93,3.09-10.12,7.07-24.56,10.75-43.3,11.05h-72.7c-5.52,0-10-4.48-10-10v-25c0-5.52,4.48-10,10-10h58.19c14.01,0,21.01-4.02,21.01-11.16v-2.15c0-6.29-6.14-12.72-18.44-19.29l-4.28-2.54h-.01s-36.87-20.49-36.87-20.49c-14.58-7.43-25.3-15.44-32.16-24.01-6.86-8.58-10.29-19.58-10.29-33.02,0-20.02,5.28-34.74,15.86-44.17,10.58-9.44,27.16-14.16,49.75-14.16h70.24c5.52,0,10,4.47,10,10v25c0,5.52-4.48,10-10.01,10h-10.84s-47.35-.01-47.35-.01c-14.01,0-21.05,4.05-21.05,11.19v2.15c0,6.29,6.14,12.72,18.44,19.29l4.28,2.54h.01s36.87,20.49,36.87,20.49c14.58,7.43,25.3,15.44,32.16,24.01,6.86,8.58,10.29,19.58,10.29,33.02Z"></path><path d="M1358.6,558.86v76.96c0,40.87,33.13,74,74,74h20.75c40.87,0,74-33.13,74-74v-76.96c0-40.87-33.13-74.02-74-74.02h-20.75c-40.87,0-74,33.16-74,74.02ZM1444.35,662.84h-2.75c-14.85,0-27-12.15-27-27v-77.04c0-14.85,12.15-27,27-27h2.75c14.85,0,27,12.15,27,27v77.04c0,14.85-12.15,27-27,27Z"></path></svg>
+      <span style="font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--soft);border-left:1px solid var(--line);padding-left:10px">VIRTUAL OFFICE</span>
+    </a>
+    <a href="Kallisto Landing.dc.html" style="display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.45) 50%, rgba(255,255,255,.22) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;border:1px solid transparent;box-shadow:0 3px 6px rgba(0,0,0,.03), 1px 10px 10px rgba(0,0,0,.03), inset 0 2px 3px rgba(255,255,255,.9);border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:650;color:#383A48;transition:background .2s ease" style-hover="background:linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.7) 50%, rgba(255,255,255,.45) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;color:#383A48">← Back to Home</a>
+  </div>
+
+  <!-- Canvas -->
+  <div style="flex:1;display: {{ authDisplay }};padding:0 16px 16px">
+    <div style="flex:1;display:flex;min-height:620px">
+
+      <!-- Centered form column -->
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px 28px 96px">
+        <div style="width:min(352px,100%)">
+          <div aria-hidden="true" style="margin-bottom:18px">
+            <svg viewBox="373 417 1155 293" style="height:20px;width:auto;display:block;color:var(--ink)" fill="currentColor" role="img" aria-label="Kallisto"><rect x="816.87" y="417.35" width="54" height="288" rx="10" ry="10"></rect><rect x="897.87" y="417.45" width="54" height="288" rx="10" ry="10"></rect><rect x="978.87" y="507.29" width="54" height="198.05" rx="10" ry="10"></rect><path d="M1295.62,544.33v87.32c0,15.84,12.84,28.68,28.68,28.68h6.3c5.52,0,10,4.48,10,10v25c0,5.52-4.48,10-10,10h-14.98c-40.87,0-74-33.13-74-74v-87c0-5.52-4.48-10-10-10h-7.02c-5.52,0-10-4.48-10-10v-25c0-5.52,4.48-10,10-10h7.02c5.52,0,10-4.48,10-10v-25c0-5.52,4.48-10,10-10h34c5.52,0,10,4.48,10,10v25c0,5.52,4.48,10,10,10h24.98c5.52,0,10,4.48,10,10v25c0,5.52-4.48,10-10,10h-24.98c-5.52,0-10,4.48-10,10Z"></path><rect x="978.87" y="444.29" width="54" height="54" rx="10" ry="10"></rect><path d="M488.05,602.4l50.8,88c3.85,6.67-.96,15-8.66,15h-39.27c-3.57,0-6.87-1.91-8.66-5l-56.58-98c-1.79-3.09-1.79-6.91,0-10l56.58-98c1.79-3.09,5.09-5,8.66-5h39.27c7.7,0,12.51,8.33,8.66,15l-50.8,88c-1.79,3.09-1.79,6.91,0,10Z"></path><rect x="373.3" y="417.33" width="54" height="288" rx="10" ry="10"></rect><path d="M668.16,499.83l-108.31,187.63c-4.59,7.94,1.15,17.87,10.32,17.87h216.77c9.17,0,14.91-9.93,10.32-17.87l-108.31-187.63c-4.62-8-16.17-8-20.79,0Z"></path><path d="M1209.52,647.02c0,20.02-5.28,34.74-15.87,44.17-1.23,1.1-2.54,2.13-3.93,3.09-10.12,7.07-24.56,10.75-43.3,11.05h-72.7c-5.52,0-10-4.48-10-10v-25c0-5.52,4.48-10,10-10h58.19c14.01,0,21.01-4.02,21.01-11.16v-2.15c0-6.29-6.14-12.72-18.44-19.29l-4.28-2.54h-.01s-36.87-20.49-36.87-20.49c-14.58-7.43-25.3-15.44-32.16-24.01-6.86-8.58-10.29-19.58-10.29-33.02,0-20.02,5.28-34.74,15.86-44.17,10.58-9.44,27.16-14.16,49.75-14.16h70.24c5.52,0,10,4.47,10,10v25c0,5.52-4.48,10-10.01,10h-10.84s-47.35-.01-47.35-.01c-14.01,0-21.05,4.05-21.05,11.19v2.15c0,6.29,6.14,12.72,18.44,19.29l4.28,2.54h.01s36.87,20.49,36.87,20.49c14.58,7.43,25.3,15.44,32.16,24.01,6.86,8.58,10.29,19.58,10.29,33.02Z"></path><path d="M1358.6,558.86v76.96c0,40.87,33.13,74,74,74h20.75c40.87,0,74-33.13,74-74v-76.96c0-40.87-33.13-74.02-74-74.02h-20.75c-40.87,0-74,33.16-74,74.02ZM1444.35,662.84h-2.75c-14.85,0-27-12.15-27-27v-77.04c0-14.85,12.15-27,27-27h2.75c14.85,0,27,12.15,27,27v77.04c0,14.85-12.15,27-27,27Z"></path></svg>
+          </div>
+
+          <!-- LOGIN -->
+          <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+            <div data-screen-label="Login">
+              <h1 style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.015em;color:var(--ink)">Welcome back</h1>
+              <p style="margin:10px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)">Continue to your Virtual Office and manage your practice.</p>
+              <div style="margin-top:24px"></div>
+              <input id="k-email" type="email" aria-label="Email address" value="{{ email }}" onInput="{{ setEmail }}" onKeyDown="{{ emailKey }}" placeholder="Email address" style="width:100%;box-sizing:border-box;border:1px solid #DCE3EC;border-radius:10px;padding:11px 13px;font-size:13.5px;color:var(--ink);background:#F7F9FC;outline:none;transition:border-color .15s ease, background .15s ease" style-hover="background:#F3F6FA;border-color:#C9D3E0" style-focus="border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,0.10)">
+              <sc-if value="{{ emailError }}" hint-placeholder-val="{{ false }}"><div style="margin-top:7px;font-size:12px;color:var(--red)">{{ emailError }}</div></sc-if>
+              <button onClick="{{ sendCode }}" style="margin-top:14px;width:100%;background:var(--ink);color:#FFFFFF;border:none;border-radius:999px;padding:12px;font-size:13.5px;font-weight:650;cursor:pointer;font-family:inherit;transition:background .2s ease;opacity: {{ ctaOpacity }}" style-hover="background:#33312B" style-focus="outline:2px solid var(--blue);outline-offset:2px">{{ ctaLabel }}</button>
+              <p style="margin:16px 0 0;font-size:11px;line-height:1.5;color:var(--soft)">We’ll send a one-time code to your email. No password needed.</p>
+              <p style="margin:22px 0 0;font-size:12.5px;color:var(--muted)">New to Kallisto? <a href="#signup" onClick="{{ goSignup }}" style="color:var(--blue);font-weight:650">Create your Virtual Office</a></p>
+            </div>
+          </sc-if>
+
+          <!-- SIGNUP -->
+          <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+            <div data-screen-label="Sign up">
+              <h1 style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.015em;color:var(--ink)">Create your Virtual Office</h1>
+              <p style="margin:10px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)">Set up your professional identity and start building a verified digital office for your practice.</p>
+              <div style="margin-top:24px"></div>
+              <input id="k-email2" type="email" aria-label="Email address" value="{{ email }}" onInput="{{ setEmail }}" onKeyDown="{{ emailKey }}" placeholder="Email address" style="width:100%;box-sizing:border-box;border:1px solid #DCE3EC;border-radius:10px;padding:11px 13px;font-size:13.5px;color:var(--ink);background:#F7F9FC;outline:none;transition:border-color .15s ease, background .15s ease" style-hover="background:#F3F6FA;border-color:#C9D3E0" style-focus="border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,0.10)">
+              <sc-if value="{{ emailError }}" hint-placeholder-val="{{ false }}"><div style="margin-top:7px;font-size:12px;color:var(--red)">{{ emailError }}</div></sc-if>
+              <button onClick="{{ sendCode }}" style="margin-top:14px;width:100%;background:var(--ink);color:#FFFFFF;border:none;border-radius:999px;padding:12px;font-size:13.5px;font-weight:650;cursor:pointer;font-family:inherit;transition:background .2s ease;opacity: {{ ctaOpacity }}" style-hover="background:#33312B" style-focus="outline:2px solid var(--blue);outline-offset:2px">{{ ctaLabel }}</button>
+              <p style="margin:16px 0 0;font-size:11px;line-height:1.5;color:var(--soft)">By continuing you agree to Kallisto’s Terms and acknowledge the Privacy Policy.</p>
+              <p style="margin:22px 0 0;font-size:12.5px;color:var(--muted)">Already have a Virtual Office? <a href="#login" onClick="{{ goLogin }}" style="color:var(--blue);font-weight:650">Log in</a></p>
+            </div>
+          </sc-if>
+
+          <!-- OTP -->
+          <sc-if value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
+            <div data-screen-label="OTP verification">
+              <h1 style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.015em;color:var(--ink)">Check your email</h1>
+              <p style="margin:10px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)">We sent a 6-digit code to <strong style="color:var(--ink);font-weight:650">{{ email }}</strong></p>
+              <div style="margin-top:24px;display:flex;gap:8px">
+                <sc-for list="{{ otpBoxes }}" as="b" hint-placeholder-count="6">
+                  <input data-otp-idx="{{ b.i }}" inputMode="numeric" maxLength="1" value="{{ b.v }}" onInput="{{ b.set }}" onKeyDown="{{ b.key }}" aria-label="{{ b.label }}" style="width:44px;height:52px;box-sizing:border-box;text-align:center;font-size:20px;font-weight:650;color:var(--ink);background:#F7F9FC;border:1.5px solid {{ b.border }};border-radius:10px;outline:none;transition:border-color .15s ease" style-focus="border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,0.10)" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(38,104,232,.12)">
+                </sc-for>
+              </div>
+              <sc-if value="{{ otpError }}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;font-size:12.5px;font-weight:600;color:var(--red)">{{ otpError }}</div></sc-if>
+              <sc-if value="{{ otpExpired }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:14px;background:#FBF1EF;border:1px solid #F0D9D4;border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--red)">This code has expired. <button onClick="{{ resend }}" style="border:none;background:transparent;color:var(--red);font-weight:700;cursor:pointer;font-family:inherit;font-size:12.5px;text-decoration:underline;padding:0">Send a new code</button></div>
+              </sc-if>
+              <button onClick="{{ verify }}" style="margin-top:18px;width:100%;background:var(--ink);color:#FFFFFF;border:none;border-radius:999px;padding:12px;font-size:13.5px;font-weight:650;cursor:pointer;font-family:inherit;transition:background .2s ease;opacity: {{ verifyOpacity }}" style-hover="background:#33312B">Verify and continue</button>
+              <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center">
+                <span style="font-size:12px;color:var(--soft)">{{ timerLabel }}</span>
+                <button onClick="{{ resend }}" style="border:none;background:transparent;color:var(--blue);font-weight:650;font-size:12.5px;cursor:pointer;font-family:inherit;padding:0">Resend code</button>
+              </div>
+              <div style="margin-top:22px;display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px dashed #DDDAD2;border-radius:999px;padding:6px 12px;font-size:11px;color:var(--muted)"><span style="width:6px;height:6px;background:var(--purple);border-radius:999px;display:inline-block"></span>Prototype: your code is <strong style="font-weight:700;color:var(--ink)">{{ demoCode }}</strong></div>
+              <p style="margin:18px 0 0;font-size:12.5px;color:var(--muted)"><button onClick="{{ backToEmail }}" style="border:none;background:transparent;color:var(--muted);cursor:pointer;font-family:inherit;font-size:12.5px;padding:0" style-hover="color:var(--blue)">← Use a different email</button></p>
+            </div>
+          </sc-if>
+
+          <!-- WELCOME / IDENTITY -->
+          <sc-if value="{{ isWelcome }}" hint-placeholder-val="{{ false }}">
+            <div data-screen-label="Onboarding welcome">
+              <div style="display:inline-flex;align-items:center;gap:7px;background:var(--mint-pale);color:var(--mint);border-radius:999px;padding:4px 11px;font-size:11px;font-weight:700"><svg viewBox="0 0 12 12" style="width:9px;height:9px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Email verified</div>
+              <h1 style="margin:14px 0 0;font-size:20px;font-weight:700;letter-spacing:-0.015em;color:var(--ink)">Let’s build your Virtual Office</h1>
+              <p style="margin:10px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)">About five minutes. Everything saves automatically — you can leave and continue later.</p>
+              <div style="margin-top:24px;font-size:12px;font-weight:650;color:var(--ink)">Who will this Virtual Office represent?</div>
+              <div style="margin-top:10px;display:flex;flex-direction:column;gap:12px">
+                <button onClick="{{ pickIndependent }}" aria-pressed="{{ indPressed }}" style="text-align:left;min-height:92px;background:var(--card);border:1.5px solid {{ indBorder }};border-radius:12px;padding:18px 20px;cursor:pointer;font-family:inherit;transition:transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s cubic-bezier(.22,1,.36,1), border-color .18s ease" style-hover="transform:translateY(-2px);box-shadow:0 16px 32px -20px rgba(20,20,18,.22)" style-focus="outline:2px solid var(--blue);outline-offset:2px">
+                  <div style="display:flex;align-items:center;gap:9px"><svg aria-hidden="true" viewBox="556 490 235 219" style="flex:none;width:13px;height:12px" fill="var(--blue)"><path d="M668.16,499.83l-108.31,187.63c-4.59,7.94,1.15,17.87,10.32,17.87h216.77c9.17,0,14.91-9.93,10.32-17.87l-108.31-187.63c-4.62-8-16.17-8-20.79,0Z"></path></svg><span style="font-size:14px;font-weight:700;color:var(--ink)">Independent professional</span></div>
+                  <div style="margin-top:9px;font-size:12.5px;line-height:1.5;color:var(--muted)">A sole practitioner under your own professional identity</div>
+                </button>
+                <button onClick="{{ pickFirm }}" aria-pressed="{{ firmPressed }}" style="text-align:left;min-height:92px;background:var(--card);border:1.5px solid {{ firmBorder }};border-radius:12px;padding:18px 20px;cursor:pointer;font-family:inherit;transition:transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s cubic-bezier(.22,1,.36,1), border-color .18s ease" style-hover="transform:translateY(-2px);box-shadow:0 16px 32px -20px rgba(20,20,18,.22)" style-focus="outline:2px solid var(--blue);outline-offset:2px">
+                  <div style="display:flex;align-items:center;gap:9px"><span aria-hidden="true" style="flex:none;width:12px;height:12px;background:var(--mint);border-radius:3px;display:inline-block"></span><span style="font-size:14px;font-weight:700;color:var(--ink)">Firm or company</span></div>
+                  <div style="margin-top:9px;font-size:12.5px;line-height:1.5;color:var(--muted)">A registered practice, studio, consultancy or construction business</div>
+                </button>
+              </div>
+              <button onClick="{{ startSetup }}" style="margin-top:18px;width:100%;background:var(--ink);color:#FFFFFF;border:none;border-radius:999px;padding:12px;font-size:13.5px;font-weight:650;cursor:pointer;font-family:inherit;transition:background .2s ease;opacity: {{ startOpacity }}" style-hover="background:#33312B">Start setup</button>
+              <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center">
+                <span style="font-size:11.5px;color:var(--soft)">Step 1 of 8 · saved automatically</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mint);font-weight:650;opacity: {{ savedOpacity }};transition:opacity .4s ease"><svg viewBox="0 0 12 12" style="width:9px;height:9px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Saved</span>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- BUILD NOTE -->
+          <sc-if value="{{ isNote }}" hint-placeholder-val="{{ false }}">
+            <div data-screen-label="Next steps note">
+              <div style="display:inline-flex;align-items:center;background:var(--card);border:1px dashed #DDDAD2;border-radius:999px;padding:5px 12px;font-size:10.5px;font-weight:650;letter-spacing:.08em;color:var(--muted)">DESIGN IN PROGRESS</div>
+              <h1 style="margin:14px 0 0;font-size:20px;font-weight:700;letter-spacing:-0.015em;color:var(--ink)">Onboarding continues after landing sign-off</h1>
+              <p style="margin:10px 0 0;font-size:13px;line-height:1.6;color:var(--muted)">Your identity choice is saved. The remaining steps are staged and will be designed in full once the landing direction is approved:</p>
+              <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--ink)">
+                <div style="display:flex;gap:9px;align-items:center"><span style="width:14px;height:14px;background:var(--mint);border-radius:999px;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Identity type</div>
+                <div style="display:flex;gap:9px;align-items:center;color:var(--muted)"><span style="width:14px;height:14px;border:1.5px solid #D8D5CC;border-radius:999px;display:inline-block"></span>Professional category &amp; capabilities</div>
+                <div style="display:flex;gap:9px;align-items:center;color:var(--muted)"><span style="width:14px;height:14px;border:1.5px solid #D8D5CC;border-radius:999px;display:inline-block"></span>Name, logo &amp; public id</div>
+                <div style="display:flex;gap:9px;align-items:center;color:var(--muted)"><span style="width:14px;height:14px;border:1.5px solid #D8D5CC;border-radius:999px;display:inline-block"></span>Project responsibility &amp; eligibility</div>
+                <div style="display:flex;gap:9px;align-items:center;color:var(--muted)"><span style="width:14px;height:14px;border:1.5px solid #D8D5CC;border-radius:999px;display:inline-block"></span>Verification · portfolio · team · completion</div>
+              </div>
+              <div style="margin-top:20px;display:flex;gap:10px">
+                <button onClick="{{ backToWelcome }}" style="flex:1;background:linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.45) 50%, rgba(255,255,255,.22) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;border:1px solid transparent;box-shadow:0 3px 6px rgba(0,0,0,.03), 1px 10px 10px rgba(0,0,0,.03), inset 0 2px 3px rgba(255,255,255,.9);border-radius:999px;padding:11px;font-size:13px;font-weight:650;color:#383A48;cursor:pointer;font-family:inherit" style-hover="background:linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.7) 50%, rgba(255,255,255,.45) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box">← Back</button>
+                <a href="Kallisto Landing.dc.html" style="flex:1;display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:11px;font-size:13px;font-weight:650" style-hover="background:#33312B;color:#FFFFFF">Review landing</a>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- PARTNER NETWORK -->
+          <sc-if value="{{ isPartner }}" hint-placeholder-val="{{ false }}">
+            <div data-screen-label="Partner Network routing">
+              <div style="display:inline-flex;align-items:center;background:color-mix(in srgb, var(--purple) 10%, #FFFFFF);color:var(--purple);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:650">Kallisto Partner Network</div>
+              <h1 style="margin:14px 0 0;font-size:20px;font-weight:700;letter-spacing:-0.015em;color:var(--ink)">A better fit for your services</h1>
+              <p style="margin:12px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)">Virtual Office is built for providers who own complete projects. Your services are better suited to the <strong style="color:var(--ink);font-weight:650">Kallisto Partner Network</strong>, where verified project providers discover and engage specialist partners — labour, materials and specialist subcontracting.</p>
+              <div style="margin-top:18px;background:var(--card);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:var(--ink)">
+                <div style="display:flex;gap:9px;align-items:center"><span style="width:6px;height:6px;background:var(--purple);border-radius:999px;display:inline-block"></span>Get discovered by verified Virtual Offices</div>
+                <div style="display:flex;gap:9px;align-items:center"><span style="width:6px;height:6px;background:var(--purple);border-radius:999px;display:inline-block"></span>Receive specialist work packages</div>
+                <div style="display:flex;gap:9px;align-items:center"><span style="width:6px;height:6px;background:var(--purple);border-radius:999px;display:inline-block"></span>Build a track record on real projects</div>
+              </div>
+              <button onClick="{{ partnerJoin }}" style="margin-top:18px;width:100%;background:var(--ink);color:#FFFFFF;border:none;border-radius:999px;padding:12px;font-size:13.5px;font-weight:650;cursor:pointer;font-family:inherit" style-hover="background:#33312B">Continue to Partner Network</button>
+              <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">Run complete projects too? <a href="#signup" onClick="{{ goSignup }}" style="color:var(--blue);font-weight:650">Create a Virtual Office</a></p>
+            </div>
+          </sc-if>
+
+        </div>
+      </div>
+
+      <!-- RIGHT: live preview canvas -->
+      <div data-dt style="display:none" data-screen-label="Live preview panel">
+        <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 47px,rgba(20,20,18,.03) 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(20,20,18,.03) 47px 48px)"></div>
+        <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-52%)">
+          <div style="animation:kDrift 7s ease-in-out infinite alternate">
+            <div style="width:320px;background:#FFFFFF;border:1px solid var(--line);border-radius:14px;box-shadow:0 40px 70px -38px rgba(20,20,18,.3);padding:24px;transform:rotate(-2deg)">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-size:9px;letter-spacing:.14em;color:var(--soft);font-weight:600">VIRTUAL OFFICE</div>
+                <sc-if value="{{ pvVerified }}" hint-placeholder-val="{{ true }}">
+                  <span style="display:inline-flex;align-items:center;gap:5px;background:var(--mint-pale);color:var(--mint);border-radius:999px;padding:3px 9px;font-size:9.5px;font-weight:700"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
+                </sc-if>
+                <sc-if value="{{ pvDraft }}" hint-placeholder-val="{{ false }}">
+                  <span style="background:var(--card);border:1px dashed #D8D5CC;color:var(--muted);border-radius:999px;padding:3px 9px;font-size:9.5px;font-weight:650">Draft</span>
+                </sc-if>
+              </div>
+              <div style="margin-top:18px;display:flex;align-items:center;gap:12px">
+                <span style="width:40px;height:40px;background: {{ pvAvatarBg }};border-radius: {{ pvAvatarRadius }};display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:15px;font-weight:750;transition:border-radius .3s ease, background .3s ease">{{ pvInitials }}</span>
+                <div>
+                  <div style="font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-0.01em">{{ pvName }}</div>
+                  <div style="font-size:10.5px;color:var(--soft);margin-top:2px">{{ pvSubline }}</div>
+                </div>
+              </div>
+              <div style="height:1px;background:var(--line);margin:16px 0"></div>
+              <sc-if value="{{ pvFilled }}" hint-placeholder-val="{{ true }}">
+                <div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <span style="background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:10px;font-weight:650;color:var(--muted)">Design + Build</span>
+                    <span style="background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:10px;font-weight:650;color:var(--muted)">Residential</span>
+                    <span style="background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:10px;font-weight:650;color:var(--muted)">Interiors</span>
+                  </div>
+                  <div style="margin-top:14px;display:flex;gap:7px">
+                    <div style="flex:1;height:52px;background:#EFEDE6;border-radius:6px"></div>
+                    <div style="flex:1;height:52px;background:#E9E6DE;border-radius:6px"></div>
+                    <div style="flex:1;height:52px;background:#EFEDE6;border-radius:6px"></div>
+                  </div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ pvDraft }}" hint-placeholder-val="{{ false }}">
+                <div>
+                  <div style="display:flex;gap:6px">
+                    <span style="width:76px;height:20px;border:1px dashed #DDDAD2;border-radius:999px;display:inline-block"></span>
+                    <span style="width:64px;height:20px;border:1px dashed #DDDAD2;border-radius:999px;display:inline-block"></span>
+                  </div>
+                  <div style="margin-top:14px;display:flex;gap:7px">
+                    <div style="flex:1;height:52px;border:1px dashed #DDDAD2;border-radius:6px"></div>
+                    <div style="flex:1;height:52px;border:1px dashed #DDDAD2;border-radius:6px"></div>
+                  </div>
+                </div>
+              </sc-if>
+              <div style="margin-top:16px;display:flex;align-items:center;gap:8px;background:var(--card);border-radius:8px;padding:8px 12px">
+                <span style="width:6px;height:6px;background:var(--mint);border-radius:999px;display:inline-block"></span>
+                <span style="font-size:10.5px;color:var(--muted);font-weight:600">kallisto.in/{{ pvHandle }}</span>
+              </div>
+            </div>
+          </div>
+          <sc-if value="{{ pvFilled }}" hint-placeholder-val="{{ true }}">
+            <div style="position:absolute;right:-70px;top:-34px;animation:kDrift 9s ease-in-out infinite alternate">
+              <div style="background:#FFFFFF;border:1px solid var(--line);border-radius:10px;box-shadow:0 24px 44px -24px rgba(20,20,18,.28);padding:12px 15px;display:flex;align-items:center;gap:10px;transform:rotate(3deg)">
+                <span style="width:20px;height:20px;background:var(--mint);border-radius:999px;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 12 12" style="width:9px;height:9px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                <div><div style="font-size:11px;font-weight:700;color:var(--ink)">New enquiry</div><div style="font-size:9.5px;color:var(--soft)">Residence · Vyttila, Kochi</div></div>
+              </div>
+            </div>
+            <div style="position:absolute;left:-56px;bottom:-30px;animation:kDrift 11s ease-in-out infinite alternate">
+              <div style="background:#FFFFFF;border:1px solid var(--line);border-radius:10px;box-shadow:0 24px 44px -24px rgba(20,20,18,.28);padding:12px 15px;transform:rotate(-3deg)">
+                <div style="font-size:9px;letter-spacing:.13em;color:var(--soft);font-weight:600">ACTIVE PROJECT</div>
+                <div style="margin-top:6px;font-size:11.5px;font-weight:700;color:var(--ink)">Kavanar Riverside Residence</div>
+                <div style="margin-top:8px;display:flex;align-items:center;gap:5px">
+                  <span style="width:34px;height:4px;background:var(--mint);border-radius:2px;display:inline-block"></span>
+                  <span style="width:34px;height:4px;background:var(--mint);border-radius:2px;display:inline-block"></span>
+                  <span style="width:34px;height:4px;background:#E4E1D9;border-radius:2px;display:inline-block"></span>
+                  <span style="width:34px;height:4px;background:#E4E1D9;border-radius:2px;display:inline-block"></span>
+                  <span style="margin-left:6px;font-size:9px;color:var(--soft);font-weight:650">Execution</span>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ONBOARDING WORKSPACE ============ -->
+  <sc-if value="{{ inOnboarding }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Onboarding workspace" style="flex:1;display:flex;flex-direction:column;background:#FFFFFF;box-sizing:border-box">
+      <!-- Sidebar -->
+      <aside data-screen-label="Onboarding sidebar" style="display:none">
+        <div style="display:flex;align-items:center;gap:9px;padding:0 8px">
+          <svg viewBox="556 490 235 219" style="width:16px;height:15px;flex:none" fill="var(--ink)" role="img" aria-label="Kallisto"><path d="M668.16,499.83l-108.31,187.63c-4.59,7.94,1.15,17.87,10.32,17.87h216.77c9.17,0,14.91-9.93,10.32-17.87l-108.31-187.63c-4.62-8-16.17-8-20.79,0Z"></path></svg>
+          <span style="font-size:13.5px;font-weight:750;letter-spacing:-0.01em;color:var(--ink)">Kallisto</span>
+        </div>
+        <nav aria-label="Onboarding steps" style="margin-top:26px;display:flex;flex-direction:column;gap:2px">
+          <sc-for list="{{ obSteps }}" as="s" hint-placeholder-count="6">
+            <button onClick="{{ s.click }}" aria-current="{{ s.cur }}" style="display:flex;align-items:center;gap:9px;border:none;background: {{ s.rowBg }};border-radius:8px;padding:8px 10px;font-family:inherit;font-size:12.5px;text-align:left;color: {{ s.col }};font-weight: {{ s.wt }};cursor: {{ s.cursor }};width:100%" style-focus="outline:2px solid #2563EB;outline-offset:1px">
+              <span style="flex:none;width:16px;height:16px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background: {{ s.indBg }};border:1.5px solid {{ s.indBord }}">
+                <sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+                <sc-if value="{{ s.isCur }}" hint-placeholder-val="{{ false }}"><span style="width:6px;height:6px;border-radius:999px;background:#2563EB;display:block"></span></sc-if>
+              </span>
+              <span>{{ s.label }}</span>
+            </button>
+          </sc-for>
+        </nav>
+        <div style="flex:1"></div>
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <button onClick="{{ helpFlash }}" style="border:none;background:transparent;text-align:left;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);padding:7px 10px;cursor:pointer;border-radius:8px" style-hover="background:#EDECE8">Support</button>
+          <button onClick="{{ helpFlash }}" style="border:none;background:transparent;text-align:left;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);padding:7px 10px;cursor:pointer;border-radius:8px" style-hover="background:#EDECE8">Guides</button>
+          <button onClick="{{ saveExit }}" style="border:none;background:transparent;text-align:left;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);padding:7px 10px;cursor:pointer;border-radius:8px" style-hover="background:#EDECE8">Save and exit</button>
+          <div style="margin-top:8px;display:flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid var(--line);border-radius:999px;padding:6px 10px">
+            <span style="flex:none;width:18px;height:18px;border-radius:999px;background:#2563EB;color:#FFFFFF;font-size:9px;font-weight:800;display:inline-flex;align-items:center;justify-content:center">{{ userInitial }}</span>
+            <span style="flex:1;font-size:10.5px;font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ userEmail }}</span>
+          </div>
+        </div>
+      </aside>
+      <!-- Main canvas -->
+      <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+        <div style="display:flex;align-items:center;gap:14px;padding:0 clamp(20px,3.5vw,40px);height:60px;flex:none">
+          <span data-wordmark-slot style="display:flex;align-items:center;color:var(--ink)"><svg viewBox="373 417 1155 293" style="height:14px;width:auto;display:block" fill="currentColor" role="img" aria-label="Kallisto"><rect x="816.87" y="417.35" width="54" height="288" rx="10" ry="10"></rect><rect x="897.87" y="417.45" width="54" height="288" rx="10" ry="10"></rect><rect x="978.87" y="507.29" width="54" height="198.05" rx="10" ry="10"></rect><path d="M1295.62,544.33v87.32c0,15.84,12.84,28.68,28.68,28.68h6.3c5.52,0,10,4.48,10,10v25c0,5.52-4.48,10-10,10h-14.98c-40.87,0-74-33.13-74-74v-87c0-5.52-4.48-10-10-10h-7.02c-5.52,0-10-4.48-10-10v-25c0-5.52,4.48-10,10-10h7.02c5.52,0,10-4.48,10-10v-25c0-5.52,4.48-10,10-10h34c5.52,0,10,4.48,10,10v25c0,5.52,4.48,10,10,10h24.98c5.52,0,10,4.48,10,10v25c0,5.52-4.48,10-10,10h-24.98c-5.52,0-10,4.48-10,10Z"></path><rect x="978.87" y="444.29" width="54" height="54" rx="10" ry="10"></rect><path d="M488.05,602.4l50.8,88c3.85,6.67-.96,15-8.66,15h-39.27c-3.57,0-6.87-1.91-8.66-5l-56.58-98c-1.79-3.09-1.79-6.91,0-10l56.58-98c1.79-3.09,5.09-5,8.66-5h39.27c7.7,0,12.51,8.33,8.66,15l-50.8,88c-1.79,3.09-1.79,6.91,0,10Z"></path><rect x="373.3" y="417.33" width="54" height="288" rx="10" ry="10"></rect><path d="M668.16,499.83l-108.31,187.63c-4.59,7.94,1.15,17.87,10.32,17.87h216.77c9.17,0,14.91-9.93,10.32-17.87l-108.31-187.63c-4.62-8-16.17-8-20.79,0Z"></path><path d="M1209.52,647.02c0,20.02-5.28,34.74-15.87,44.17-1.23,1.1-2.54,2.13-3.93,3.09-10.12,7.07-24.56,10.75-43.3,11.05h-72.7c-5.52,0-10-4.48-10-10v-25c0-5.52,4.48-10,10-10h58.19c14.01,0,21.01-4.02,21.01-11.16v-2.15c0-6.29-6.14-12.72-18.44-19.29l-4.28-2.54h-.01s-36.87-20.49-36.87-20.49c-14.58-7.43-25.3-15.44-32.16-24.01-6.86-8.58-10.29-19.58-10.29-33.02,0-20.02,5.28-34.74,15.86-44.17,10.58-9.44,27.16-14.16,49.75-14.16h70.24c5.52,0,10,4.47,10,10v25c0,5.52-4.48,10-10.01,10h-10.84s-47.35-.01-47.35-.01c-14.01,0-21.05,4.05-21.05,11.19v2.15c0,6.29,6.14,12.72,18.44,19.29l4.28,2.54h.01s36.87,20.49,36.87,20.49c14.58,7.43,25.3,15.44,32.16,24.01,6.86,8.58,10.29,19.58,10.29,33.02Z"></path><path d="M1358.6,558.86v76.96c0,40.87,33.13,74,74,74h20.75c40.87,0,74-33.13,74-74v-76.96c0-40.87-33.13-74.02-74-74.02h-20.75c-40.87,0-74,33.16-74,74.02ZM1444.35,662.84h-2.75c-14.85,0-27-12.15-27-27v-77.04c0-14.85,12.15-27,27-27h2.75c14.85,0,27,12.15,27,27v77.04c0,14.85-12.15,27-27,27Z"></path></svg></span>
+          <nav data-dt aria-label="Onboarding progress" style="flex:1;display:flex;align-items:center;justify-content:center;gap:16px">
+            <sc-for list="{{ obSteps }}" as="s" hint-placeholder-count="6">
+              <button onClick="{{ s.click }}" aria-current="{{ s.cur }}" style="display:inline-flex;align-items:center;gap:5px;border:none;background:transparent;padding:4px 2px;font-family:inherit;font-size:11.5px;color: {{ s.col }};font-weight: {{ s.wt }};cursor: {{ s.cursor }}" style-focus="outline:2px solid #2563EB;outline-offset:2px">
+                <sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 12 12" style="width:9px;height:9px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+                <span>{{ s.label }}</span>
+              </button>
+            </sc-for>
+          </nav>
+          <span data-mb style="flex:1;text-align:center;font-size:11.5px;font-weight:650;color:var(--muted)">{{ obStepLabel }}</span>
+          <button onClick="{{ saveExit }}" style="flex:none;border:none;background:transparent;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;padding:6px 4px" style-hover="color:var(--ink)">Save and exit</button>
+        </div>
+        <div data-mb style="height:3px;background:#EFEDE7;flex:none"><span style="display:block;height:100%;background:#2563EB;width: {{ obProgPct }};transition:width .3s ease"></span></div>
+        <div style="flex:1;display:flex;flex-wrap:nowrap;gap:clamp(28px,4.5vw,80px);align-items:center;justify-content:center;max-width:960px;width:100%;margin:0 auto;padding:clamp(12px,2vh,28px) clamp(20px,4vw,44px) clamp(20px,3vh,40px);box-sizing:border-box">
+          <!-- LEFT: form -->
+          <div style="flex:0 1 400px;min-width:min(100%,280px);display:flex;flex-direction:column">
+            <div style="flex:1">
+
+              <!-- STEP 1 · PROFESSION -->
+              <sc-if value="{{ obS1 }}" hint-placeholder-val="{{ false }}">
+                <div data-screen-label="Onboarding · Practice">
+                  <sc-if value="{{ ob1A }}" hint-placeholder-val="{{ false }}">
+                    <div data-screen-label="Practice type">
+                      <div style="font-size:11px;font-weight:650;letter-spacing:.08em;color:var(--soft)">PRACTICE SETUP</div>
+                      <h1 style="margin:8px 0 0;font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-0.02em;color:var(--ink)">How is your practice set up?</h1>
+                      <p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--muted)">Choose the option that best describes how you work.</p>
+                      <div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:10px">
+                        <button onClick="{{ pickMy }}" aria-pressed="{{ tMyA }}" style="display:flex;align-items:flex-start;gap:11px;text-align:left;background: {{ tMyBg }};border:1.5px solid {{ tMyB }};border-radius:11px;padding:15px 14px;min-height:102px;box-sizing:border-box;cursor:pointer;font-family:inherit;transition:border-color .15s ease, background .15s ease" style-hover="border-color:#C9D3E0" style-focus="outline:2px solid #2563EB;outline-offset:2px">
+                          <span style="flex:none;width:32px;height:32px;border-radius:999px;background:#F7F8F6;border:1px solid #E8E6E0;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 20 20" style="width:15px;height:15px" fill="none" stroke="{{ tMyIco }}" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="7" r="3.1"></circle><path d="M4.6 16.2c1.1-3 3.1-4.5 5.4-4.5s4.3 1.5 5.4 4.5"></path></svg></span>
+                          <span style="flex:1;min-width:0">
+                            <span style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:14px;font-weight:700;color:var(--ink)">Individual</span><sc-if value="{{ tMyOn }}" hint-placeholder-val="{{ false }}"><span style="flex:none;width:16px;height:16px;border-radius:999px;background:#2563EB;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></sc-if></span>
+                            <span style="display:block;margin-top:3px;font-size:11.5px;line-height:1.5;color:var(--muted)">Independent professional, freelancer or sole practitioner</span>
+                          </span>
+                        </button>
+                        <button onClick="{{ pickCo }}" aria-pressed="{{ tCoA }}" style="display:flex;align-items:flex-start;gap:11px;text-align:left;background: {{ tCoBg }};border:1.5px solid {{ tCoB }};border-radius:11px;padding:15px 14px;min-height:102px;box-sizing:border-box;cursor:pointer;font-family:inherit;transition:border-color .15s ease, background .15s ease" style-hover="border-color:#C9D3E0" style-focus="outline:2px solid #2563EB;outline-offset:2px">
+                          <span style="flex:none;width:32px;height:32px;border-radius:999px;background:#F7F8F6;border:1px solid #E8E6E0;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 20 20" style="width:15px;height:15px" fill="none" stroke="{{ tCoIco }}" stroke-width="1.6" stroke-linecap="round"><circle cx="7.5" cy="7" r="2.9"></circle><path d="M2.8 16c1-2.8 2.7-4.2 4.7-4.2s3.7 1.4 4.7 4.2"></path><circle cx="14.2" cy="7.8" r="2.3"></circle><path d="M13.4 12c1.8.2 3.1 1.5 3.9 3.8"></path></svg></span>
+                          <span style="flex:1;min-width:0">
+                            <span style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:14px;font-weight:700;color:var(--ink)">Business</span><sc-if value="{{ tCoOn }}" hint-placeholder-val="{{ false }}"><span style="flex:none;width:16px;height:16px;border-radius:999px;background:#2563EB;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></sc-if></span>
+                            <span style="display:block;margin-top:3px;font-size:11.5px;line-height:1.5;color:var(--muted)">Studio, firm, registered company or construction business</span>
+                          </span>
+                        </button>
+                      </div>
+                      <sc-if value="{{ err1 }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin-top:10px;font-size:12px;font-weight:600;color:var(--red)">{{ err1 }}</div></sc-if>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-if>
+
+              <!-- STEP 2 · OFFICE IDENTITY -->
+              <sc-if value="{{ obS2 }}" hint-placeholder-val="{{ false }}">
+                <div data-screen-label="Onboarding · Office identity">
+                  <sc-if value="{{ ob2A }}" hint-placeholder-val="{{ false }}"><div>
+                  <div style="font-size:11px;font-weight:650;letter-spacing:.08em;color:var(--soft)">STEP 2 OF 6 · OFFICE</div>
+                  <h1 style="margin:8px 0 0;font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-0.02em;color:var(--ink)">{{ ob2Heading }}</h1>
+                  <p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--muted)">{{ ob2Copy }}</p>
+                  <label for="ob-name" style="display:block;margin-top:20px;font-size:12px;font-weight:650;color:var(--ink)">{{ obNameLabel }}</label>
+                  <input id="ob-name" value="{{ obName }}" onChange="{{ setObName }}" placeholder="{{ obNamePh }}" style="margin-top:6px;width:100%;box-sizing:border-box;border:1px solid #DCE3EC;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink);background:#F7F9FC;outline:none;transition:border-color .15s ease, background .15s ease" style-hover="background:#F3F6FA;border-color:#C9D3E0" style-focus="border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,0.10)">
+                  <sc-if value="{{ e2name }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin-top:5px;font-size:11.5px;font-weight:600;color:var(--red)">{{ obNameErr }}</div></sc-if>
+                  <label for="ob-prof" style="display:block;margin-top:14px;font-size:12px;font-weight:650;color:var(--ink)">{{ obProfLabel }}</label>
+                  <select id="ob-prof" value="{{ obProf }}" onChange="{{ setObProf }}" style="margin-top:6px;width:100%;border:1px solid #DCE3EC;border-radius:10px;padding:10px 12px;font-size:13px;color: {{ obProfCol }};background:#F7F9FC;outline:none;font-family:inherit;cursor:pointer" style-focus="border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,0.10)">
+                    <option value="">{{ obProfPh }}</option>
+                    <sc-for list="{{ obProfOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o }}">{{ o }}</option></sc-for>
+                  </select>
+                  <sc-if value="{{ e2prof }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin-top:5px;font-size:11.5px;font-weight:600;color:var(--red)">{{ e2profMsg }}</div></sc-if>
+                  <div style="margin-top:18px;display:flex;align-items:center;gap:14px">
+                    <span aria-hidden="true" style="flex:none;width:56px;height:56px;border-radius:14px;background-color:#EAE8E3;background-image: {{ logoBg }};background-size:cover;background-position:center;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:750;color:var(--soft)"><sc-if value="{{ noLogo }}" hint-placeholder-val="{{ true }}"><span>{{ pvMono }}</span></sc-if></span>
+                    <div>
+                      <div style="font-size:12px;font-weight:650;color:var(--ink)">{{ obLogoLabel }}</div>
+                      <div style="margin-top:5px;display:flex;gap:10px;align-items:center">
+                        <label for="ob-logo" style="font-size:12px;font-weight:650;color:var(--blue);cursor:pointer">Upload image</label>
+                        <input type="file" accept="image/jpeg,image/png,image/webp" id="ob-logo" onChange="{{ logoPick }}" style="display:none">
+                        <sc-if value="{{ hasLogo }}" hint-placeholder-val="{{ false }}"><button onClick="{{ logoRemove }}" style="border:none;background:transparent;padding:0;font-family:inherit;font-size:12px;font-weight:600;color:var(--red);cursor:pointer">Remove</button></sc-if>
+                      </div>
+                      <div style="margin-top:3px;font-size:10.5px;color:var(--soft)">JPG, PNG or WEBP · square works best · under 5 MB</div>
+                    </div>
+                  </div>
+                  </div></sc-if>
+                  <sc-if value="{{ ob2B }}" hint-placeholder-val="{{ false }}"><div>
+                  <div style="font-size:11px;font-weight:650;letter-spacing:.08em;color:var(--soft)">STEP 2 OF 6 · OFFICE</div>
+                  <h1 style="margin:8px 0 0;font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-0.02em;color:var(--ink)">Choose your public office id</h1>
+                  <p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--muted)">Choose a short, memorable id for your Virtual Office. You can share it with clients later.</p>
+                  <label for="ob-handle" style="display:block;margin-top:20px;font-size:12px;font-weight:650;color:var(--ink)">Public office id *</label>
+                  <input id="ob-handle" value="{{ obHandle }}" onChange="{{ setObHandle }}" placeholder="{{ obHandlePh }}" aria-describedby="ob-handle-msg" style="margin-top:6px;width:100%;box-sizing:border-box;border:1px solid #DCE3EC;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink);background:#F7F9FC;outline:none;transition:border-color .15s ease, background .15s ease" style-hover="background:#F3F6FA;border-color:#C9D3E0" style-focus="border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,0.10)">
+                  <div id="ob-handle-msg" aria-live="polite" style="margin-top:6px;min-height:15px;font-size:11.5px;font-weight:600;color: {{ handleCol }}">{{ handleMsg }}</div>
+                  </div></sc-if>
+                  <sc-if value="{{ ob2C }}" hint-placeholder-val="{{ false }}"><div>
+                  <div style="font-size:11px;font-weight:650;letter-spacing:.08em;color:var(--soft)">STEP 2 OF 6 · OFFICE</div>
+                  <h1 style="margin:8px 0 0;font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-0.02em;color:var(--ink)">Where is your practice based?</h1>
+                  <p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--muted)">Clients will see your city on your public Virtual Office. You can also choose the areas where you accept projects.</p>
+
+                  <div style="position:relative;margin-top:20px">
+                    <label for="ob-state" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">State *</label>
+                    <input id="ob-state" autoComplete="off" value="{{ stValue }}" onInput="{{ stType }}" onFocus="{{ stFocus }}" onBlur="{{ stBlur }}" onKeyDown="{{ stKey }}" placeholder="Select your state" style="margin-top:6px;width:100%;box-sizing:border-box;border:1px solid #DCE3EC;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink);background:#F7F9FC;outline:none;transition:border-color .15s ease, background .15s ease" style-hover="background:#F3F6FA;border-color:#C9D3E0" style-focus="border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,0.10)">
+                    <sc-if value="{{ stOpen }}" hint-placeholder-val="{{ false }}">
+                      <div style="position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:30;background:#FFFFFF;border:1px solid #DCE3EC;border-radius:10px;box-shadow:0 14px 34px -14px rgba(20,20,18,.28);max-height:216px;overflow:auto;padding:4px">
+                        <sc-for list="{{ stResults }}" as="o" hint-placeholder-count="6">
+                          <button type="button" onMouseDown="{{ o.pick }}" style="display:block;width:100%;text-align:left;border:none;background:transparent;border-radius:7px;padding:8px 10px;font-size:12.5px;font-weight:550;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="background:#F3F6FA">{{ o.label }}</button>
+                        </sc-for>
+                        <sc-if value="{{ stNone }}" hint-placeholder-val="{{ false }}"><div style="padding:9px 10px;font-size:12px;color:var(--soft)">No matching state</div></sc-if>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ e2state }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin-top:5px;font-size:11.5px;font-weight:600;color:var(--red)">Select your state</div></sc-if>
+                  </div>
+
+                  <div style="position:relative;margin-top:14px">
+                    <label for="ob-city" style="display:block;font-size:12px;font-weight:650;color: {{ cityLabelCol }}">City *</label>
+                    <input id="ob-city" autoComplete="off" disabled="{{ cityDisabled }}" value="{{ ctValue }}" onInput="{{ ctType }}" onFocus="{{ ctFocus }}" onBlur="{{ ctBlur }}" onKeyDown="{{ ctKey }}" placeholder="{{ cityPh }}" style="margin-top:6px;width:100%;box-sizing:border-box;border:1px solid #DCE3EC;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink);background:#F7F9FC;outline:none;transition:border-color .15s ease, background .15s ease" style-hover="background:#F3F6FA;border-color:#C9D3E0" style-focus="border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,0.10)">
+                    <sc-if value="{{ ctOpen }}" hint-placeholder-val="{{ false }}">
+                      <div style="position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:30;background:#FFFFFF;border:1px solid #DCE3EC;border-radius:10px;box-shadow:0 14px 34px -14px rgba(20,20,18,.28);max-height:216px;overflow:auto;padding:4px">
+                        <sc-for list="{{ ctResults }}" as="o" hint-placeholder-count="6">
+                          <button type="button" onMouseDown="{{ o.pick }}" style="display:block;width:100%;text-align:left;border:none;background:transparent;border-radius:7px;padding:8px 10px;font-size:12.5px;font-weight:550;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="background:#F3F6FA">{{ o.label }}</button>
+                        </sc-for>
+                        <sc-if value="{{ ctShowHint }}" hint-placeholder-val="{{ false }}"><div style="padding:9px 10px;font-size:12px;color:var(--soft)">{{ ctHint }}</div></sc-if>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ e2city }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin-top:5px;font-size:11.5px;font-weight:600;color:var(--red)">Select your city</div></sc-if>
+                  </div>
+
+                  <label for="ob-area" style="display:block;margin-top:16px;font-size:12px;font-weight:650;color:var(--ink)">Areas you serve *</label>
+                  <p style="margin:3px 0 0;font-size:11.5px;line-height:1.5;color:var(--soft)">Add the cities, districts or regions where you accept projects.</p>
+                  <sc-if value="{{ hasAreas }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:9px;display:flex;flex-wrap:wrap;gap:7px">
+                      <sc-for list="{{ areaChips }}" as="a" hint-placeholder-count="2">
+                        <span style="display:inline-flex;align-items:center;gap:8px;border:1px solid {{ a.bord }};background: {{ a.bg }};border-radius:999px;padding:5px 8px 5px 12px;font-size:12px;font-weight:600;color: {{ a.col }}">
+                          <span>{{ a.label }}</span>
+                          <button type="button" onClick="{{ a.mkPrimary }}" title="Mark as primary" style="border:none;background:transparent;padding:0;font-family:inherit;font-size:10px;font-weight:700;letter-spacing:.03em;color: {{ a.pcol }};cursor:pointer;white-space:nowrap">{{ a.plabel }}</button>
+                          <button type="button" onClick="{{ a.remove }}" aria-label="Remove area" style="border:none;background:transparent;padding:0 2px;font-size:12px;line-height:1;color:var(--soft);cursor:pointer;font-family:inherit">✕</button>
+                        </span>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <div style="margin-top:9px;display:flex;gap:8px">
+                    <input id="ob-area" autoComplete="off" value="{{ areaInput }}" onInput="{{ setAreaInput }}" onKeyDown="{{ areaKey }}" placeholder="Add a city, district or service area" style="flex:1;min-width:0;box-sizing:border-box;border:1px solid #DCE3EC;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink);background:#F7F9FC;outline:none;transition:border-color .15s ease, background .15s ease" style-hover="background:#F3F6FA;border-color:#C9D3E0" style-focus="border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,0.10)">
+                    <button type="button" onClick="{{ addArea }}" style="flex:none;border:1px solid #DDDAD2;background:#FFFFFF;border-radius:10px;padding:9px 16px;font-size:12.5px;font-weight:650;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="border-color:#B9B6AD">Add</button>
+                  </div>
+                  <sc-if value="{{ showUseCity }}" hint-placeholder-val="{{ false }}">
+                    <button type="button" onClick="{{ useCityArea }}" style="margin-top:9px;border:none;background:transparent;padding:0;font-family:inherit;font-size:12px;font-weight:650;color:var(--blue);cursor:pointer">+ Use {{ obCity }} as my first service area</button>
+                  </sc-if>
+                  <sc-if value="{{ e2area }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin-top:8px;font-size:11.5px;font-weight:600;color:var(--red)">Add at least one area where you accept projects</div></sc-if>
+                  </div></sc-if>
+                </div>
+              </sc-if>
+
+              <!-- STEP 3 · PRACTICE PROFILE -->
+              <sc-if value="{{ obS3 }}" hint-placeholder-val="{{ false }}">
+                <div data-screen-label="Onboarding · Practice profile">
+                  <div style="font-size:11px;font-weight:650;letter-spacing:.08em;color:var(--soft)">STEP 3 OF 6 · PROFILE</div>
+                  <h1 style="margin:8px 0 0;font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-0.02em;color:var(--ink)">{{ p3Heading }}</h1>
+                  <p style="margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--muted)">{{ p3Copy }}</p>
+                  <label for="ob-tag" style="display:block;margin-top:18px;font-size:12px;font-weight:650;color:var(--ink)">{{ p3TagLabel }}</label>
+                  <input id="ob-tag" value="{{ obTagline }}" onInput="{{ setObTagline }}" onBlur="{{ blurTag }}" maxLength="120" placeholder="{{ p3TagPh }}" style="margin-top:6px;width:100%;box-sizing:border-box;border:1px solid #DCE3EC;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink);background:#F7F9FC;outline:none;transition:border-color .15s ease, background .15s ease" style-hover="background:#F3F6FA;border-color:#C9D3E0" style-focus="border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,0.10)">
+                  <div style="margin-top:4px;display:flex;justify-content:space-between;gap:10px"><sc-if value="{{ e3tag }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size:11.5px;font-weight:600;color:var(--red)">{{ e3tagMsg }}</span></sc-if><span style="margin-left:auto;flex:none;font-size:10.5px;color:var(--soft)">{{ tlCount }}</span></div>
+                  <label for="ob-about" style="display:block;margin-top:12px;font-size:12px;font-weight:650;color:var(--ink)">{{ p3AboutLabel }}</label>
+                  <textarea id="ob-about" value="{{ obAbout }}" onInput="{{ setObAbout }}" onBlur="{{ blurAbout }}" maxLength="600" rows="5" placeholder="{{ p3AboutPh }}" style="margin-top:6px;width:100%;box-sizing:border-box;border:1px solid #DCE3EC;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55;color:var(--ink);background:#F7F9FC;outline:none;resize:vertical;font-family:inherit;transition:border-color .15s ease, background .15s ease" style-hover="background:#F3F6FA;border-color:#C9D3E0" style-focus="border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,0.10)"></textarea>
+                  <div style="margin-top:4px;display:flex;justify-content:space-between;gap:12px"><span style="font-size:11.5px;font-weight:550;line-height:1.4;color: {{ p3AboutHintCol }}">{{ p3AboutHint }}</span><span style="margin-left:auto;flex:none;font-size:10.5px;color:var(--soft)">{{ abCount }}</span></div>
+                  <div data-2col style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start">
+                    <div>
+                      <label for="ob-year" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">{{ p3YearLabel }} <span style="font-weight:550;color:var(--soft)">· optional</span></label>
+                      <input id="ob-year" inputMode="numeric" autoComplete="off" value="{{ obYear }}" onInput="{{ setObYear }}" onBlur="{{ blurYear }}" maxLength="4" placeholder="YYYY" style="margin-top:6px;width:100%;box-sizing:border-box;border:1px solid #DCE3EC;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink);background:#F7F9FC;outline:none;transition:border-color .15s ease, background .15s ease" style-hover="background:#F3F6FA;border-color:#C9D3E0" style-focus="border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,0.10)">
+                      <sc-if value="{{ e3year }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin-top:5px;font-size:11px;font-weight:600;line-height:1.4;color:var(--red)">{{ e3yearMsg }}</div></sc-if>
+                    </div>
+                    <div style="position:relative">
+                      <label for="ob-lang" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">{{ p3LangLabel }} <span style="font-weight:550;color:var(--soft)">· optional</span></label>
+                      <input id="ob-lang" autoComplete="off" value="{{ langInput }}" onInput="{{ langType }}" onFocus="{{ langFocus }}" onBlur="{{ langBlur }}" onKeyDown="{{ langKey }}" placeholder="Search languages" style="margin-top:6px;width:100%;box-sizing:border-box;border:1px solid #DCE3EC;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink);background:#F7F9FC;outline:none;transition:border-color .15s ease, background .15s ease" style-hover="background:#F3F6FA;border-color:#C9D3E0" style-focus="border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,0.10)">
+                      <sc-if value="{{ langOpen }}" hint-placeholder-val="{{ false }}">
+                        <div style="position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:30;background:#FFFFFF;border:1px solid #DCE3EC;border-radius:10px;box-shadow:0 14px 34px -14px rgba(20,20,18,.28);max-height:196px;overflow:auto;padding:4px">
+                          <sc-for list="{{ langResults }}" as="o" hint-placeholder-count="5">
+                            <button type="button" onMouseDown="{{ o.pick }}" style="display:block;width:100%;text-align:left;border:none;background:transparent;border-radius:7px;padding:8px 10px;font-size:12.5px;font-weight:550;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="background:#F3F6FA">{{ o.label }}</button>
+                          </sc-for>
+                          <sc-if value="{{ langNone }}" hint-placeholder-val="{{ false }}"><div style="padding:9px 10px;font-size:12px;color:var(--soft)">No matching language</div></sc-if>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </div>
+                  <sc-if value="{{ hasLangs }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:7px">
+                      <sc-for list="{{ langChips }}" as="l" hint-placeholder-count="2">
+                        <span style="display:inline-flex;align-items:center;gap:7px;border:1px solid #DCE3EC;background:#F7F9FC;border-radius:999px;padding:5px 8px 5px 12px;font-size:12px;font-weight:600;color:var(--ink)">
+                          <span>{{ l.name }}</span>
+                          <button type="button" onClick="{{ l.remove }}" aria-label="Remove language" style="border:none;background:transparent;padding:0 2px;font-size:12px;line-height:1;color:var(--soft);cursor:pointer;font-family:inherit">✕</button>
+                        </span>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-if>
+
+              <!-- STEP 4 · SERVICES -->
+              <sc-if value="{{ obS4 }}" hint-placeholder-val="{{ false }}">
+                <div data-screen-label="Onboarding · Services">
+                  <sc-if value="{{ ob4A }}" hint-placeholder-val="{{ true }}"><div data-screen-label="Services · select services">
+                  <div style="display:flex;align-items:baseline;flex-wrap:wrap;column-gap:8px;font-size:11px;font-weight:650;letter-spacing:.08em;color:var(--soft)"><span>STEP 4 OF 6 · SERVICES</span><span style="color:#BBB8AF">· SETUP 1 OF 2</span></div>
+                  <h1 style="margin:8px 0 0;font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-0.02em;color:var(--ink)">Choose the services you provide</h1>
+                  <p style="margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--muted)">Select the work clients can enquire about through your Virtual Office.</p>
+                  <div aria-live="polite" style="margin-top:14px;font-size:11.5px;font-weight:650;letter-spacing:.01em;color:var(--soft)">{{ svcCount }}</div>
+                  <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:7px">
+                    <sc-for list="{{ svcChips }}" as="c" hint-placeholder-count="9">
+                      <button onClick="{{ c.tog }}" aria-pressed="{{ c.aria }}" style="display:inline-flex;align-items:center;gap:6px;border:1.5px solid {{ c.bord }};background: {{ c.bg }};color: {{ c.col }};border-radius:999px;padding:7px 13px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s ease, border-color .15s ease" style-focus="outline:2px solid var(--blue);outline-offset:2px"><sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 12 12" style="width:10px;height:10px;flex:none"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><span>{{ c.label }}</span></button>
+                    </sc-for>
+                  </div>
+                  <sc-if value="{{ customOpen }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:11px;display:flex;gap:8px">
+                      <input value="{{ customSvc }}" onInput="{{ setCustomSvc }}" onKeyDown="{{ customKey }}" maxLength="50" placeholder="e.g. Landscape Design" aria-label="Custom service" style="flex:1;min-width:0;box-sizing:border-box;border:1px solid #DCE3EC;border-radius:10px;padding:9px 12px;font-size:12.5px;color:var(--ink);background:#F7F9FC;outline:none;transition:border-color .15s ease, background .15s ease" style-hover="background:#F3F6FA;border-color:#C9D3E0" style-focus="border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,0.10)">
+                      <button onClick="{{ addCustomSvc }}" style="flex:none;border:1px solid #DDDAD2;background:#FFFFFF;border-radius:10px;padding:9px 14px;font-size:12.5px;font-weight:650;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="border-color:#B9B6AD">Add</button>
+                      <button onClick="{{ closeCustom }}" aria-label="Cancel adding a service" style="flex:none;border:none;background:transparent;padding:6px 6px;font-size:12.5px;font-weight:600;color:var(--soft);cursor:pointer;font-family:inherit" style-hover="color:var(--ink)">Cancel</button>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ customClosed }}" hint-placeholder-val="{{ true }}">
+                    <button onClick="{{ openCustom }}" style="margin-top:11px;border:none;background:transparent;padding:0;font-family:inherit;font-size:12.5px;font-weight:650;color:var(--blue);cursor:pointer">+ Add a custom service</button>
+                  </sc-if>
+                  <sc-if value="{{ e4svc }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin-top:10px;font-size:11.5px;font-weight:600;color:var(--red)">Select at least one service</div></sc-if>
+
+                  </div></sc-if>
+
+                  <sc-if value="{{ ob4B }}" hint-placeholder-val="{{ false }}"><div data-screen-label="Services · primary and project types">
+                  <div style="display:flex;align-items:baseline;flex-wrap:wrap;column-gap:8px;font-size:11px;font-weight:650;letter-spacing:.08em;color:var(--soft)"><span>STEP 4 OF 6 · SERVICES</span><span style="color:#BBB8AF">· SETUP 2 OF 2</span></div>
+                  <h1 style="margin:8px 0 0;font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-0.02em;color:var(--ink)">Define the focus of your practice</h1>
+                  <p style="margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--muted)">Add the project types you usually handle. Optional — you can change these anytime.</p>
+                  <div style="margin-top:18px">
+                    <label style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Project types <span style="font-weight:550;color:var(--soft)">· Optional</span></label>
+                    <p style="margin:3px 0 0;font-size:11.5px;line-height:1.5;color:var(--soft)">Choose the types of projects you usually handle.</p>
+                    <div style="margin-top:9px;display:flex;flex-wrap:wrap;gap:7px">
+                      <sc-for list="{{ ptypeChips }}" as="c" hint-placeholder-count="8">
+                        <button onClick="{{ c.tog }}" aria-pressed="{{ c.aria }}" style="display:inline-flex;align-items:center;gap:6px;border:1.5px solid {{ c.bord }};background: {{ c.bg }};color: {{ c.col }};border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit" style-focus="outline:2px solid var(--blue);outline-offset:2px"><sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 12 12" style="width:9px;height:9px;flex:none"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><span>{{ c.label }}</span></button>
+                      </sc-for>
+                    </div>
+                    <sc-if value="{{ ptypeOpen }}" hint-placeholder-val="{{ false }}">
+                      <div style="margin-top:10px;display:flex;gap:8px">
+                        <input value="{{ ptypeCustom }}" onInput="{{ setPtypeCustom }}" onKeyDown="{{ ptypeKey }}" maxLength="50" placeholder="e.g. Farmhouses" aria-label="Custom project type" style="flex:1;min-width:0;box-sizing:border-box;border:1px solid #DCE3EC;border-radius:10px;padding:9px 12px;font-size:12.5px;color:var(--ink);background:#F7F9FC;outline:none;transition:border-color .15s ease, background .15s ease" style-hover="background:#F3F6FA;border-color:#C9D3E0" style-focus="border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,0.10)">
+                        <button onClick="{{ addCustomPtype }}" style="flex:none;border:1px solid #DDDAD2;background:#FFFFFF;border-radius:10px;padding:9px 14px;font-size:12.5px;font-weight:650;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="border-color:#B9B6AD">Add</button>
+                        <button onClick="{{ closePtype }}" aria-label="Cancel adding a project type" style="flex:none;border:none;background:transparent;padding:6px 6px;font-size:12.5px;font-weight:600;color:var(--soft);cursor:pointer;font-family:inherit" style-hover="color:var(--ink)">Cancel</button>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ ptypeClosed }}" hint-placeholder-val="{{ true }}">
+                      <button onClick="{{ openPtype }}" style="margin-top:10px;border:none;background:transparent;padding:0;font-family:inherit;font-size:12.5px;font-weight:650;color:var(--blue);cursor:pointer">+ Add a custom project type</button>
+                    </sc-if>
+                  </div>
+                  </div></sc-if>
+                </div>
+              </sc-if>
+
+              <!-- STEP 5 · REVIEW -->
+              <sc-if value="{{ obS6 }}" hint-placeholder-val="{{ false }}">
+                <div data-screen-label="Onboarding · Review and publish">
+                  <div style="font-size:11px;font-weight:650;letter-spacing:.08em;color:var(--soft)">STEP 5 OF 5 · REVIEW</div>
+                  <h1 style="margin:8px 0 0;font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-0.02em;color:var(--ink)">Review your Virtual Office</h1>
+                  <p style="margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--muted)">Check your public profile and complete any missing information before publishing.</p>
+                  <div style="margin-top:14px;display:flex;flex-direction:column">
+                    <sc-for list="{{ reviewRows }}" as="r" hint-placeholder-count="5">
+                      <div style="display:flex;align-items:flex-start;gap:11px;padding:13px 2px;border-bottom:1px solid var(--line)">
+                        <span style="flex:none;margin-top:2px;width:16px;height:16px;box-sizing:border-box;border-radius:999px;background: {{ r.okBg }};border:1.5px solid {{ r.okBord }};display:inline-flex;align-items:center;justify-content:center"><sc-if value="{{ r.ok }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 12 12" style="width:9px;height:9px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if></span>
+                        <div style="flex:1;min-width:0">
+                          <div style="display:flex;align-items:center;gap:8px">
+                            <span style="font-size:12.5px;font-weight:700;color:var(--ink)">{{ r.label }}</span>
+                            <sc-if value="{{ r.ok }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;font-weight:700;letter-spacing:.03em;color:var(--mint)">{{ r.okLabel }}</span></sc-if>
+                          </div>
+                          <sc-for list="{{ r.lines }}" as="ln" hint-placeholder-count="2">
+                            <div style="margin-top:2px;font-size:11.5px;line-height:1.45;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ ln }}</div>
+                          </sc-for>
+                          <sc-if value="{{ r.bad }}" hint-placeholder-val="{{ false }}"><div style="margin-top:2px;font-size:11.5px;font-weight:600;line-height:1.45;color:var(--muted)">{{ r.missing }}</div></sc-if>
+                        </div>
+                        <button onClick="{{ r.edit }}" style="flex:none;border:none;background:transparent;font-family:inherit;font-size:12px;font-weight:650;color:var(--blue);cursor:pointer;padding:2px 6px;text-align:right">{{ r.action }}</button>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <sc-if value="{{ pubNote }}" hint-placeholder-val="{{ false }}"><div role="status" style="margin-top:12px;font-size:12px;font-weight:600;line-height:1.5;color:var(--muted)">{{ pubNote }}</div></sc-if>
+                </div>
+              </sc-if>
+
+              <!-- SUCCESS -->
+              <sc-if value="{{ obSuccess }}" hint-placeholder-val="{{ false }}">
+                <div data-screen-label="Onboarding · Published">
+                  <div style="display:inline-flex;align-items:center;gap:7px;background:var(--mint-pale);color:var(--mint);border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700"><svg viewBox="0 0 12 12" style="width:9px;height:9px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Published</div>
+                  <h1 style="margin:14px 0 0;font-size:24px;font-weight:700;letter-spacing:-0.015em;color:var(--ink)">Your Virtual Office is live</h1>
+                  <p style="margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--muted)">Your professional page is ready to share and receive enquiries.</p>
+                  <div style="margin-top:18px;display:flex;align-items:center;gap:8px;background:#F2F0EB;border-radius:10px;padding:10px 14px">
+                    <span style="flex:1;font-size:12.5px;font-weight:650;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ pubUrl }}</span>
+                    <button onClick="{{ copyPub }}" style="flex:none;border:none;background:transparent;font-family:inherit;font-size:12px;font-weight:650;color:var(--blue);cursor:pointer">Copy link</button>
+                  </div>
+                  <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px">
+                    <button onClick="{{ viewPub }}" style="border:1px solid #DDDAD2;background:#FFFFFF;border-radius:999px;padding:10px 16px;font-size:12.5px;font-weight:650;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="border-color:#B9B6AD">View public office</button>
+                    <a href="{{ waPub }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;border:1px solid #DDDAD2;background:#FFFFFF;border-radius:999px;padding:10px 16px;font-size:12.5px;font-weight:650;color:var(--ink)" style-hover="border-color:#B9B6AD">Share through WhatsApp</a>
+                    <button onClick="{{ goDash }}" style="border:none;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:10px 18px;font-size:12.5px;font-weight:650;cursor:pointer;font-family:inherit" style-hover="background:#33312B">Go to dashboard</button>
+                  </div>
+                  <p style="margin:16px 0 0"><button onClick="{{ openEnqSet }}" style="border:none;background:transparent;padding:0;font-family:inherit;font-size:12.5px;font-weight:650;color:var(--blue);cursor:pointer" style-focus="outline:2px solid var(--blue);outline-offset:2px">Review enquiry settings →</button></p>
+                </div>
+              </sc-if>
+
+              <!-- DASHBOARD -->
+              <sc-if value="{{ obDash }}" hint-placeholder-val="{{ false }}">
+                <div data-screen-label="Dashboard checklist">
+                  <div style="font-size:11px;font-weight:650;letter-spacing:.08em;color:var(--soft)">DASHBOARD</div>
+                  <h1 style="margin:8px 0 0;font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-0.02em;color:var(--ink)">Your office is live</h1>
+                  <p style="margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--muted)">Finish these recommended tasks to make your office work harder — none of them block enquiries.</p>
+                  <div style="margin-top:16px;display:flex;flex-direction:column">
+                    <sc-for list="{{ dashItems }}" as="d" hint-placeholder-count="8">
+                      <div style="display:flex;align-items:center;gap:11px;padding:11px 2px;border-bottom:1px solid var(--line)">
+                        <span style="flex:none;width:15px;height:15px;border-radius:999px;background: {{ d.bg }};border:1.5px solid {{ d.bord }};display:inline-flex;align-items:center;justify-content:center"><sc-if value="{{ d.ok }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if></span>
+                        <span style="flex:1;font-size:12.5px;font-weight:600;color: {{ d.col }}">{{ d.label }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+                    <button onClick="{{ viewPub }}" style="border:1px solid #DDDAD2;background:#FFFFFF;border-radius:999px;padding:10px 16px;font-size:12.5px;font-weight:650;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="border-color:#B9B6AD">View public office</button>
+                    <button onClick="{{ openEnqSet }}" style="border:1px solid #DDDAD2;background:#FFFFFF;border-radius:999px;padding:10px 16px;font-size:12.5px;font-weight:650;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="border-color:#B9B6AD">Enquiry settings</button>
+                    <a href="Kallisto Landing.dc.html" style="display:inline-flex;align-items:center;border:none;background:transparent;padding:10px 8px;font-size:12.5px;font-weight:650;color:var(--muted)" style-hover="color:var(--blue)">Back to site →</a>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+
+            <!-- Bottom navigation -->
+            <sc-if value="{{ obNavShow }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:16px;position:sticky;bottom:0;background:#FFFFFF;padding-bottom:8px">
+              <div aria-live="polite" style="min-height:14px;font-size:11px;font-weight:600;color: {{ obSaveNoteCol }}">{{ obSaveNote }}</div>
+              <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+                <sc-if value="{{ obNotFirst }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ obBack }}" style="border:1px solid #DDDAD2;background:#FFFFFF;border-radius:999px;padding:10px 18px;font-size:12.5px;font-weight:650;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="border-color:#B9B6AD">Back</button>
+                </sc-if>
+                <sc-if value="{{ pvAvail }}" hint-placeholder-val="{{ false }}"><button data-mb onClick="{{ togglePrev }}" style="border:1px solid #DDDAD2;background:#FFFFFF;border-radius:999px;padding:10px 16px;font-size:12.5px;font-weight:650;color:var(--ink);cursor:pointer;font-family:inherit">Preview profile</button></sc-if>
+                <div style="flex:1"></div>
+                <sc-if value="{{ obIsReview }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ saveDraft }}" style="border:1px solid #DDDAD2;background:#FFFFFF;border-radius:999px;padding:10px 18px;font-size:12.5px;font-weight:650;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="border-color:#B9B6AD">Save as draft</button>
+                  <button onClick="{{ publish }}" aria-disabled="{{ pubAria }}" style="border:none;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:11px 20px;font-size:12.5px;font-weight:650;cursor: {{ pubCursor }};font-family:inherit;opacity: {{ pubOpacity }};transition:opacity .2s ease" style-hover="background:#33312B">Publish your office</button>
+                </sc-if>
+                <sc-if value="{{ obNotReview }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ obContinue }}" style="border:none;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:11px 22px;font-size:12.5px;font-weight:650;cursor:pointer;font-family:inherit;opacity: {{ contOpacity }}" style-hover="background:#33312B">Continue</button>
+                </sc-if>
+              </div>
+              </div>
+            </sc-if>
+          </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile preview sheet -->
+    <sc-if value="{{ obPrevOpen }}" hint-placeholder-val="{{ false }}">
+      <div data-mb data-screen-label="Mobile preview sheet" style="position:fixed;inset:0;z-index:95;background:rgba(19,19,18,.45);display:flex;align-items:flex-end" onClick="{{ closePrev }}">
+        <div onClick="{{ eatClick }}" style="width:100%;max-height:92vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:16px 14px 28px">
+          <div style="display:flex;align-items:center;justify-content:space-between;max-width:448px;margin:0 auto"><span style="font-size:10px;letter-spacing:.13em;font-weight:650;color:var(--soft)">LIVE PREVIEW</span><button onClick="{{ closePrev }}" aria-label="Close preview" style="border:none;background:transparent;font-size:16px;color:var(--muted);cursor:pointer;font-family:inherit;padding:4px 8px">✕</button></div>
+          <div style="margin:10px auto 0;max-width:448px">
+            <dc-import name="VirtualOfficePreviewCard" hint-size="100%,880px" about-label="{{ pcAboutLabel }}" about-placeholder="{{ pcAboutPh }}" has-year="{{ pcHasYear }}" year-line="{{ pcYearLine }}" office-name="{{ pcName }}" name-col="{{ pcNameCol }}" prof="{{ pcProf }}" prof-col="{{ pcProfCol }}" loc="{{ pcLoc }}" loc-col="{{ pcLocCol }}" mono="{{ pcMono }}" no-logo="{{ pcNoLogo }}" logo-bg="{{ pcLogoBg }}" tags="{{ pcTags }}" tagline="{{ pcTagline }}" tag-col="{{ pcTagCol }}" has-about="{{ pcHasAbout }}" about-skel="{{ pcAboutSkel }}" about="{{ pcAbout }}" has-lang="{{ pcHasLang }}" langs="{{ pcLangs }}" svc-rows="{{ pcSvcRows }}" svc-more="{{ pcSvcMore }}" has-svc="{{ pcHasSvc }}" svc-empty="{{ pcSvcEmpty }}" svc-empty-text="{{ pcSvcEmptyText }}" has-primary="{{ pcHasPrimary }}" primary-name="{{ pcPrimaryName }}" has-ptypes="{{ pcHasPtypes }}" ptypes="{{ pcPtypes }}" status="{{ pcStatus }}" handle-line="{{ pcHandle }}" contact="{{ pcContact }}" stage="{{ pcStage }}" has-loc="{{ pcHasLoc }}" has-handle="{{ pcHasHandle }}" has-social="{{ pcHasSocial }}" social="{{ pcSocial }}" enq-rows="{{ pcEnqRows }}" areas-line="{{ pcAreasLine }}"></dc-import>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- Enquiry settings (post-publish; opened from Review, success and dashboard) -->
+    <sc-if value="{{ enqSetOpen }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Enquiry settings" onClick="{{ closeEnqSet }}" onKeyDown="{{ enqSetKey }}" style="position:fixed;inset:0;z-index:96;background:rgba(19,19,18,.45);display:flex;align-items:center;justify-content:center;padding:20px">
+        <div role="dialog" aria-modal="true" aria-labelledby="enqset-h" onClick="{{ eatClick }}" style="width:min(520px,100%);max-height:86vh;overflow:auto;box-sizing:border-box;background:#FFFFFF;border-radius:16px;box-shadow:0 34px 80px -32px rgba(20,20,18,.5);padding:22px 24px 24px">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+            <div>
+              <div style="font-size:10px;font-weight:650;letter-spacing:.1em;color:var(--soft)">DASHBOARD · SETTINGS</div>
+              <h2 id="enqset-h" style="margin:6px 0 0;font-size:17px;font-weight:700;letter-spacing:-0.01em;color:var(--ink)">Enquiry settings</h2>
+            </div>
+            <button onClick="{{ closeEnqSet }}" aria-label="Close enquiry settings" autoFocus="{{ true }}" style="flex:none;border:none;background:var(--card);color:var(--muted);border-radius:999px;width:26px;height:26px;font-size:13px;line-height:1;cursor:pointer;font-family:inherit" style-focus="outline:2px solid var(--blue);outline-offset:2px">✕</button>
+          </div>
+          <div style="margin-top:12px;display:flex;flex-direction:column">
+            <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)">
+              <div style="flex:1;min-width:0">
+                <div style="font-size:12.5px;font-weight:650;color:var(--ink)">Kallisto inbox</div>
+                <div style="margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--soft)">All enquiries are stored in your Kallisto inbox.</div>
+              </div>
+              <span style="flex:none;display:inline-flex;align-items:center;gap:5px;background:var(--mint-pale);color:var(--mint);border-radius:999px;padding:4px 10px;font-size:10.5px;font-weight:700"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Always on</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)">
+              <div style="flex:1;min-width:0">
+                <div style="font-size:12.5px;font-weight:650;color:var(--ink)">Email notifications</div>
+                <div style="margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Receive an email when a new enquiry arrives · {{ userEmail }}</div>
+              </div>
+              <button onClick="{{ togNE }}" role="switch" aria-checked="{{ neA }}" aria-label="Email notifications" style="flex:none;width:38px;height:22px;border-radius:999px;border:none;cursor:pointer;background: {{ neBg }};position:relative;transition:background .2s ease" style-focus="outline:2px solid var(--blue);outline-offset:2px"><span style="position:absolute;top:3px;left: {{ neX }};width:16px;height:16px;border-radius:999px;background:#FFFFFF;transition:left .2s ease"></span></button>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:11px 0">
+              <div style="flex:1;min-width:0">
+                <div style="font-size:12.5px;font-weight:650;color:var(--ink)">WhatsApp notifications</div>
+                <sc-if value="{{ waNotConnected }}" hint-placeholder-val="{{ true }}"><div style="margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--soft)">Connect WhatsApp to receive enquiry alerts.</div></sc-if>
+                <sc-if value="{{ waConnected }}" hint-placeholder-val="{{ false }}"><div style="margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--soft)">Get a WhatsApp message for each new enquiry.</div></sc-if>
+              </div>
+              <sc-if value="{{ waNotConnected }}" hint-placeholder-val="{{ true }}"><button onClick="{{ connectWA }}" style="flex:none;border:1px solid #DDDAD2;background:#FFFFFF;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:650;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="border-color:#B9B6AD" style-focus="outline:2px solid var(--blue);outline-offset:2px">Connect WhatsApp</button></sc-if>
+              <sc-if value="{{ waConnected }}" hint-placeholder-val="{{ false }}"><button onClick="{{ togNW }}" role="switch" aria-checked="{{ nwA }}" aria-label="WhatsApp notifications" style="flex:none;width:38px;height:22px;border-radius:999px;border:none;cursor:pointer;background: {{ nwBg }};position:relative;transition:background .2s ease" style-focus="outline:2px solid var(--blue);outline-offset:2px"><span style="position:absolute;top:3px;left: {{ nwX }};width:16px;height:16px;border-radius:999px;background:#FFFFFF;transition:left .2s ease"></span></button></sc-if>
+            </div>
+          </div>
+          <div style="margin-top:12px;font-size:12px;font-weight:650;color:var(--ink)">Phone visibility</div>
+          <div role="radiogroup" aria-label="Phone visibility" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:7px">
+            <sc-for list="{{ phoneOpts }}" as="c" hint-placeholder-count="3">
+              <button onClick="{{ c.tog }}" role="radio" aria-checked="{{ c.aria }}" style="border:1.5px solid {{ c.bord }};background: {{ c.bg }};color: {{ c.col }};border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit" style-focus="outline:2px solid var(--blue);outline-offset:1px">{{ c.label }}</button>
+            </sc-for>
+          </div>
+          <p style="margin:8px 0 0;font-size:11.5px;line-height:1.5;color:var(--soft)">Your phone number stays private unless you choose to display it.</p>
+          <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:13px">
+            <div style="font-size:12px;font-weight:650;color:var(--ink)">Enquiry preferences <span style="font-weight:550;color:var(--soft)">· optional</span></div>
+            <div data-2col style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div><label for="ob-budget" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Minimum project budget</label>
+                <select id="ob-budget" value="{{ obBudget }}" onChange="{{ setObBudget }}" style="margin-top:6px;width:100%;border:1px solid #DCE3EC;border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--ink);background:#F7F9FC;outline:none;font-family:inherit;cursor:pointer" style-focus="border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,0.10)"><sc-for list="{{ budgetOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o }}">{{ o }}</option></sc-for></select></div>
+              <div><label for="ob-start" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Preferred project start</label>
+                <select id="ob-start" value="{{ obStart }}" onChange="{{ setObStart }}" style="margin-top:6px;width:100%;border:1px solid #DCE3EC;border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--ink);background:#F7F9FC;outline:none;font-family:inherit;cursor:pointer" style-focus="border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,0.10)"><sc-for list="{{ startOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o }}">{{ o }}</option></sc-for></select></div>
+            </div>
+            <div style="margin-top:13px;display:flex;align-items:center;gap:10px">
+              <button onClick="{{ toggleRemote }}" role="switch" aria-checked="{{ remoteA }}" aria-label="Open to remote consultation" style="flex:none;width:38px;height:22px;border-radius:999px;border:none;cursor:pointer;background: {{ remoteBg }};position:relative;transition:background .2s ease" style-focus="outline:2px solid var(--blue);outline-offset:2px"><span style="position:absolute;top:3px;left: {{ remoteX }};width:16px;height:16px;border-radius:999px;background:#FFFFFF;transition:left .2s ease"></span></button>
+              <span style="font-size:12.5px;color:var(--ink);font-weight:550">Open to remote consultation</span>
+            </div>
+          </div>
+          <div style="margin-top:18px;display:flex;justify-content:flex-end">
+            <button onClick="{{ closeEnqSet }}" style="border:none;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:10px 20px;font-size:12.5px;font-weight:650;cursor:pointer;font-family:inherit" style-hover="background:#33312B" style-focus="outline:2px solid var(--blue);outline-offset:2px">Done</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- Publish confirmation dialog -->
+    <sc-if value="{{ confirmPub }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Publish confirmation" onClick="{{ cancelPub }}" onKeyDown="{{ pubKey }}" style="position:fixed;inset:0;z-index:97;background:rgba(19,19,18,.45);display:flex;align-items:center;justify-content:center;padding:20px">
+        <div role="dialog" aria-modal="true" aria-labelledby="pub-dialog-h" onClick="{{ eatClick }}" style="width:min(430px,100%);box-sizing:border-box;background:#FFFFFF;border-radius:16px;box-shadow:0 34px 80px -32px rgba(20,20,18,.5);padding:24px 24px 20px">
+          <h2 id="pub-dialog-h" style="margin:0;font-size:17px;font-weight:700;letter-spacing:-0.01em;color:var(--ink)">Publish your Virtual Office?</h2>
+          <p style="margin:9px 0 0;font-size:13px;line-height:1.55;color:var(--muted)">{{ pubDlgLine }}</p>
+          <p style="margin:8px 0 0;font-size:12px;line-height:1.55;color:var(--soft)">You can change enquiry settings, connect WhatsApp and add more profile details after publishing.</p>
+          <div style="margin-top:14px;display:flex;align-items:center;gap:8px;background:var(--card);border-radius:10px;padding:9px 12px">
+            <span style="flex:none;width:6px;height:6px;background:var(--mint);border-radius:999px;display:inline-block"></span>
+            <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:650;color:var(--ink)">{{ pubUrl }}</span>
+          </div>
+          <div style="margin-top:18px;display:flex;justify-content:flex-end;gap:10px">
+            <button onClick="{{ cancelPub }}" style="border:1px solid #DDDAD2;background:#FFFFFF;border-radius:999px;padding:10px 18px;font-size:12.5px;font-weight:650;color:var(--ink);cursor:pointer;font-family:inherit" style-hover="border-color:#B9B6AD" style-focus="outline:2px solid var(--blue);outline-offset:2px">Cancel</button>
+            <button onClick="{{ confirmPublish }}" autoFocus="{{ true }}" style="border:none;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:10px 20px;font-size:12.5px;font-weight:650;cursor:pointer;font-family:inherit;opacity: {{ pubBusyOp }}" style-hover="background:#33312B" style-focus="outline:2px solid var(--blue);outline-offset:2px">{{ pubConfirmLabel }}</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- Public office view (after publishing) -->
+    <sc-if value="{{ pubViewOpen }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Public office view" onClick="{{ closePubView }}" style="position:fixed;inset:0;z-index:97;background:rgba(19,19,18,.55);overflow:auto;padding:26px 16px 40px">
+        <div onClick="{{ eatClick }}" style="max-width:490px;margin:0 auto">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px 10px">
+            <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:650;color:rgba(255,255,255,.85)">{{ pubUrl }}</span>
+            <button onClick="{{ closePubView }}" aria-label="Close public office view" style="flex:none;border:none;background:rgba(255,255,255,.18);color:#FFFFFF;border-radius:999px;width:26px;height:26px;font-size:13px;line-height:1;cursor:pointer;font-family:inherit">✕</button>
+          </div>
+          <dc-import name="VirtualOfficePreviewCard" hint-size="100%,880px" about-label="{{ pcAboutLabel }}" about-placeholder="{{ pcAboutPh }}" has-year="{{ pcHasYear }}" year-line="{{ pcYearLine }}" office-name="{{ pcName }}" name-col="{{ pcNameCol }}" prof="{{ pcProf }}" prof-col="{{ pcProfCol }}" loc="{{ pcLoc }}" loc-col="{{ pcLocCol }}" mono="{{ pcMono }}" no-logo="{{ pcNoLogo }}" logo-bg="{{ pcLogoBg }}" tags="{{ pcTags }}" tagline="{{ pcTagline }}" tag-col="{{ pcTagCol }}" has-about="{{ pcHasAbout }}" about-skel="{{ pcAboutSkel }}" about="{{ pcAbout }}" has-lang="{{ pcHasLang }}" langs="{{ pcLangs }}" svc-rows="{{ pcSvcRows }}" svc-more="{{ pcSvcMore }}" has-svc="{{ pcHasSvc }}" svc-empty="{{ pcSvcEmpty }}" svc-empty-text="{{ pcSvcEmptyText }}" has-primary="{{ pcHasPrimary }}" primary-name="{{ pcPrimaryName }}" has-ptypes="{{ pcHasPtypes }}" ptypes="{{ pcPtypes }}" status="{{ pcStatus }}" handle-line="{{ pcHandle }}" contact="{{ pcContact }}" stage="review" has-loc="{{ pcHasLoc }}" has-handle="{{ pcHasHandle }}" has-social="{{ pcHasSocial }}" social="{{ pcSocial }}" enq-rows="{{ pcEnqRows }}" areas-line="{{ pcAreasLine }}"></dc-import>
+        </div>
+      </div>
+    </sc-if>
+  </sc-if>
+
+  <!-- Toast -->
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#FFFFFF;border-radius:999px;padding:10px 18px;font-size:12.5px;font-weight:600;box-shadow:0 16px 40px -16px rgba(20,20,18,.4);z-index:99">{{ toast }}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;background&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;options&quot;:[&quot;#F4F3EF&quot;,&quot;#FCFBF8&quot;,&quot;#F6F6F4&quot;,&quot;#F2F1EC&quot;],&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand — blank inherits the landing page theme&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;options&quot;:[&quot;#2668E8&quot;,&quot;#5B4FCF&quot;,&quot;#7B5BE6&quot;],&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand — blank inherits the landing page theme&quot;}}">
+class Component extends DCLogic {
+  DEMO = '482913';
+  KEY = 'kallisto_vo_draft_v1';
+
+  state = {
+    view: 'login', email: '', emailError: '', loading: false,
+    otp: ['', '', '', '', '', ''], otpError: '', otpExpired: false, seconds: 45,
+    identity: null, savedFlash: false, toast: '',
+    stOpen: false, stQ: '', ctOpen: false, ctQ: '', areaInput: ''
+  };
+
+  IN_STATES = [
+    'Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'
+  ];
+  CITY_MAP = {
+    'Kerala': ['Thiruvananthapuram','Kollam','Pathanamthitta','Alappuzha','Kottayam','Idukki','Ernakulam','Kochi','Thrissur','Palakkad','Malappuram','Kozhikode','Wayanad','Kannur','Kasaragod','Attingal','Kayamkulam','Guruvayur'],
+    'Karnataka': ['Bengaluru','Mysuru','Mangaluru','Hubballi','Belagavi','Kalaburagi','Davanagere','Ballari','Shivamogga','Tumakuru','Udupi','Vijayapura'],
+    'Tamil Nadu': ['Chennai','Coimbatore','Madurai','Tiruchirappalli','Salem','Tirunelveli','Tiruppur','Vellore','Erode','Thoothukudi','Thanjavur','Dindigul'],
+    'Maharashtra': ['Mumbai','Pune','Nagpur','Nashik','Thane','Aurangabad','Solapur','Kolhapur','Amravati','Navi Mumbai','Sangli','Nanded'],
+    'Delhi': ['New Delhi','Delhi','Dwarka','Rohini','Saket','Karol Bagh','Pitampura','Janakpuri'],
+    'Telangana': ['Hyderabad','Warangal','Nizamabad','Karimnagar','Khammam','Ramagundam','Secunderabad','Mahbubnagar'],
+    'Gujarat': ['Ahmedabad','Surat','Vadodara','Rajkot','Bhavnagar','Jamnagar','Gandhinagar','Junagadh','Anand'],
+    'Uttar Pradesh': ['Lucknow','Kanpur','Ghaziabad','Agra','Varanasi','Meerut','Noida','Prayagraj','Bareilly','Aligarh','Moradabad'],
+    'West Bengal': ['Kolkata','Howrah','Durgapur','Asansol','Siliguri','Bardhaman','Malda','Kharagpur'],
+    'Rajasthan': ['Jaipur','Jodhpur','Udaipur','Kota','Ajmer','Bikaner','Bhilwara','Alwar'],
+    'Punjab': ['Ludhiana','Amritsar','Jalandhar','Patiala','Bathinda','Mohali','Pathankot'],
+    'Haryana': ['Gurugram','Faridabad','Panipat','Ambala','Hisar','Karnal','Rohtak','Sonipat'],
+    'Madhya Pradesh': ['Bhopal','Indore','Jabalpur','Gwalior','Ujjain','Sagar','Ratlam'],
+    'Andhra Pradesh': ['Visakhapatnam','Vijayawada','Guntur','Nellore','Tirupati','Kurnool','Rajahmundry','Kadapa'],
+    'Bihar': ['Patna','Gaya','Bhagalpur','Muzaffarpur','Darbhanga','Purnia','Arrah'],
+    'Goa': ['Panaji','Margao','Vasco da Gama','Mapusa','Ponda'],
+    'Odisha': ['Bhubaneswar','Cuttack','Rourkela','Berhampur','Sambalpur','Puri'],
+    'Assam': ['Guwahati','Silchar','Dibrugarh','Jorhat','Nagaon','Tinsukia'],
+    'Jharkhand': ['Ranchi','Jamshedpur','Dhanbad','Bokaro','Hazaribagh','Deoghar'],
+    'Chhattisgarh': ['Raipur','Bhilai','Bilaspur','Korba','Durg','Raigarh'],
+    'Uttarakhand': ['Dehradun','Haridwar','Roorkee','Haldwani','Rishikesh','Nainital'],
+    'Himachal Pradesh': ['Shimla','Solan','Mandi','Dharamshala','Kullu'],
+    'Jammu and Kashmir': ['Srinagar','Jammu','Anantnag','Baramulla','Udhampur'],
+    'Puducherry': ['Puducherry','Karaikal','Yanam','Mahe'],
+    'Chandigarh': ['Chandigarh']
+  };
+  titleCase(v) {
+    return String(v || '').replace(/\s+/g, ' ').trim()
+      .split(' ').map((w) => w.split('-').map((p) => p ? p.charAt(0).toUpperCase() + p.slice(1).toLowerCase() : p).join('-')).join(' ')
+      .replace(/\b(And|Of|The)\b/g, (m) => m.toLowerCase());
+  }
+  citiesFor(state) { return this.CITY_MAP[state] || []; }
+  pickState(st) {
+    const d = this.ob();
+    const cur = d.city || '';
+    const valid = cur && this.citiesFor(st).some((c) => c.toLowerCase() === cur.toLowerCase());
+    // Clear the City if it is no longer valid for the newly chosen State.
+    this.setOb({ state: st, city: valid ? cur : '' });
+    this.setState({ stOpen: false, stQ: '', ctOpen: false, ctQ: '' });
+  }
+  pickCity(c) {
+    this.setOb({ city: this.titleCase(c) });
+    this.setState({ ctOpen: false, ctQ: '' });
+  }
+  addArea(raw) {
+    const d = this.ob();
+    const v = this.titleCase(raw != null ? raw : this.state.areaInput);
+    if (!v) { this.setState({ areaInput: '' }); return; }
+    const arr = Array.isArray(d.areas) ? d.areas.slice() : [];
+    if (!arr.some((a) => a.toLowerCase() === v.toLowerCase())) { arr.push(v); this.setOb({ areas: arr }); }
+    this.setState({ areaInput: '' });
+  }
+  removeArea(name) {
+    const d = this.ob();
+    const arr = (d.areas || []).filter((a) => a !== name);
+    this.setOb({ areas: arr, primaryArea: d.primaryArea === name ? '' : d.primaryArea });
+  }
+  togglePrimary(name) {
+    const d = this.ob();
+    this.setOb({ primaryArea: d.primaryArea === name ? '' : name });
+  }
+  addLang(raw) {
+    const d = this.ob();
+    const v = this.titleCase(raw != null ? raw : this.state.langQ);
+    if (!v) { this.setState({ langQ: '' }); return; }
+    const arr = Array.isArray(d.languages) ? d.languages.slice() : [];
+    if (!arr.some((l) => l.toLowerCase() === v.toLowerCase())) { arr.push(v); this.setOb({ languages: arr }); }
+    this.setState({ langQ: '', langOpen: true });
+  }
+  removeLang(name) {
+    const d = this.ob();
+    this.setOb({ languages: (d.languages || []).filter((l) => l !== name) });
+  }
+  addCustomSvc() {
+    const d = this.ob();
+    const v = this.titleCase(String(this.state.customSvc || '').trim().slice(0, 50));
+    if (!v) { this.flash('Enter a service name'); return; }
+    if (d.services.some((x) => x.toLowerCase() === v.toLowerCase())) { this.flash('That service is already added'); this.setState({ customSvc: '' }); return; }
+    if (d.services.length >= 12) { this.flash('Maximum 12 services'); return; }
+    const custom = (d.custom || []).some((x) => x.toLowerCase() === v.toLowerCase()) ? (d.custom || []) : (d.custom || []).concat([v]);
+    this.setOb({ custom, services: d.services.concat([v]) });
+    this.setState({ customSvc: '' });
+  }
+  addCustomPtype() {
+    const d = this.ob();
+    const v = this.titleCase(String(this.state.ptypeCustom || '').trim().slice(0, 50));
+    if (!v) { this.flash('Enter a project type'); return; }
+    const arr = Array.isArray(d.ptypeArr) ? d.ptypeArr : [];
+    if (arr.some((x) => x.toLowerCase() === v.toLowerCase())) { this.flash('That project type is already added'); this.setState({ ptypeCustom: '' }); return; }
+    const customPtypes = (d.customPtypes || []).some((x) => x.toLowerCase() === v.toLowerCase()) ? (d.customPtypes || []) : (d.customPtypes || []).concat([v]);
+    this.setOb({ customPtypes, ptypeArr: arr.concat([v]) });
+    this.setState({ ptypeCustom: '' });
+  }
+
+  applyBrand() {
+    let sa = null, sb = null;
+    try { sa = localStorage.getItem('kallisto_theme_accent'); sb = localStorage.getItem('kallisto_theme_bg'); } catch (e) {}
+    document.body.style.setProperty('--blue', this.props.accent || sa || '#2668E8');
+    const inOb = this.state.view === 'ob' || this.state.view === 'dash';
+    document.body.style.background = inOb ? '#FFFFFF' : (this.props.background || sb || '#F4F3EF');
+  }
+
+  componentDidMount() {
+    this.applyBrand();
+    this._onTheme = (e) => { if (!e.key || String(e.key).indexOf('kallisto_theme_') === 0) this.applyBrand(); };
+    window.addEventListener('storage', this._onTheme);
+    this._onRz = () => this.forceUpdate();
+    window.addEventListener('resize', this._onRz);
+    // hash routing
+    const applyHash = () => {
+      const h = (location.hash || '').replace(/^#\/?/, '');
+      if (['login', 'signup', 'partner'].includes(h)) { this.setState({ view: h, emailError: '', otpError: '' }); return; }
+      if (h.indexOf('onboarding/') === 0) {
+        const st = h.split('/')[1];
+        if (st === 'practice-type') { this.enterOb('profession', true); this.setState({ sub1: 'type' }); return; }
+        if (st === 'enquiries') { this.enterOb('review', true); history.replaceState(null, '', '#/onboarding/review'); return; }
+        if (this.OB_STEPS.some((x) => x.key === st) || st === 'success') this.enterOb(st, true);
+        return;
+      }
+      if (h === 'dashboard/settings/enquiries') { this.setState({ view: 'dash', enqSetOpen: true }); window.scrollTo(0, 0); return; }
+      if (h === 'dashboard') { this.setState({ view: 'dash' }); window.scrollTo(0, 0); }
+    };
+    applyHash();
+    this._hash = applyHash;
+    window.addEventListener('hashchange', this._hash);
+    // resume draft
+    try {
+      const d = JSON.parse(localStorage.getItem(this.KEY) || 'null');
+      if (d && typeof d === 'object') this.setState({ email: d.email || '', identity: d.identity || null });
+    } catch (e) {}
+  }
+  componentDidUpdate() {
+    this.applyBrand();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('hashchange', this._hash);
+    window.removeEventListener('storage', this._onTheme);
+    if (this._onRz) window.removeEventListener('resize', this._onRz);
+    if (this._hT) clearTimeout(this._hT);
+    if (this._timer) clearInterval(this._timer);
+    if (this._toastT) clearTimeout(this._toastT);
+  }
+
+  save(extra) {
+    try {
+      const cur = JSON.parse(localStorage.getItem(this.KEY) || '{}');
+      localStorage.setItem(this.KEY, JSON.stringify({ ...cur, email: this.state.email, identity: this.state.identity, ...extra }));
+    } catch (e) {}
+  }
+  go(v) {
+    this.setState({ view: v, emailError: '', otpError: '' });
+    if (['login', 'signup', 'partner'].includes(v)) history.replaceState(null, '', '#' + v);
+  }
+  flashToast(msg) {
+    this.setState({ toast: msg });
+    if (this._toastT) clearTimeout(this._toastT);
+    this._toastT = setTimeout(() => this.setState({ toast: '' }), 2600);
+  }
+  startTimer() {
+    if (this._timer) clearInterval(this._timer);
+    this.setState({ seconds: 45, otpExpired: false });
+    this._timer = setInterval(() => {
+      const s = this.state.seconds - 1;
+      if (s <= 0) { clearInterval(this._timer); this.setState({ seconds: 0, otpExpired: true }); }
+      else this.setState({ seconds: s });
+    }, 1000);
+  }
+  validEmail() { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(this.state.email.trim()); }
+
+  sendCode() {
+    if (this.state.loading) return;
+    if (!this.validEmail()) { this.setState({ emailError: 'Enter a valid email address to continue.' }); return; }
+    this.setState({ loading: true, emailError: '' });
+    this.save();
+    setTimeout(() => {
+      this.setState({ loading: false, otp: ['', '', '', '', '', ''], otpError: '' });
+      this.go('otp');
+      this.startTimer();
+    }, 900);
+  }
+  verify() {
+    const code = this.state.otp.join('');
+    if (code.length < 6) { this.setState({ otpError: 'Enter all six digits of the code.' }); return; }
+    if (this.state.otpExpired) { this.setState({ otpError: 'That code has expired — send a new one.' }); return; }
+    if (code !== this.DEMO) { this.setState({ otpError: 'That code doesn’t match. Check your email and try again.', otp: ['', '', '', '', '', ''] }); return; }
+    if (this._timer) clearInterval(this._timer);
+    this.enterOb(this.ob().step || 'profession');
+  }
+
+  OB_STEPS = [
+    { key: 'profession', label: 'Practice' }, { key: 'office', label: 'Office' }, { key: 'profile', label: 'Profile' },
+    { key: 'services', label: 'Services' }, { key: 'review', label: 'Review' }
+  ];
+  PROFS_IND = [
+    { name: 'Architect', desc: 'Design, drawings and approvals' },
+    { name: 'Interior Designer', desc: 'Interiors, selections and styling' },
+    { name: 'Civil Engineer', desc: 'Estimation, supervision, execution' },
+    { name: 'Structural Engineer', desc: 'Structural design and analysis' },
+    { name: 'Project Manager / Consultant', desc: 'Independent project planning, coordination and client representation' }
+  ];
+  PROFS_BIZ = [
+    { name: 'Architecture Firm', desc: 'Architecture, planning and design services' },
+    { name: 'Interior Design Firm', desc: 'Interior design, space planning and turnkey interiors' },
+    { name: 'Engineering Consultancy', desc: 'Civil, structural and technical engineering services' },
+    { name: 'Construction Company', desc: 'Civil, residential and commercial construction' },
+    { name: 'Design & Build Firm', desc: 'Design, coordination and execution under one team' },
+    { name: 'Project Management Consultancy', desc: 'Project planning, cost, quality and delivery management' },
+    { name: 'Turnkey Contractor', desc: 'Complete execution from scope to handover' },
+    { name: 'Builder / Developer', desc: 'Residential, commercial and property development' }
+  ];
+  profList(type) { return type === 'co' ? this.PROFS_BIZ : this.PROFS_IND; }
+  SVC_MAP = {
+    'Architect': ['Architectural Design', 'Residential Design', 'Commercial Design', 'Interior Architecture', 'Renovation', 'Planning and Approvals', 'Project Coordination', 'Site Supervision', 'Design Consultation'],
+    'Interior Designer': ['Residential Interiors', 'Commercial Interiors', 'Space Planning', 'Furniture Design', 'Styling', 'Renovation', 'Turnkey Interiors', 'Site Coordination', 'Material Selection'],
+    'Civil Engineer': ['Quantity Estimation', 'Site Supervision', 'Construction Management', 'Quality Inspection', 'Cost Control', 'Technical Consultation', 'Project Coordination'],
+    'Structural Engineer': ['Structural Design', 'Structural Analysis', 'Foundation Design', 'Structural Audit', 'Retrofitting', 'Peer Review', 'Technical Consultation'],
+    'Project Manager / Consultant': ['Project Planning', 'Scheduling', 'Cost Management', 'Quality Management', 'Vendor Coordination', 'Client Representation', 'Contract Coordination', 'Risk Management'],
+    'Architecture Firm': ['Architecture', 'Master Planning', 'Residential Design', 'Commercial Design', 'Interior Architecture', 'Planning and Approvals', 'Design Management', 'Project Coordination', 'Site Supervision'],
+    'Interior Design Firm': ['Residential Interiors', 'Commercial Interiors', 'Space Planning', 'Turnkey Interiors', 'Furniture Design', 'Material Selection', 'Site Execution', 'Styling'],
+    'Engineering Consultancy': ['Civil Engineering', 'Structural Engineering', 'Quantity Estimation', 'Technical Consultation', 'Site Supervision', 'Quality Inspection', 'Project Coordination'],
+    'Construction Company': ['Civil Construction', 'Residential Construction', 'Commercial Construction', 'Turnkey Construction', 'Renovation', 'Project Management', 'Labour Contracting', 'Material Procurement', 'MEP Coordination'],
+    'Design & Build Firm': ['Architecture', 'Interior Design', 'Turnkey Execution', 'Project Management', 'Procurement', 'Site Supervision', 'Renovation', 'Design Coordination'],
+    'Project Management Consultancy': ['Project Planning', 'Cost Management', 'Scheduling', 'Contract Administration', 'Quality Management', 'Risk Management', 'Vendor Coordination', 'Client Representation'],
+    'Turnkey Contractor': ['Turnkey Construction', 'Turnkey Interiors', 'Procurement', 'Site Execution', 'Labour Management', 'MEP Coordination', 'Handover Management'],
+    'Builder / Developer': ['Residential Development', 'Commercial Development', 'Villas', 'Apartments', 'Plot Development', 'Joint Development', 'Construction Management']
+  };
+  PTYPES = ['Residential', 'Villas', 'Apartments', 'Commercial', 'Retail', 'Hospitality', 'Institutional', 'Industrial', 'Renovation', 'Office Interiors', 'Residential Interiors', 'Mixed Use'];
+  BUDGETS = ['No minimum', '₹5 lakh+', '₹10 lakh+', '₹25 lakh+', '₹50 lakh+', '₹1 crore+'];
+  STARTS = ['Any timeline', 'Immediately', 'Within 1 month', 'Within 3 months', 'Within 6 months'];
+  PHONE_VIS = ['Hidden', 'Reveal after I accept an enquiry', 'Visible publicly'];
+  TAKEN = ['laterite-studio', 'form-ferro', 'gridline-consultants'];
+  OB_KEY = 'kallisto_vo_onboarding_v1';
+
+  ob() {
+    if (this._ob) return this._ob;
+    let o = null;
+    try { o = JSON.parse(localStorage.getItem(this.OB_KEY) || 'null'); } catch (e) {}
+    this._ob = (o && typeof o === 'object') ? o : {};
+    const d = this._ob;
+    d.notifInbox = true; // Kallisto inbox is the primary channel — always on
+    if (d.notifEmail === undefined) d.notifEmail = true;
+    if (d.waConnected === undefined) d.waConnected = false;
+    if (d.waNotif === undefined) d.waNotif = false;
+    if (!d.phoneVis) d.phoneVis = 'Hidden';
+    if (d.officeType === 'my' && d.profession === 'Project Management Consultant') d.profession = 'Project Manager / Consultant';
+    if (d.step === 'enquiries') d.step = 'review'; // Enquiries is no longer a mandatory step
+    if (!d.services) d.services = [];
+    if (!Array.isArray(d.custom)) d.custom = [];
+    if (typeof d.primaryService !== 'string') d.primaryService = '';
+    // One-time services cleanup: project types are now multi-select chips;
+    // operating locations were removed (already collected in the Office step).
+    if (!d._svcV2) {
+      if (typeof d.ptypes === 'string' && d.ptypes.trim() && !Array.isArray(d.ptypeArr)) {
+        d.ptypeArr = d.ptypes.split(',').map((x) => x.trim()).filter(Boolean);
+      }
+      d._svcV2 = true;
+    }
+    if (!Array.isArray(d.ptypeArr)) d.ptypeArr = [];
+    if (!Array.isArray(d.customPtypes)) d.customPtypes = [];
+    // One-time migration: clear stale / cached / test location data so a new
+    // onboarding session starts empty. Never prefill State, City or Areas.
+    if (!d._locV2) {
+      d.city = '';
+      d.state = '';
+      d.areas = [];
+      d.primaryArea = '';
+      delete d.area;
+      d._locV2 = true;
+    }
+    if (!Array.isArray(d.areas)) d.areas = [];
+    if (typeof d.primaryArea !== 'string') d.primaryArea = '';
+    // One-time profile cleanup: website/social removed from core onboarding;
+    // migrate any legacy free-text languages into the multi-select array.
+    if (!d._profV2) {
+      if (typeof d.lang === 'string' && d.lang.trim() && !Array.isArray(d.languages)) {
+        d.languages = d.lang.split(',').map((x) => x.trim()).filter(Boolean);
+      }
+      delete d.web; delete d.insta; delete d.li; delete d.lang;
+      d._profV2 = true;
+    }
+    if (!Array.isArray(d.languages)) d.languages = [];
+    // One-time enquiries cleanup (v3): duplicated service/location filters
+    // removed; budget and start reset to neutral defaults instead of carrying
+    // stale ranges forward; clearer phone-visibility wording.
+    if (!d._enqV3) {
+      delete d.prefCats; delete d.prefLoc; delete d.size; delete d.notifWA;
+      d.budget = 'No minimum';
+      d.start = 'Any timeline';
+      if (d.phoneVis === 'Reveal after enquiry approval') d.phoneVis = 'Reveal after I accept an enquiry';
+      d.enqConfigured = !!d.published;
+      d._enqV3 = true;
+    }
+    if (this.PHONE_VIS.indexOf(d.phoneVis) < 0) d.phoneVis = 'Hidden';
+    if (this.BUDGETS.indexOf(d.budget) < 0) d.budget = 'No minimum';
+    if (this.STARTS.indexOf(d.start) < 0) d.start = 'Any timeline';
+    if (d.enqConfigured === undefined) d.enqConfigured = false;
+    return d;
+  }
+  setOb(patch) {
+    Object.assign(this.ob(), patch);
+    let ok = true;
+    try { localStorage.setItem(this.OB_KEY, JSON.stringify(this._ob)); } catch (e) { ok = false; }
+    if (!ok) { this._saveState = 'error'; this.forceUpdate(); return; }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) { this._saveState = 'offline'; this.forceUpdate(); return; }
+    // "Saving…" then settle to "Changes saved" — never shown before a real change.
+    this._saveState = 'saving';
+    if (this._saveT) clearTimeout(this._saveT);
+    this._saveT = setTimeout(() => { this._saveState = 'saved'; this.forceUpdate(); }, 550);
+    this.forceUpdate();
+  }
+  resetSaveNote() { this._saveState = ''; if (this._saveT) clearTimeout(this._saveT); }
+  enterOb(step, fromHash) {
+    this._obTried = false;
+    this._touchTag = false; this._touchAbout = false; this._touchYear = false;
+    this.setOb({ step });
+    this.resetSaveNote();
+    this.setState({ view: 'ob', obPrevOpen: false, sub1: null, sub2: null, sub4: null, enqSetOpen: false, confirmPub: false, pubViewOpen: false, langOpen: false, langQ: '' });
+    if (!fromHash) history.replaceState(null, '', '#/onboarding/' + (step === 'profession' ? 'practice-type' : step));
+    window.scrollTo(0, 0);
+  }
+  slugify(v) { return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  stepValid(key) {
+    const d = this.ob();
+    if (key === 'profession') return !!d.officeType;
+    if (key === 'office') return !!(d.profession && this.profList(d.officeType).some((p) => p.name === d.profession) && String(d.name || '').trim() && this.handleState().ok && String(d.state || '').trim() && String(d.city || '').trim() && (d.areas || []).length > 0);
+    if (key === 'profile') return !!(String(d.tagline || '').trim() && String(d.about || '').trim().length >= 80);
+    if (key === 'services') return d.services.length > 0;
+    if (key === 'review') return true;
+    return false;
+  }
+  // Centralized publish gate — the Review checklist and the Publish button
+  // both derive from this single function.
+  isOnboardingPublishReady() {
+    return ['profession', 'office', 'profile', 'services'].every((k) => this.stepValid(k));
+  }
+  openEnqSet() {
+    this.setState({ enqSetOpen: true });
+    if (this.state.view === 'dash') history.replaceState(null, '', '#/dashboard/settings/enquiries');
+  }
+  closeEnqSet() {
+    this.setState({ enqSetOpen: false });
+    if ((location.hash || '').indexOf('settings/enquiries') >= 0) history.replaceState(null, '', '#/dashboard');
+  }
+  handleState() {
+    const d = this.ob();
+    const h = this.slugify(d.handle);
+    if (!String(d.handle || '').trim()) return { ok: false, msg: '', col: 'var(--soft)' };
+    if (h.length < 3) return { ok: false, msg: 'Id must contain at least 3 characters', col: 'var(--red)' };
+    if (this._hChecking) return { ok: false, msg: 'Checking availability…', col: 'var(--soft)' };
+    if (this.TAKEN.indexOf(h) >= 0) return { ok: false, msg: 'This id is already in use', col: 'var(--red)' };
+    return { ok: true, msg: '✓ Available', col: 'var(--mint)' };
+  }
+  readLogo(file) {
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { this.flash('File size must be below 5 MB'); return; }
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { this.flash('Use a JPG, PNG or WEBP image'); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const side = Math.min(img.width, img.height, 512);
+        const c = document.createElement('canvas'); c.width = side; c.height = side;
+        const sx = (img.width - Math.min(img.width, img.height)) / 2, sy = (img.height - Math.min(img.width, img.height)) / 2;
+        c.getContext('2d').drawImage(img, sx, sy, Math.min(img.width, img.height), Math.min(img.width, img.height), 0, 0, side, side);
+        this.setOb({ logo: c.toDataURL('image/jpeg', 0.85) });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  obVals() {
+    const s = this.state;
+    const d = this.ob();
+    const view = s.view;
+    const inOb = view === 'ob' || view === 'dash';
+    const step = d.step && this.OB_STEPS.some((x) => x.key === d.step) ? d.step : (d.step === 'success' ? 'success' : 'profession');
+    const idx = this.OB_STEPS.findIndex((x) => x.key === step);
+    const tried = !!this._obTried;
+    const hs = this.handleState();
+    const sub2 = s.sub2 || 'name';
+    const sub2Valid = sub2 === 'name' ? (!!String(d.name || '').trim() && !!d.profession) : (sub2 === 'handle' ? hs.ok : (!!String(d.state || '').trim() && !!String(d.city || '').trim() && (d.areas || []).length > 0));
+    const sub4 = s.sub4 || 'pick';
+    const svcList = (this.SVC_MAP[d.profession] || this.SVC_MAP['Architect']).concat(d.custom || []);
+    const ptypeArr = Array.isArray(d.ptypeArr) ? d.ptypeArr : [];
+    const ptypeList = this.PTYPES.concat((d.customPtypes || []).filter((x) => this.PTYPES.indexOf(x) < 0));
+    const chipStyle = (on) => ({ bord: on ? 'var(--blue)' : '#DDDAD2', bg: on ? 'color-mix(in srgb, var(--blue) 8%, #FFFFFF)' : '#FFFFFF', col: on ? 'var(--blue)' : 'var(--muted)', aria: on ? 'true' : 'false' });
+    const togVals = (key, on) => ({ ['n' + key + 'A']: on ? 'true' : 'false', ['n' + key + 'Bg']: on ? 'var(--mint)' : '#D8D5CC', ['n' + key + 'X']: on ? '19px' : '3px' });
+    const canPrev = (i) => { for (let j = 0; j < i; j++) { if (!this.stepValid(this.OB_STEPS[j].key)) return false; } return true; };
+    const areasArr = d.areas || [];
+    const areaLine = !areasArr.length ? 'No service areas added yet' : (areasArr.length === 1 ? 'Serving ' + areasArr[0] : (areasArr.length === 2 ? 'Serving ' + areasArr[0] + ' and ' + areasArr[1] : 'Serving ' + areasArr[0] + ', ' + areasArr[1] + ' and ' + (areasArr.length - 2) + ' more'));
+    const phoneLine = d.phoneVis === 'Visible publicly' ? 'Phone visible publicly' : (d.phoneVis === 'Reveal after I accept an enquiry' ? 'Phone revealed after you accept an enquiry' : 'Phone hidden');
+    const advBits = [];
+    if (d.budget !== 'No minimum') advBits.push('Minimum budget ' + d.budget);
+    if (d.start !== 'Any timeline') advBits.push('Start ' + String(d.start).toLowerCase());
+    if (d.remote) advBits.push('Remote consultation');
+    const advLine = advBits.join(' · ');
+    const isDefaultEnq = d.notifEmail === true && d.phoneVis === 'Hidden' && d.budget === 'No minimum' && d.start === 'Any timeline' && !d.remote && !d.waNotif;
+    // Publishing readiness — single source of truth shared by the Review
+    // checklist and the Publish button.
+    const pubReady = this.isOnboardingPublishReady();
+    const handleSlug = this.slugify(d.handle) || 'your-office';
+    const pubUrl = 'kallisto.in/office/' + handleSlug;
+    const mono = (d.name || 'Laterite Studio').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+    const dashDone = { reg: false };
+    const set = (patch) => this.setOb(patch);
+    // preview card computations
+    const profTxt = d.profession || '';
+    const capWords = (t) => t.replace(/(^|[\s,-])[a-z]/g, (m) => m.toUpperCase());
+    const cityTxt = capWords(String(d.city || '').trim());
+    const stateTxt = capWords(String(d.state || '').trim());
+    const locFull = cityTxt ? cityTxt + (stateTxt ? ', ' + stateTxt : '') : '';
+    const svcSel = d.services;
+    const dotPal = ['#8477B3', '#4FA684', '#D9AC4C', '#6E9BC6', '#C07C72', '#5FA3A0'];
+    const pcStage = (view === 'dash' || step === 'review' || step === 'success') ? 'review' : (step === 'profession' ? 'office' : step);
+    // Cumulative preview: the services stage stays compact (up to four rows).
+    const svcOrdered = svcSel.slice();
+    const svcLimit = pcStage === 'services' ? 4 : 6;
+    const svcShow = svcOrdered.slice(0, svcLimit);
+    const stageH = { office: 340, profile: 470, services: 620, enquiries: 430, review: 860 };
+    const cardH = stageH[pcStage] || 700;
+    const vh = (typeof window !== 'undefined' && window.innerHeight) ? window.innerHeight : 900;
+    const zoom = Math.max(0.66, Math.min(1, (vh - 92) / cardH));
+    const pvTopPx = Math.max(12, Math.round((vh - cardH * zoom) / 2) - 6) + 'px';
+    const onPractice = view === 'ob' && step === 'profession';
+    // searchable city results (filtered by chosen state; custom entry allowed)
+    const cityQ = String(s.ctQ || '').toLowerCase().trim();
+    const cityBase = this.citiesFor(d.state);
+    const cityResults = cityBase.filter((c) => c.toLowerCase().indexOf(cityQ) >= 0).map((c) => ({ label: c, raw: c }));
+    const cityQTrim = String(s.ctQ || '').trim();
+    if (cityQTrim && !cityBase.some((c) => c.toLowerCase() === cityQTrim.toLowerCase())) {
+      cityResults.push({ label: 'Use “' + this.titleCase(cityQTrim) + '”', raw: cityQTrim });
+    }
+    const stQ = String(s.stQ || '').toLowerCase().trim();
+    const stMatches = this.IN_STATES.filter((x) => x.toLowerCase().indexOf(stQ) >= 0);
+    const isBiz = d.officeType === 'co';
+    const curYear = new Date().getFullYear();
+    const yStr = String(d.year || '').trim();
+    const yearValid = /^\d{4}$/.test(yStr) && Number(yStr) >= 1900 && Number(yStr) <= curYear;
+    const langsArr = Array.isArray(d.languages) ? d.languages : [];
+    const LANGS = ['English','Hindi','Malayalam','Tamil','Kannada','Telugu','Marathi','Bengali','Gujarati','Punjabi','Urdu','Odia','Assamese','Konkani','Tulu','Kashmiri','Nepali','Sanskrit'];
+    const langQ = String(s.langQ || '').toLowerCase().trim();
+    const langResults = LANGS.filter((l) => l.toLowerCase().indexOf(langQ) >= 0 && !langsArr.some((x) => x.toLowerCase() === l.toLowerCase())).map((l) => ({ label: l, raw: l }));
+    const langQTrim = String(s.langQ || '').trim();
+    if (langQTrim && !LANGS.some((l) => l.toLowerCase() === langQTrim.toLowerCase()) && !langsArr.some((x) => x.toLowerCase() === langQTrim.toLowerCase())) {
+      langResults.push({ label: 'Add “' + this.titleCase(langQTrim) + '”', raw: langQTrim });
+    }
+    // Review checklist — five consolidated sections, each validated by the
+    // same checks its source screen uses (no separate completion state).
+    const aboutTxt = String(d.about || '').trim();
+    const aboutExcerpt = aboutTxt ? (aboutTxt.length > 88 ? aboutTxt.slice(0, 88).trimEnd() + '…' : aboutTxt) : '';
+    const idOk = !!(d.officeType && d.profession && String(d.name || '').trim());
+    const addrOk = !!(hs.ok && String(d.state || '').trim() && String(d.city || '').trim() && areasArr.length > 0);
+    const profOk = this.stepValid('profile');
+    const svcOk = this.stepValid('services');
+
+    const rows5 = [
+      { label: 'Professional identity', ok: idOk,
+        lines: [[(d.officeType ? (isBiz ? 'Business' : 'Individual') : ''), d.profession || ''].filter(Boolean).join(' · '), String(d.name || '').trim(), d.logo ? (isBiz ? 'Logo added' : 'Profile image added') : ''].filter(Boolean),
+        missing: idOk ? '' : (!d.officeType ? 'Choose individual or business' : (!d.profession ? (isBiz ? 'Choose your business category' : 'Choose your profession') : (isBiz ? 'Add your company name' : 'Add your professional name'))),
+        go: () => { this.enterOb('office'); } },
+      { label: 'Public address and location', ok: addrOk,
+        lines: [this.slugify(d.handle) || '', (cityTxt && stateTxt) ? cityTxt + ', ' + stateTxt : '', areasArr.length ? areaLine : ''].filter(Boolean),
+        missing: addrOk ? '' : (!hs.ok ? 'Choose an available public id' : (!(cityTxt && stateTxt) ? 'Add your city and state' : 'Add at least one area you serve')),
+        go: () => { this.enterOb('office'); this.setState({ sub2: hs.ok ? 'loc' : 'handle' }); } },
+      { label: 'Profile', ok: profOk,
+        lines: [String(d.tagline || '').trim(), aboutExcerpt, yearValid ? (isBiz ? 'Established ' + yStr : 'Practising since ' + yStr) : '', langsArr.length ? 'Languages · ' + langsArr.join(', ') : ''].filter(Boolean),
+        missing: profOk ? '' : (!String(d.tagline || '').trim() ? 'Add your tagline' : 'Write at least 80 characters about ' + (isBiz ? 'your company' : 'your practice')),
+        go: () => this.enterOb('profile') },
+      { label: 'Services', ok: svcOk,
+        lines: [d.services.length ? d.services.length + (d.services.length === 1 ? ' service selected' : ' services selected') : '', d.services.length ? d.services.slice(0, 3).join(', ') + (d.services.length > 3 ? ' +' + (d.services.length - 3) : '') : '', ptypeArr.length ? 'Project types · ' + ptypeArr.join(', ') : ''].filter(Boolean),
+        missing: svcOk ? '' : 'Select at least one service',
+        go: () => this.enterOb('services') },
+      { label: 'Enquiries', ok: true, info: true,
+        okLabel: isDefaultEnq ? 'Default settings applied' : 'Custom settings applied',
+        lines: [(d.notifEmail ? 'Enquiries will arrive in your Kallisto inbox and email.' : 'Enquiries will arrive in your Kallisto inbox.'), (d.phoneVis === 'Hidden' ? 'Your phone number will remain hidden.' : phoneLine + '.'), advLine].filter(Boolean),
+        missing: '',
+        go: () => this.openEnqSet() }
+    ];
+    return {
+      inOnboarding: inOb,
+      authDisplay: inOb ? 'none' : 'flex',
+      obStepLabel: step === 'success' ? 'Published' : 'Step ' + (idx + 1) + ' of 5',
+      obSteps: this.OB_STEPS.map((st, i) => {
+        const active = i === idx && step !== 'success' && view === 'ob';
+        const done = this.stepValid(st.key) && (i < idx || step === 'success' || view === 'dash');
+        const clickable = canPrev(i);
+        return {
+          label: st.label, cur: active ? 'step' : null,
+          rowBg: active ? 'rgba(37,99,235,.08)' : 'transparent',
+          col: active ? 'var(--ink)' : (done ? '#3B3830' : (clickable ? 'var(--muted)' : '#B8B5AC')),
+          wt: active ? '700' : '600',
+          indBg: done ? '#2563EB' : 'transparent',
+          indBord: (done || active) ? '#2563EB' : '#D8D5CC',
+          done: done, isCur: active && !done,
+          cursor: clickable ? 'pointer' : 'default',
+          click: () => { if (clickable) this.enterOb(st.key); }
+        };
+      }),
+      saveExit: () => { this.go('login'); this.flash('Progress saved — log back in anytime to continue'); },
+      helpFlash: () => this.flash('Guides and support arrive with the dashboard'),
+      obProgPct: (step === 'success' ? 100 : Math.round(((idx + 1) / 5) * 100)) + '%',
+      userEmail: (s.email || '').trim() || 'you@practice.in',
+      userInitial: ((s.email || 'Y').trim().charAt(0) || 'Y').toUpperCase(),
+      obSaveNote: ({ saving: 'Saving…', saved: 'Changes saved', error: 'Unable to save', offline: 'Offline changes pending' })[this._saveState] || '',
+      obSaveNoteCol: this._saveState === 'error' ? 'var(--red)' : (this._saveState === 'saved' ? 'var(--mint)' : 'var(--soft)'),
+      ob1A: view === 'ob' && step === 'profession',
+      ob2A: view === 'ob' && step === 'office' && sub2 === 'name',
+      ob2B: view === 'ob' && step === 'office' && sub2 === 'handle',
+      ob2C: view === 'ob' && step === 'office' && sub2 === 'loc',
+      ob4A: view === 'ob' && step === 'services' && sub4 === 'pick',
+      ob4B: view === 'ob' && step === 'services' && sub4 === 'focus',
+      tMyOn: d.officeType === 'my', tCoOn: d.officeType === 'co',
+      obS1: view === 'ob' && step === 'profession', obS2: view === 'ob' && step === 'office', obS3: view === 'ob' && step === 'profile',
+      obS4: view === 'ob' && step === 'services', obS6: view === 'ob' && step === 'review',
+      obSuccess: view === 'ob' && step === 'success', obDash: view === 'dash',
+      obNavShow: view === 'ob' && step !== 'success',
+      obNotFirst: view === 'ob' && step !== 'success' && idx > 0,
+      obIsReview: step === 'review', obNotReview: step !== 'review' && step !== 'success',
+      obBack: () => {
+        this._obTried = false;
+        this.resetSaveNote();
+        if (step === 'office' && sub2 === 'handle') { this.setState({ sub2: 'name' }); return; }
+        if (step === 'office' && sub2 === 'loc') { this.setState({ sub2: 'handle' }); return; }
+        if (step === 'profile') { this.enterOb('office'); this.setState({ sub2: 'loc' }); return; }
+        if (step === 'services' && sub4 === 'focus') { this.setState({ sub4: 'pick' }); window.scrollTo(0, 0); return; }
+        if (step === 'review') { this.enterOb('services'); this.setState({ sub4: 'focus' }); return; }
+        this.enterOb(this.OB_STEPS[Math.max(0, idx - 1)].key);
+      },
+      obContinue: () => {
+        if (step === 'profession') {
+          if (d.officeType) { this._obTried = false; this.enterOb('office'); }
+          else { this._obTried = true; this.forceUpdate(); }
+          return;
+        }
+        if (step === 'office' && sub2 !== 'loc') {
+          if (sub2Valid) {
+            this._obTried = false;
+            if (sub2 === 'name' && !d.handleEdited) { const hSug = this.slugify(d.name); if (hSug && hSug !== d.handle) set({ handle: hSug }); }
+            this.resetSaveNote();
+            this.setState({ sub2: sub2 === 'name' ? 'handle' : 'loc' });
+          }
+          else { this._obTried = true; this.forceUpdate(); }
+          return;
+        }
+        if (step === 'services' && sub4 === 'pick') {
+          if (d.services.length > 0) { this._obTried = false; this.resetSaveNote(); this.setState({ sub4: 'focus' }); window.scrollTo(0, 0); }
+          else { this._obTried = true; this.forceUpdate(); }
+          return;
+        }
+        if (this.stepValid(step)) { this._obTried = false; this.enterOb(this.OB_STEPS[Math.min(4, idx + 1)].key); }
+        else { this._obTried = true; this.forceUpdate(); }
+      },
+      contOpacity: (step === 'profession' ? !!d.officeType : (step === 'office' ? sub2Valid : (step === 'services' ? (sub4 === 'pick' ? d.services.length > 0 : this.stepValid('services')) : this.stepValid(step)))) ? '1' : '0.55',
+      obPrevOpen: !!s.obPrevOpen,
+      togglePrev: () => this.setState({ obPrevOpen: !s.obPrevOpen }),
+      closePrev: () => this.setState({ obPrevOpen: false }),
+      // step 1
+
+      pickMy: () => { this._obTried = false; const ok = this.PROFS_IND.some((p) => p.name === d.profession); set({ officeType: 'my', practiceType: 'individual', profession: ok ? d.profession : null, services: ok ? d.services : [] }); },
+      pickCo: () => { this._obTried = false; const ok = this.PROFS_BIZ.some((p) => p.name === d.profession); set({ officeType: 'co', practiceType: 'business', profession: ok ? d.profession : null, services: ok ? d.services : [] }); },
+      tMyA: d.officeType === 'my' ? 'true' : 'false', tCoA: d.officeType === 'co' ? 'true' : 'false',
+      tMyB: d.officeType === 'my' ? 'var(--blue)' : 'var(--line)', tCoB: d.officeType === 'co' ? 'var(--blue)' : 'var(--line)',
+      tMyBg: d.officeType === 'my' ? 'color-mix(in srgb, var(--blue) 5%, #FFFFFF)' : '#FFFFFF', tCoBg: d.officeType === 'co' ? 'color-mix(in srgb, var(--blue) 5%, #FFFFFF)' : '#FFFFFF',
+      err1: tried && !d.officeType ? 'Choose individual or business to continue' : '',
+      // step 2
+      obName: d.name || '', setObName: (e) => set({ name: e.target.value }),
+      obHandle: d.handle || '',
+      setObHandle: (e) => { const v = this.slugify(e.target.value); this._hChecking = true; if (this._hT) clearTimeout(this._hT); this._hT = setTimeout(() => { this._hChecking = false; this.forceUpdate(); }, 550); set({ handle: v, handleEdited: true }); },
+      obHandlePh: this.slugify(d.name) || 'sthira-works',
+      handleMsg: hs.msg, handleCol: hs.col,
+      // ---- Location · State (searchable) ----
+      stValue: s.stOpen ? s.stQ : (d.state || ''),
+      stFocus: () => this.setState({ stOpen: true, stQ: '' }),
+      stType: (e) => this.setState({ stOpen: true, stQ: e.target.value }),
+      stBlur: () => { setTimeout(() => this.setState({ stOpen: false }), 140); },
+      stKey: (e) => { if (e.key === 'Escape') this.setState({ stOpen: false }); if (e.key === 'Enter') { e.preventDefault(); if (stMatches.length) this.pickState(stMatches[0]); } },
+      stOpen: !!s.stOpen,
+      stResults: stMatches.map((x) => ({ label: x, pick: (e) => { if (e && e.preventDefault) e.preventDefault(); this.pickState(x); } })),
+      stNone: stMatches.length === 0,
+      // ---- Location · City (searchable, filtered by state) ----
+      cityDisabled: !d.state,
+      cityPh: d.state ? 'Select your city' : 'Select your state first',
+      cityLabelCol: d.state ? 'var(--ink)' : '#A5A29A',
+      ctValue: s.ctOpen ? s.ctQ : (d.city || ''),
+      ctFocus: () => { if (!d.state) return; this.setState({ ctOpen: true, ctQ: '' }); },
+      ctType: (e) => this.setState({ ctOpen: true, ctQ: e.target.value }),
+      ctBlur: () => { setTimeout(() => this.setState({ ctOpen: false }), 140); },
+      ctKey: (e) => { if (e.key === 'Escape') this.setState({ ctOpen: false }); if (e.key === 'Enter') { e.preventDefault(); if (cityResults.length) this.pickCity(cityResults[0].raw); } },
+      ctOpen: !!s.ctOpen && !!d.state,
+      ctResults: cityResults.map((it) => ({ label: it.label, pick: (e) => { if (e && e.preventDefault) e.preventDefault(); this.pickCity(it.raw); } })),
+      ctHint: (d.state && s.ctOpen && !cityQTrim && cityBase.length === 0) ? 'Type to add your city' : '',
+      ctShowHint: !!(d.state && s.ctOpen && !cityQTrim && cityBase.length === 0),
+      // ---- Location · Areas you serve ----
+      areaInput: s.areaInput || '',
+      setAreaInput: (e) => this.setState({ areaInput: e.target.value }),
+      addArea: () => this.addArea(),
+      areaKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.addArea(); } },
+      hasAreas: (d.areas || []).length > 0,
+      areaChips: (d.areas || []).map((name) => { const isP = d.primaryArea === name; return { label: name, plabel: isP ? '★ Primary' : 'Set primary', pcol: isP ? 'var(--blue)' : 'var(--soft)', bord: isP ? 'var(--blue)' : '#DDDAD2', bg: isP ? 'color-mix(in srgb, var(--blue) 7%, #FFFFFF)' : '#FFFFFF', col: 'var(--ink)', mkPrimary: () => this.togglePrimary(name), remove: () => this.removeArea(name) }; }),
+      obCity: d.city || '',
+      showUseCity: !!d.city && !(d.areas || []).some((a) => a.toLowerCase() === String(d.city).toLowerCase()),
+      useCityArea: () => this.addArea(d.city),
+      logoBg: d.logo ? "url('" + d.logo + "')" : null, hasLogo: !!d.logo, noLogo: !d.logo,
+      logoPick: (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; this.readLogo(f); },
+      logoRemove: () => set({ logo: null }),
+      e2name: tried && !String(d.name || '').trim(), e2city: tried && !String(d.city || '').trim(), e2state: tried && !String(d.state || '').trim(), e2area: tried && (d.areas || []).length === 0,
+      // step 3 · profile (Individual / Business aware)
+      p3Heading: isBiz ? 'Tell clients about your company' : 'Tell clients about your practice',
+      p3Copy: isBiz ? 'Explain what your company does, the projects you deliver and the clients you serve.' : 'Explain what you do, the projects you handle and who you work with.',
+      p3TagLabel: isBiz ? 'Company tagline *' : 'Professional tagline *',
+      p3TagPh: isBiz ? 'Integrated design and construction services from concept to handover.' : 'Residential architecture and interiors designed around how people live.',
+      p3AboutLabel: isBiz ? 'About the company *' : 'About your practice *',
+      p3AboutPh: isBiz ? 'Describe your company’s experience, capabilities, project types and the clients you serve.' : 'Describe your experience, approach, project types and the clients you usually work with.',
+      p3YearLabel: isBiz ? 'Year established' : 'Year started',
+      p3LangLabel: isBiz ? 'Languages supported' : 'Languages',
+      obTagline: d.tagline || '', setObTagline: (e) => set({ tagline: e.target.value.slice(0, 120) }),
+      blurTag: () => { this._touchTag = true; this.forceUpdate(); },
+      tlCount: String(d.tagline || '').length + ' / 120',
+      e3tag: (tried || this._touchTag) && !String(d.tagline || '').trim(),
+      e3tagMsg: 'Add a short tagline for your public profile',
+      obAbout: d.about || '', setObAbout: (e) => set({ about: e.target.value.slice(0, 600) }),
+      blurAbout: () => { this._touchAbout = true; this.forceUpdate(); },
+      abCount: String(d.about || '').length + ' / 600',
+      p3AboutHint: (() => { const v = String(d.about || '').trim(); const touched = tried || this._touchAbout; if (touched && !v) return isBiz ? 'Tell clients about your company' : 'Tell clients about your practice'; if (touched && v.length < 80) return 'Add a little more detail so clients can understand what you do'; return isBiz ? 'Mention your experience, capabilities, project types and typical clients.' : 'Mention your experience, approach, project types and typical clients.'; })(),
+      p3AboutHintCol: ((tried || this._touchAbout) && String(d.about || '').trim().length < 80) ? 'var(--red)' : 'var(--soft)',
+      obYear: d.year || '', setObYear: (e) => set({ year: String(e.target.value).replace(/[^0-9]/g, '').slice(0, 4) }),
+      blurYear: () => { this._touchYear = true; this.forceUpdate(); },
+      e3year: !!(this._touchYear && yStr && !yearValid),
+      e3yearMsg: 'Enter a valid four-digit year (not in the future)',
+      langInput: s.langQ || '',
+      langType: (e) => this.setState({ langOpen: true, langQ: e.target.value }),
+      langFocus: () => this.setState({ langOpen: true }),
+      langBlur: () => { setTimeout(() => this.setState({ langOpen: false }), 140); },
+      langKey: (e) => { if (e.key === 'Escape') this.setState({ langOpen: false }); if (e.key === 'Enter') { e.preventDefault(); if (langResults.length) this.addLang(langResults[0].raw); } if (e.key === 'Backspace' && !String(s.langQ || '') && langsArr.length) this.removeLang(langsArr[langsArr.length - 1]); },
+      langOpen: !!s.langOpen,
+      langResults: langResults.map((it) => ({ label: it.label, pick: (e) => { if (e && e.preventDefault) e.preventDefault(); this.addLang(it.raw); } })),
+      langNone: langResults.length === 0,
+      hasLangs: langsArr.length > 0,
+      langChips: langsArr.map((name) => ({ name, remove: () => this.removeLang(name) })),
+      // step 4 · services
+      svcChips: svcList.map((label) => { const on = d.services.indexOf(label) >= 0; return { label, on, ...chipStyle(on), tog: () => { const cur = d.services.slice(); const i = cur.indexOf(label); if (i >= 0) { cur.splice(i, 1); const patch = { services: cur }; if (d.primaryService === label) patch.primaryService = ''; set(patch); } else { if (cur.length >= 12) { this.flash('Maximum 12 services'); return; } cur.push(label); set({ services: cur }); } } }; }),
+      svcCount: d.services.length + ' selected',
+      customOpen: !!s.customOpen, customClosed: !s.customOpen,
+      openCustom: () => this.setState({ customOpen: true, customSvc: '' }),
+      closeCustom: () => this.setState({ customOpen: false, customSvc: '' }),
+      customSvc: s.customSvc || '', setCustomSvc: (e) => this.setState({ customSvc: String(e.target.value).slice(0, 50) }),
+      customKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.addCustomSvc(); } if (e.key === 'Escape') this.setState({ customOpen: false, customSvc: '' }); },
+      addCustomSvc: () => this.addCustomSvc(),
+      e4svc: tried && d.services.length === 0,
+      ptypeChips: ptypeList.map((label) => { const on = ptypeArr.indexOf(label) >= 0; return { label, on, ...chipStyle(on), tog: () => { const cur = ptypeArr.slice(); const i = cur.indexOf(label); if (i >= 0) cur.splice(i, 1); else cur.push(label); set({ ptypeArr: cur }); } }; }),
+      ptypeOpen: !!s.ptypeOpen, ptypeClosed: !s.ptypeOpen,
+      openPtype: () => this.setState({ ptypeOpen: true, ptypeCustom: '' }),
+      closePtype: () => this.setState({ ptypeOpen: false, ptypeCustom: '' }),
+      ptypeCustom: s.ptypeCustom || '', setPtypeCustom: (e) => this.setState({ ptypeCustom: String(e.target.value).slice(0, 50) }),
+      ptypeKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.addCustomPtype(); } if (e.key === 'Escape') this.setState({ ptypeOpen: false, ptypeCustom: '' }); },
+      addCustomPtype: () => this.addCustomPtype(),
+      // step 5 · enquiries — contact + notification control only (services and
+      // areas are read-only summaries; the source data lives in steps 4 and 2).
+      enqSvcLine: 'Receiving enquiries for ' + d.services.length + (d.services.length === 1 ? ' service' : ' services'),
+      enqAreaLine: areaLine,
+      editSvcs: () => this.enterOb('services'),
+      editAreas: () => { this.enterOb('office'); this.setState({ sub2: 'loc' }); },
+      remoteA: d.remote ? 'true' : 'false', remoteBg: d.remote ? 'var(--mint)' : '#D8D5CC', remoteX: d.remote ? '19px' : '3px',
+      toggleRemote: () => set({ remote: !d.remote }),
+      obBudget: d.budget, setObBudget: (e) => set({ budget: e.target.value }), budgetOpts: this.BUDGETS,
+      obStart: d.start, setObStart: (e) => set({ start: e.target.value }), startOpts: this.STARTS,
+      togNE: () => set({ notifEmail: !d.notifEmail }),
+      neA: d.notifEmail ? 'true' : 'false', neBg: d.notifEmail ? 'var(--mint)' : '#D8D5CC', neX: d.notifEmail ? '19px' : '3px',
+      waConnected: !!d.waConnected, waNotConnected: !d.waConnected,
+      togNW: () => set({ waNotif: !d.waNotif }),
+      nwA: d.waNotif ? 'true' : 'false', nwBg: d.waNotif ? 'var(--mint)' : '#D8D5CC', nwX: d.waNotif ? '19px' : '3px',
+      connectWA: () => this.flash('WhatsApp connection ships in a later phase'),
+      phoneOpts: this.PHONE_VIS.map((label) => { const on = d.phoneVis === label; return { label, ...chipStyle(on), tog: () => set({ phoneVis: label }) }; }),
+      enqSetOpen: !!s.enqSetOpen,
+      openEnqSet: () => this.openEnqSet(),
+      closeEnqSet: () => this.closeEnqSet(),
+      enqSetKey: (e) => { if (e.key === 'Escape') this.closeEnqSet(); },
+      // step 6 · review
+      reviewRows: rows5.map((r) => ({ label: r.label, ok: r.ok, bad: !r.ok, lines: r.lines, missing: r.missing, okLabel: r.okLabel || 'Complete', okBg: r.ok ? 'var(--mint)' : '#FFFFFF', okBord: r.ok ? 'var(--mint)' : '#D8D5CC', action: r.info ? 'Change settings' : (r.ok ? 'Edit' : 'Complete this section'), edit: r.go })),
+      pubNote: pubReady ? '' : 'To publish, complete: ' + rows5.filter((r) => !r.ok).map((r) => r.label.toLowerCase()).join(', ') + '.',
+      pubDlgLine: 'Your profile will become publicly accessible. ' + (d.notifEmail ? 'Enquiries will arrive in your Kallisto inbox and email' : 'Enquiries will arrive in your Kallisto inbox') + ', and your phone number will ' + (d.phoneVis === 'Hidden' ? 'remain hidden by default.' : (d.phoneVis === 'Visible publicly' ? 'be visible publicly.' : 'be shared only after you accept an enquiry.')),
+      pubAria: pubReady ? 'false' : 'true',
+      pubOpacity: pubReady ? '1' : '0.5',
+      pubCursor: pubReady ? 'pointer' : 'not-allowed',
+      publish: () => { if (!pubReady) { this._obTried = true; this.forceUpdate(); return; } this.setState({ confirmPub: true }); },
+      confirmPub: !!s.confirmPub,
+      cancelPub: () => { if (!s.publishing) this.setState({ confirmPub: false }); },
+      pubKey: (e) => { if (e.key === 'Escape' && !s.publishing) this.setState({ confirmPub: false }); },
+      pubConfirmLabel: s.publishing ? 'Publishing…' : 'Publish office',
+      pubBusyOp: s.publishing ? '0.6' : '1',
+      confirmPublish: () => {
+        if (s.publishing) return;
+        this.setState({ publishing: true });
+        // The visible status flips to Live only after persistence succeeds.
+        setTimeout(() => {
+          set({ published: true, publishedAt: Date.now(), step: 'success' });
+          this.setState({ publishing: false, confirmPub: false });
+          history.replaceState(null, '', '#/onboarding/success');
+          window.scrollTo(0, 0);
+        }, 900);
+      },
+      saveDraft: () => { this.go('login'); this.flash('Draft saved — log back in anytime to continue'); },
+      // success + dashboard
+      pubUrl,
+      copyPub: () => { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('https://' + pubUrl).then(() => this.flash('Link copied'), () => this.flash('Copy from the address bar')); else this.flash('Copy from the address bar'); },
+      waPub: 'https://wa.me/?text=' + encodeURIComponent((d.name || 'My Virtual Office') + ' — https://' + pubUrl),
+      viewPub: () => this.setState({ pubViewOpen: true }),
+      pubViewOpen: !!s.pubViewOpen,
+      closePubView: () => this.setState({ pubViewOpen: false }),
+      goDash: () => { this.setState({ view: 'dash', pubViewOpen: false }); history.replaceState(null, '', '#/dashboard'); window.scrollTo(0, 0); },
+      dashItems: ['Complete verification', 'Add your first portfolio project', 'Add website and social links', 'Connect WhatsApp notifications', 'Review enquiry settings'].concat(isBiz ? ['Add team members'] : []).map((label) => ({ label, ok: false, bg: '#FFFFFF', bord: '#D8D5CC', col: 'var(--ink)' })),
+      // preview — portrait office card
+      pvMono: mono,
+      pvZoom: zoom.toFixed(3),
+      pvTop: pvTopPx,
+      eatClick: (e) => e.stopPropagation(),
+      pcName: String(d.name || '').trim() || 'Your office name',
+      pcNameCol: String(d.name || '').trim() ? '#18161F' : '#ADA9BC',
+      pcProf: profTxt || 'Your profession',
+      pcProfCol: profTxt ? '#75727E' : '#B9B5C6',
+      pcLoc: (cityTxt && stateTxt) ? locFull : '',
+      pcLocCol: '#75727E',
+      pcMono: mono,
+      pcNoLogo: !d.logo,
+      pcLogoBg: d.logo ? "url('" + d.logo + "')" : null,
+      pcTags: [
+        { label: profTxt || 'Profession', bg: 'rgba(150,137,190,.18)', col: '#5C5380', op: profTxt ? '1' : '.55' },
+        { label: svcSel[0] || 'Primary service', bg: '#DCEEE3', col: '#2F6B4D', op: svcSel.length ? '1' : '.55' },
+        { label: cityTxt || 'Location', bg: '#F8F1DF', col: '#87682B', op: cityTxt ? '1' : '.55' }
+      ],
+      pcTagline: String(d.tagline || '').trim() || (isBiz ? 'Your company tagline will appear here.' : 'Your professional tagline will appear here.'),
+      pcTagCol: String(d.tagline || '').trim() ? '#3A3744' : '#B4B0C0',
+      pcAboutLabel: isBiz ? 'ABOUT THE COMPANY' : 'ABOUT THE PRACTICE',
+      pcAboutPh: isBiz ? 'Tell clients about your company, capabilities and approach.' : 'Tell clients about your experience, work and approach.',
+      pcHasAbout: !!String(d.about || '').trim(),
+      pcAboutSkel: !String(d.about || '').trim(),
+      pcAbout: String(d.about || '').trim().slice(0, 190) + (String(d.about || '').length > 190 ? '…' : ''),
+      pcHasYear: yearValid,
+      pcYearLine: yearValid ? (isBiz ? 'Established ' + yStr : 'Practising since ' + yStr) : '',
+      pcHasLang: langsArr.length > 0,
+      pcLangs: langsArr.join(', '),
+      pcSvcRows: svcShow.map((n, i) => ({ name: n, dot: dotPal[i % dotPal.length], col: '#3E3B49', op: '1' })),
+      pcSvcMore: svcOrdered.length > svcLimit ? '+ ' + (svcOrdered.length - svcLimit) + ' more' : '',
+      pcHasSvc: svcSel.length > 0,
+      pcSvcEmpty: svcSel.length === 0,
+      pcSvcEmptyText: 'Your selected services will appear here.',
+      pcHasPrimary: false,
+      pcPrimaryName: '',
+      pcHasPtypes: ptypeArr.length > 0,
+      pcPtypes: ptypeArr.join(', '),
+      pcStatus: (d.published && (step === 'success' || view === 'dash')) ? 'Live · Unverified' : 'Draft · Unverified',
+      pcHandle: pcStage === 'review' ? pubUrl : (this.slugify(d.handle) || ''),
+      pcContact: d.phoneVis === 'Visible publicly' ? 'Phone number visible on the public page' : (d.phoneVis === 'Reveal after I accept an enquiry' ? 'Direct contact is shared after you accept an enquiry' : 'Direct contact stays private unless you share it'),
+      pcStage: pcStage,
+      pvStageLabel: ({ office: 'Public identity', profile: (isBiz ? 'About the company' : 'About the practice'), services: 'Your services', enquiries: 'Enquiry settings', review: 'Your public office card' })[pcStage],
+      pcHasSocial: false,
+      pcSocial: '',
+      pcAreasLine: areasArr.join(', '),
+      // Enquiries preview: a truthful summary of the saved configuration —
+      // never an invented example enquiry.
+      pcEnqRows: (() => {
+        const rows = [
+          { label: 'Accepting enquiries for ' + svcSel.length + (svcSel.length === 1 ? ' service' : ' services'), dot: '#8477B3' },
+          { label: areasArr.length ? 'Serving ' + areasArr.length + (areasArr.length === 1 ? ' area' : ' areas') : 'No service areas yet', dot: '#4FA684' },
+          { label: d.notifEmail ? 'Email notifications on' : 'Email notifications off', dot: '#D9AC4C' },
+          { label: phoneLine, dot: '#6E9BC6' }
+        ];
+        if (d.budget !== 'No minimum') rows.push({ label: 'Minimum budget ' + d.budget, dot: '#C07C72' });
+        if (d.remote) rows.push({ label: 'Open to remote consultation', dot: '#5FA3A0' });
+        return rows;
+      })(),
+      pcHasLoc: !!(cityTxt && stateTxt),
+      pcHasHandle: !!String(d.handle || '').trim(),
+      // practice-type contextual preview + conditional labels
+      pvColDisp: onPractice ? 'none' : 'block',
+      pvShowCard: !onPractice,
+      pvAlign: 'flex-start',
+      pvAvail: view === 'ob' && step !== 'profession',
+      tMyIco: d.officeType === 'my' ? '#2563EB' : '#8F8C84',
+      tCoIco: d.officeType === 'co' ? '#2563EB' : '#8F8C84',
+      ob2Heading: d.officeType === 'co' ? 'Create your virtual office id' : 'Create your professional identity',
+      obNameLabel: d.officeType === 'co' ? 'Office or company name *' : 'Professional name *',
+      obLogoLabel: d.officeType === 'co' ? 'Office logo' : 'Profile image',
+      obNamePh: d.officeType === 'co' ? 'Laterite Studio' : 'Aparna Menon',
+      obProf: d.profession || '',
+      setObProf: (e) => { const v = e.target.value; set({ profession: v || null, services: v === d.profession ? d.services : [] }); },
+      obProfOpts: this.profList(d.officeType).map((p) => p.name),
+      obProfLabel: d.officeType === 'co' ? 'Business category *' : 'Profession *',
+      obProfPh: d.officeType === 'co' ? 'Select your business category' : 'Select your profession',
+      obProfCol: d.profession ? 'var(--ink)' : '#A5A29A',
+      e2prof: tried && !d.profession,
+      e2profMsg: d.officeType === 'co' ? 'Choose your business category' : 'Choose your profession',
+      ob2Copy: d.officeType === 'co' ? 'Add the office name and identity clients will see on your public Virtual Office.' : 'Add the professional name and identity clients will see on your public Virtual Office.',
+      obNameErr: d.officeType === 'co' ? 'Enter your office or company name' : 'Enter your professional name'
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const name = (() => {
+      const p = s.email.split('@')[0] || '';
+      const words = p.replace(/[._-]+/g, ' ').trim().split(' ').filter(Boolean);
+      if (!words.length) return '';
+      return words.map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+    })();
+    const draftMode = s.view !== 'login' && s.view !== 'partner';
+    const firm = s.identity === 'firm';
+    const pvName = draftMode ? (firm ? 'Your practice name' : (name || 'Your name')) : 'Laterite Studio';
+    const handle = draftMode ? ((firm ? 'your-practice' : (name || 'your-name')).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'your-office') : 'laterite-studio';
+    return {
+      isLogin: s.view === 'login', isSignup: s.view === 'signup', isOtp: s.view === 'otp',
+      isWelcome: s.view === 'welcome', isNote: s.view === 'note', isPartner: s.view === 'partner',
+      email: s.email, emailError: s.emailError,
+      setEmail: (e) => { this.setState({ email: e.target.value, emailError: '' }); this.save({ email: e.target.value }); },
+      emailKey: (e) => { if (e.key === 'Enter') this.sendCode(); },
+      sendCode: () => this.sendCode(),
+      ctaLabel: s.loading ? 'Sending code…' : 'Continue with email',
+      ctaOpacity: s.loading ? '0.6' : '1',
+      goSignup: (e) => { if (e && e.preventDefault) e.preventDefault(); this.go('signup'); },
+      goLogin: (e) => { if (e && e.preventDefault) e.preventDefault(); this.go('login'); },
+      social: () => { this.setState({ loading: false }); this.flashToast('Prototype: continuing without a real account'); setTimeout(() => this.go('welcome'), 700); },
+      // OTP
+      demoCode: this.DEMO,
+      otpBoxes: s.otp.map((v, i) => ({
+        i, v, label: 'Digit ' + (i + 1),
+        border: s.otpError ? '#E0B4AB' : '#DCE3EC',
+        set: (e) => {
+          const val = (e.target.value || '').replace(/\D/g, '');
+          const otp = [...this.state.otp];
+          if (val.length > 1) { // paste
+            const chars = val.slice(0, 6).split('');
+            for (let j = 0; j < 6; j++) otp[j] = chars[j] || '';
+            this.setState({ otp, otpError: '' });
+            const last = Math.min(chars.length, 6) - 1;
+            const el = document.querySelector('[data-otp-idx="' + last + '"]'); if (el) el.focus();
+            return;
+          }
+          otp[i] = val;
+          this.setState({ otp, otpError: '' });
+          if (val && i < 5) { const el = document.querySelector('[data-otp-idx="' + (i + 1) + '"]'); if (el) el.focus(); }
+        },
+        key: (e) => {
+          if (e.key === 'Backspace' && !this.state.otp[i] && i > 0) {
+            const el = document.querySelector('[data-otp-idx="' + (i - 1) + '"]'); if (el) el.focus();
+          }
+          if (e.key === 'Enter') this.verify();
+        }
+      })),
+      otpError: s.otpError, otpExpired: s.otpExpired,
+      verify: () => this.verify(),
+      verifyOpacity: s.otp.join('').length === 6 ? '1' : '0.55',
+      timerLabel: s.otpExpired ? 'Code expired' : ('Code expires in 0:' + String(s.seconds).padStart(2, '0')),
+      resend: () => { this.setState({ otp: ['', '', '', '', '', ''], otpError: '' }); this.startTimer(); this.flashToast('New code sent to ' + (s.email || 'your email')); },
+      backToEmail: () => { if (this._timer) clearInterval(this._timer); this.go('signup'); },
+      // Welcome / identity
+      pickIndependent: () => { this.setState({ identity: 'independent', savedFlash: true }); this.save({ identity: 'independent' }); setTimeout(() => this.setState({ savedFlash: false }), 1600); },
+      pickFirm: () => { this.setState({ identity: 'firm', savedFlash: true }); this.save({ identity: 'firm' }); setTimeout(() => this.setState({ savedFlash: false }), 1600); },
+      indBorder: s.identity === 'independent' ? 'var(--ink)' : 'transparent',
+      firmBorder: s.identity === 'firm' ? 'var(--ink)' : 'transparent',
+      indPressed: s.identity === 'independent' ? 'true' : 'false',
+      firmPressed: s.identity === 'firm' ? 'true' : 'false',
+      startSetup: () => { if (!s.identity) { this.flashToast('Choose who this office represents first'); return; } this.go('note'); },
+      startOpacity: s.identity ? '1' : '0.55',
+      savedOpacity: s.savedFlash ? '1' : '0',
+      backToWelcome: () => this.go('welcome'),
+      // Partner
+      partnerJoin: () => this.flashToast('Partner Network onboarding ships in a later phase'),
+      // Preview panel
+      pvVerified: !draftMode,
+      pvDraft: draftMode,
+      pvFilled: !draftMode,
+      pvName,
+      pvInitials: draftMode ? ((pvName || 'V').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()) : 'LS',
+      pvAvatarBg: draftMode ? '#B9B6AD' : 'var(--blue)',
+      pvAvatarRadius: firm ? '10px' : '999px',
+      pvSubline: draftMode ? (firm ? 'Firm or company · identity pending' : 'Independent professional · identity pending') : 'Architecture & Interiors · Kochi',
+      pvHandle: handle,
+      toast: s.toast,
+      ...this.obVals()
+    };
+  }
+}
+</script>
+</body>
+</html>

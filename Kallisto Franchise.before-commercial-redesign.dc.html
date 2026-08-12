@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..800;1,400..700&display=swap" rel="stylesheet">
+<style>
+  html{scroll-behavior:smooth}
+  *{scrollbar-width:none;-ms-overflow-style:none}
+  *::-webkit-scrollbar{display:none;width:0;height:0}
+  body{margin:0;--bg:#FCFBF8;background:var(--bg);color:#131312;font-family:'Hanken Grotesk',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    --blue:#7B5BE6; --ink:#131312; --muted:#67645D; --soft:#8F8C84; --line:#ECE9E2; --panel:color-mix(in srgb, var(--bg) 96.5%, #45412F); --card:color-mix(in srgb, var(--bg) 97.5%, #45412F);
+    --blue-pale:#CBE3F9; --pink:#E45CA5; --pink-pale:#F8CCE4; --purple:#7B5BE6; --purple-pale:#DDD3F8; --mint:#1E9E67; --mint-pale:#D6EDE0; --amber:#E8A13D;}
+  a{color:inherit;text-decoration:none}
+  a:hover{color:var(--blue)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+  ::selection{background:rgba(123,91,230,.15)}
+  input::placeholder,textarea::placeholder{color:#A8A59D}
+  @keyframes kDrift{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}html{scroll-behavior:auto !important}}
+  @media (max-width:1023px){[data-g3]{grid-template-columns:repeat(2,1fr) !important}}
+  @media (max-width:899px){[data-dt]{display:none !important}[data-2col]{grid-template-columns:1fr !important;gap:14px !important}[data-stack]{flex-direction:column !important}}
+  @media (min-width:900px){[data-mb]{display:none !important}}
+  @media (max-width:719px){[data-g3]{grid-template-columns:1fr !important}[data-hero-side]{display:none !important}[data-fcols]{grid-template-columns:1fr 1fr !important}[data-g4]{grid-template-columns:1fr !important}}
+  @media (min-width:720px) and (max-width:1023px){[data-g4]{grid-template-columns:repeat(2,1fr) !important}}
+  @media (max-width:559px){[data-frow]{grid-template-columns:1fr !important}}
+  @media (max-width:639px){[data-step-desk]{display:none !important}}
+  @media (min-width:640px){[data-step-mob]{display:none !important}}
+</style>
+</helmet>
+
+<!-- ============ NAVBAR ============ -->
+<div data-screen-label="Navbar" style="position:fixed;top:0;left:0;right:0;z-index:90;padding:12px 16px 6px">
+  <div style="max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:26px;padding:9px 10px 9px 22px;background:linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.22) 100%) padding-box, linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(101,104,111,.32) 100%) border-box;border:1px solid transparent;backdrop-filter:saturate(1.8) blur(22px);-webkit-backdrop-filter:saturate(1.8) blur(22px);border-radius:999px;transition:box-shadow .35s ease;box-shadow: {{ navShadow }}">
+    <a href="Kallisto Landing.dc.html" style="display:flex;align-items:center;color:var(--ink)" aria-label="Kallisto home"><svg viewBox="373 417 1155 293" style="height:17px;width:auto;display:block" fill="currentColor" role="img" aria-label="Kallisto"><rect x="816.87" y="417.35" width="54" height="288" rx="10" ry="10"></rect><rect x="897.87" y="417.45" width="54" height="288" rx="10" ry="10"></rect><rect x="978.87" y="507.29" width="54" height="198.05" rx="10" ry="10"></rect><path d="M1295.62,544.33v87.32c0,15.84,12.84,28.68,28.68,28.68h6.3c5.52,0,10,4.48,10,10v25c0,5.52-4.48,10-10,10h-14.98c-40.87,0-74-33.13-74-74v-87c0-5.52-4.48-10-10-10h-7.02c-5.52,0-10-4.48-10-10v-25c0-5.52,4.48-10,10-10h7.02c5.52,0,10-4.48,10-10v-25c0-5.52,4.48-10,10-10h34c5.52,0,10,4.48,10,10v25c0,5.52,4.48,10,10,10h24.98c5.52,0,10,4.48,10,10v25c0,5.52-4.48,10-10,10h-24.98c-5.52,0-10,4.48-10,10Z"></path><rect x="978.87" y="444.29" width="54" height="54" rx="10" ry="10"></rect><path d="M488.05,602.4l50.8,88c3.85,6.67-.96,15-8.66,15h-39.27c-3.57,0-6.87-1.91-8.66-5l-56.58-98c-1.79-3.09-1.79-6.91,0-10l56.58-98c1.79-3.09,5.09-5,8.66-5h39.27c7.7,0,12.51,8.33,8.66,15l-50.8,88c-1.79,3.09-1.79,6.91,0,10Z"></path><rect x="373.3" y="417.33" width="54" height="288" rx="10" ry="10"></rect><path d="M668.16,499.83l-108.31,187.63c-4.59,7.94,1.15,17.87,10.32,17.87h216.77c9.17,0,14.91-9.93,10.32-17.87l-108.31-187.63c-4.62-8-16.17-8-20.79,0Z"></path><path d="M1209.52,647.02c0,20.02-5.28,34.74-15.87,44.17-1.23,1.1-2.54,2.13-3.93,3.09-10.12,7.07-24.56,10.75-43.3,11.05h-72.7c-5.52,0-10-4.48-10-10v-25c0-5.52,4.48-10,10-10h58.19c14.01,0,21.01-4.02,21.01-11.16v-2.15c0-6.29-6.14-12.72-18.44-19.29l-4.28-2.54h-.01s-36.87-20.49-36.87-20.49c-14.58-7.43-25.3-15.44-32.16-24.01-6.86-8.58-10.29-19.58-10.29-33.02,0-20.02,5.28-34.74,15.86-44.17,10.58-9.44,27.16-14.16,49.75-14.16h70.24c5.52,0,10,4.47,10,10v25c0,5.52-4.48,10-10.01,10h-10.84s-47.35-.01-47.35-.01c-14.01,0-21.05,4.05-21.05,11.19v2.15c0,6.29,6.14,12.72,18.44,19.29l4.28,2.54h.01s36.87,20.49,36.87,20.49c14.58,7.43,25.3,15.44,32.16,24.01,6.86,8.58,10.29,19.58,10.29,33.02Z"></path><path d="M1527.24,561.09v59.4c0,49.55-40.17,89.72-89.72,89.72h-14.56c-49.55,0-89.72-40.17-89.72-89.72v-59.4c0-49.55,40.17-89.72,89.72-89.72h14.56c49.55,0,89.72,40.17,89.72,89.72ZM1473.24,570.02c0-24.3-19.7-44-44-44h-6.56c-24.3,0-44,19.7-44,44v41.55c0,24.3,19.7,44,44,44h6.56c24.3,0,44-19.7,44-44v-41.55Z"></path></svg></a>
+    <nav data-dt aria-label="Main" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px">
+      <a href="Kallisto Partners.dc.html" style="padding:6px 11px;border-radius:999px;color:#3C3A35;font-weight:550;transition:background .25s ease, color .2s ease" style-hover="color:var(--blue);background:rgba(255,255,255,.5)">Partner Network</a>
+      <a href="#top" aria-current="page" style="padding:6px 11px;border-radius:999px;color:var(--ink);font-weight:650;background:rgba(255,255,255,.5)">Franchise</a>
+      <a href="Kallisto Landing.dc.html" style="padding:6px 11px;border-radius:999px;color:#3C3A35;font-weight:550;transition:background .25s ease, color .2s ease" style-hover="color:var(--blue);background:rgba(255,255,255,.5)">Virtual Office</a>
+    </nav>
+    <div style="flex:1"></div>
+    <a data-dt href="Kallisto Landing.dc.html" style="padding:6px 11px;border-radius:999px;font-size:13.5px;color:#3C3A35;font-weight:550;transition:background .25s ease, color .2s ease" style-hover="color:var(--blue);background:rgba(255,255,255,.5)">Log in</a>
+    <a href="Kallisto Waitlist.dc.html?type=partner" style="display:inline-flex;align-items:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:9px 18px;font-size:13.5px;font-weight:600;transition:background .2s ease" style-hover="background:#33312B;color:#FFFFFF" style-active="transform:scale(.98)">Join the Partner Network</a>
+    <button data-mb onClick="{{ toggleMenu }}" aria-label="Menu" style="border:none;background:transparent;cursor:pointer;padding:8px;display:flex;flex-direction:column;gap:4px">
+      <span style="display:block;width:16px;height:2px;background:var(--ink);border-radius:2px"></span>
+      <span style="display:block;width:16px;height:2px;background:var(--ink);border-radius:2px"></span>
+    </button>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div data-mb role="menu" data-reveal="0" data-reveal-anim="pop" style="max-width:1080px;margin:8px auto 0;background:#FFFFFF;border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;box-shadow:0 20px 40px -24px rgba(20,20,18,.25)">
+      <a href="Kallisto Partners.dc.html" onClick="{{ closeMenu }}" style="padding:12px 14px;font-size:15px;border-radius:10px;color:#3C3A35;font-weight:550" style-hover="background:var(--panel)">Partner Network</a>
+      <a href="#top" onClick="{{ closeMenu }}" style="padding:12px 14px;font-size:15px;border-radius:10px;color:var(--ink);font-weight:650" style-hover="background:var(--panel)">Franchise</a>
+      <a href="Kallisto Landing.dc.html" onClick="{{ closeMenu }}" style="padding:12px 14px;font-size:15px;border-radius:10px;color:#3C3A35;font-weight:550" style-hover="background:var(--panel)">Virtual Office</a>
+      <a href="Kallisto Landing.dc.html" onClick="{{ closeMenu }}" style="padding:12px 14px;font-size:15px;border-radius:10px;color:#3C3A35;font-weight:550" style-hover="background:var(--panel)">Log in</a>
+      <div style="height:1px;background:var(--line);margin:8px 6px"></div>
+      <a href="Kallisto Waitlist.dc.html?type=partner" onClick="{{ closeMenu }}" style="margin:8px 6px 6px;text-align:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:12px 18px;font-size:14.5px;font-weight:600">Join the Partner Network</a>
+    </div>
+  </sc-if>
+</div>
+<div aria-hidden="true" style="height:66px"></div>
+
+<div data-screen-label="Franchise page">
+<!-- ============ HERO ============ -->
+<section id="top" style="position:relative;overflow:hidden;padding:64px 0 0">
+  <sc-if value="{{ showObjects }}" hint-placeholder-val="{{ true }}">
+    <div data-placeholder="hero-hatch" aria-hidden="true" style="position:absolute;inset:0;background-color:#FFFFFF;background-image:repeating-linear-gradient(-45deg, #ECE9E2 0, #ECE9E2 1.5px, transparent 1.5px, transparent 12px)">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 26%, transparent 62%)"></div>
+    </div>
+  </sc-if>
+
+  <div style="max-width:1060px;margin:0 auto;padding:0 24px;text-align:center;position:relative;z-index:5">
+    <div data-reveal="0" style="display:inline-flex;align-items:center;background:color-mix(in srgb, var(--blue) 10%, #FFFFFF);color:var(--blue);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;letter-spacing:.01em">Kallisto Franchise</div>
+    <h1 data-reveal="1" style="margin:18px auto 0;max-width:820px;font-size:clamp(42px,5.4vw,76px);line-height:1.04;font-weight:620;letter-spacing:-0.035em;color:var(--ink);text-wrap:balance">Build the Kallisto construction ecosystem in your city.</h1>
+    <p data-reveal="2" style="margin:18px auto 0;max-width:580px;font-size:15px;line-height:1.55;color:var(--muted)">Operate and grow the local Kallisto Partner Network, activate construction businesses and build a trusted execution ecosystem within an approved territory.</p>
+    <div data-reveal="3" style="margin-top:26px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+      <a href="#apply" style="display:inline-flex;align-items:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;transition:background .2s ease, transform .2s ease" style-hover="background:#33312B;color:#FFFFFF;transform:translateY(-1px)" style-active="transform:translateY(0) scale(.98)">Apply for Franchise</a>
+      <a href="#process" style="display:inline-flex;align-items:center;background:linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.45) 50%, rgba(255,255,255,.22) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;border:1px solid transparent;box-shadow:0 3px 6px rgba(0,0,0,.03), 1px 10px 10px rgba(0,0,0,.03), 2px 23px 14px rgba(0,0,0,.02), inset 0 2px 3px rgba(255,255,255,.9);color:#383A48;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;transition:background .2s ease" style-hover="background:linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.7) 50%, rgba(255,255,255,.45) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;color:#383A48" style-active="transform:scale(.98)">See How It Works</a>
+    </div>
+    <div data-reveal="4" style="margin-top:14px;font-size:12px;color:var(--soft)">An active local operating role — not a passive investment.</div>
+    <div data-reveal="4" style="margin-top:22px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;font-size:13px;font-weight:600;color:var(--blue)">
+      <span style="display:inline-flex;align-items:center;gap:7px"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;background:var(--blue);border-radius:999px"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Approved territory</span>
+      <span style="display:inline-flex;align-items:center;gap:7px"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;background:var(--blue);border-radius:999px"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Local Partner Network</span>
+      <span style="display:inline-flex;align-items:center;gap:7px"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;background:var(--blue);border-radius:999px"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Central platform &amp; tools</span>
+      <span style="display:inline-flex;align-items:center;gap:7px"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;background:var(--blue);border-radius:999px"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Operating playbook</span>
+    </div>
+
+    <!-- Hero visual placeholder -->
+    <div data-reveal="1" style="position:relative;margin:48px auto 0;max-width:900px;min-height:clamp(280px,34vw,400px);display:flex;align-items:center;justify-content:center">
+      <div style="font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,20,18,.42)">Territory workspace preview</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION A — WHAT THE FRANCHISE OPERATES ============ -->
+<section id="operates" data-screen-label="What a franchise operates" style="padding:120px 0 0;scroll-margin-top:90px">
+  <div data-2col style="max-width:1060px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:40px 60px;align-items:center">
+    <div>
+      <div data-reveal="0" style="font-size:13px;font-weight:650;color:var(--blue)">The operating layer</div>
+      <h2 data-reveal="0" style="margin:10px 0 0;max-width:420px;font-size:clamp(25px,2.9vw,31px);line-height:1.18;font-weight:650;letter-spacing:-0.02em;color:var(--ink)">What a Kallisto Franchise operates</h2>
+      <p data-reveal="1" style="margin:14px 0 0;max-width:440px;font-size:13px;line-height:1.6;color:var(--soft)"><strong style="color:var(--ink);font-weight:650">The local operating layer of the Kallisto ecosystem.</strong> The platform and technology stay owned and operated centrally by Kallisto — the franchise runs the territory on top of it.</p>
+      <div data-reveal="2" style="margin-top:24px;display:flex;flex-direction:column;gap:11px">
+        <sc-for list="{{ operates }}" as="o" hint-placeholder-count="5">
+          <div style="display:flex;align-items:center;gap:10px"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;background:var(--blue);border-radius:999px"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="font-size:13px;font-weight:600;color:var(--ink)">{{ o }}</span></div>
+        </sc-for>
+      </div>
+    </div>
+    <div data-reveal="1">
+      <div style="background:var(--blue-pale);border-radius:20px;padding:clamp(20px,3vw,30px)">
+        <div style="min-height:clamp(220px,26vw,300px);display:flex;align-items:center;justify-content:center"><div style="font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,20,18,.42)">Territory workspace preview</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION B — OPPORTUNITY TYPES ============ -->
+<section id="formats" data-screen-label="Franchise formats" style="padding:120px 0 0;scroll-margin-top:90px">
+  <div style="max-width:1060px;margin:0 auto;padding:0 24px">
+    <div data-reveal="0" style="text-align:center;font-size:13px;font-weight:650;color:var(--blue)">Franchise formats</div>
+    <h2 data-reveal="1" style="margin:10px auto 0;max-width:560px;text-align:center;font-size:clamp(26px,3vw,32px);line-height:1.15;font-weight:650;letter-spacing:-0.02em;color:var(--ink);text-wrap:balance">Four ways to operate a territory</h2>
+    <p data-reveal="2" style="margin:14px auto 0;max-width:480px;text-align:center;font-size:13.5px;line-height:1.6;color:var(--muted)">Each format is under evaluation — final formats are confirmed with shortlisted applicants during the selection process.</p>
+
+    <div data-2col style="margin-top:44px;display:grid;grid-template-columns:1.05fr 0.95fr;gap:32px 64px;align-items:start">
+      <div data-screen-label="Format index" data-reveal="1">
+        <sc-for list="{{ opps }}" as="op" hint-placeholder-count="4">
+          <div style="border-bottom:1px solid var(--line)">
+            <button onClick="{{ op.sel }}" aria-expanded="{{ op.aria }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:transparent;border:none;cursor:pointer;padding:20px 2px;text-align:left;font-family:inherit" style-hover="color:var(--blue)">
+              <span style="display:flex;align-items:center;gap:11px"><span style="flex:none;width:12px;height:12px;background: {{ op.mark }};border-radius: {{ op.markR }};display:inline-block"></span><span style="font-size:16.5px;font-weight:700;letter-spacing:-0.01em;color:var(--ink)">{{ op.name }}</span></span>
+              <span style="flex:none;font-size:17px;font-weight:500;color:var(--ink);line-height:1;transform: {{ op.plus }};transition:transform .25s ease">+</span>
+            </button>
+            <div style="display:grid;grid-template-rows: {{ op.rows }};transition:grid-template-rows .28s ease">
+              <div style="overflow:hidden">
+                <div style="padding:0 2px 22px">
+                  <p style="margin:0;max-width:440px;font-size:12.5px;line-height:1.55;color:var(--soft)">{{ op.desc }}</p>
+                  <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center">
+                    <span style="background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:9.5px;font-weight:700;letter-spacing:.04em">Under evaluation</span>
+                    <span style="font-size:12px;color:var(--muted)"><strong style="color:var(--ink);font-weight:650">Suits:</strong> {{ op.profile }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div data-screen-label="Format preview" data-reveal="2" style="position:sticky;top:96px">
+        <div style="background: {{ oppTone }};border-radius:20px;padding:clamp(22px,3vw,32px);transition:background .3s ease">
+          <div style="min-height:clamp(200px,24vw,260px);display:flex;align-items:center;justify-content:center"><div style="font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,20,18,.42)">Franchise format preview</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION C — WHO SHOULD APPLY ============ -->
+<section data-screen-label="Who should apply" style="padding:120px 0 0">
+  <div style="max-width:1060px;margin:0 auto;padding:0 24px">
+    <div data-2col data-reveal="0" style="display:grid;grid-template-columns:1fr 1fr;gap:24px 60px;align-items:start">
+      <div>
+        <div style="font-size:13px;font-weight:650;color:var(--blue)">Applicant profile</div>
+        <h2 style="margin:10px 0 0;max-width:400px;font-size:clamp(25px,2.9vw,31px);line-height:1.18;font-weight:650;letter-spacing:-0.02em;color:var(--ink)">Who should apply</h2>
+      </div>
+      <p style="margin:0;font-size:13px;line-height:1.6;color:var(--soft)"><strong style="color:var(--ink);font-weight:650">This is a qualification, not a pitch.</strong> Applications are evaluated on operating capability, construction-sector context and the strength of your local network — for construction business owners, builders, material operators and entrepreneurs able to build a local team.</p>
+    </div>
+    <div data-placeholder="who-should-apply-media" data-reveal="1" style="position:relative;margin-top:28px;min-height:clamp(300px,42vw,440px);background:#E6D9C4;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:36px 20px;box-sizing:border-box">
+      <div style="position:absolute;inset:0;background:repeating-linear-gradient(-35deg,rgba(255,255,255,.05) 0 60px,rgba(60,40,20,.05) 60px 120px)"></div>
+      <div style="position:relative;font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,20,18,.4)">Applicant profiles</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION D — WHAT KALLISTO PROVIDES ============ -->
+<section id="provides" data-screen-label="What Kallisto provides" style="padding:120px 0 0;scroll-margin-top:90px">
+  <div data-2col style="max-width:1060px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:40px 60px;align-items:center">
+    <div>
+      <div data-reveal="0" style="font-size:13px;font-weight:650;color:var(--blue)">Central support</div>
+      <h2 data-reveal="0" style="margin:10px 0 0;max-width:400px;font-size:clamp(25px,2.9vw,31px);line-height:1.18;font-weight:650;letter-spacing:-0.02em;color:var(--ink)">What Kallisto provides</h2>
+      <p data-reveal="1" style="margin:14px 0 0;max-width:440px;font-size:13px;line-height:1.6;color:var(--soft)"><strong style="color:var(--ink);font-weight:650">The brand, platform and operating infrastructure.</strong> Kallisto runs the central product and operating system — you operate the territory on top of a system that is already built.</p>
+      <div data-reveal="2" data-frow style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:9px 24px">
+        <sc-for list="{{ provides }}" as="p" hint-placeholder-count="10">
+          <div style="display:flex;align-items:center;gap:9px"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;background:var(--blue);border-radius:999px"><svg viewBox="0 0 12 12" style="width:7px;height:7px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="font-size:12.5px;font-weight:600;color:var(--ink)">{{ p }}</span></div>
+        </sc-for>
+      </div>
+    </div>
+    <div data-reveal="1">
+      <div style="background:var(--purple-pale);border-radius:20px;padding:clamp(20px,3vw,30px)">
+        <div style="min-height:clamp(220px,26vw,300px);display:flex;align-items:center;justify-content:center"><div style="font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,20,18,.42)">Kallisto operating system preview</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION E — RESPONSIBILITIES ============ -->
+<section id="responsibilities" data-screen-label="Franchise responsibilities" style="padding:120px 0 0;scroll-margin-top:90px">
+  <div style="max-width:1060px;margin:0 auto;padding:0 24px">
+    <div data-2col data-reveal="0" style="display:grid;grid-template-columns:1fr 1fr;gap:24px 60px;align-items:start">
+      <div>
+        <div style="font-size:13px;font-weight:650;color:var(--pink)">Operator accountability</div>
+        <h2 style="margin:10px 0 0;max-width:400px;font-size:clamp(25px,2.9vw,31px);line-height:1.18;font-weight:650;letter-spacing:-0.02em;color:var(--ink)">What you run</h2>
+      </div>
+      <p style="margin:0;font-size:13px;line-height:1.6;color:var(--soft)"><strong style="color:var(--ink);font-weight:650">An operating role, not a passive investment.</strong> Kallisto provides the system; the franchise is accountable for running the territory to standard — the local provider network, partnerships, service quality, the local team and the Kallisto brand.</p>
+    </div>
+    <div data-placeholder="responsibilities-media" data-reveal="1" style="position:relative;margin-top:28px;min-height:clamp(300px,42vw,440px);background:#D9DDDA;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:36px 20px;box-sizing:border-box">
+      <div style="position:absolute;inset:0;background:repeating-linear-gradient(50deg,rgba(255,255,255,.07) 0 80px,rgba(30,40,35,.04) 80px 160px)"></div>
+      <div style="position:relative;font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,20,18,.4)">Operating responsibilities</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION F — SELECTION PROCESS ============ -->
+<section id="process" data-screen-label="Selection process" style="padding:120px 0 0;scroll-margin-top:90px">
+  <div style="max-width:1060px;margin:0 auto;padding:0 24px">
+    <h2 data-reveal="0" style="margin:0;max-width:480px;font-size:clamp(25px,2.9vw,31px);line-height:1.18;font-weight:650;letter-spacing:-0.02em;color:var(--ink)">The selection process</h2>
+    <p data-reveal="1" style="margin:16px 0 0;max-width:460px;font-size:13px;line-height:1.6;color:var(--soft)"><strong style="color:var(--ink);font-weight:650">Six steps, each a real filter.</strong> Kallisto approves operators, not applications.</p>
+    <div style="margin-top:36px">
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="6">
+        <div data-reveal="0" style="display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;border-top:1px solid var(--line);padding:26px 0">
+          <div style="flex:0 0 52px;font-size:13px;font-weight:700;color:var(--soft);letter-spacing:.08em">{{ st.n }}</div>
+          <div style="flex:1 1 300px">
+            <div style="font-size:16.5px;font-weight:700;color:var(--ink);letter-spacing:-0.01em">{{ st.t }}</div>
+            <p style="margin:6px 0 0;max-width:460px;font-size:13px;line-height:1.6;color:var(--soft)">{{ st.d }}</p>
+          </div>
+          <div data-placeholder="process-step" style="flex:0 0 200px;height:96px;border-radius:12px;background: {{ st.tone }};position:relative;overflow:hidden">
+            <span style="position:absolute;inset:0;background:repeating-linear-gradient(-35deg,rgba(255,255,255,.08) 0 26px,rgba(20,20,18,.03) 26px 52px)"></span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION G — COMMERCIAL INFORMATION ============ -->
+<section id="commercial" data-screen-label="Commercial information" style="padding:120px 0 0;scroll-margin-top:90px">
+  <div style="max-width:1060px;margin:0 auto;padding:0 24px">
+    <div data-reveal="0" style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(28px,4vw,52px)">
+      <div style="display:inline-flex;align-items:center;background:color-mix(in srgb, var(--blue) 10%, #FFFFFF);color:var(--blue);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:650">Commercial information</div>
+      <h2 style="margin:16px 0 0;max-width:520px;font-size:clamp(25px,2.9vw,31px);line-height:1.18;font-weight:650;letter-spacing:-0.02em;color:var(--ink)">Commercial terms are shared after evaluation.</h2>
+      <p style="margin:14px 0 0;max-width:580px;font-size:13.5px;line-height:1.6;color:var(--muted)"><strong style="color:var(--ink);font-weight:650">{{ commercialNotice }}</strong> Nothing below is publicly stated until formats are commercially approved.</p>
+      <div data-frow style="margin-top:22px;max-width:640px;display:grid;grid-template-columns:1fr 1fr;gap:0 40px">
+        <sc-for list="{{ commercialItems }}" as="ci" hint-placeholder-count="6">
+          <div style="display:flex;align-items:center;gap:11px;border-top:1px solid #DFDCD3;padding:10px 0"><span style="flex:none;width:14px;height:14px;border:1.5px solid #C9C2AE;border-radius:999px;display:block"></span><span style="font-size:13px;font-weight:600;color:var(--ink)">{{ ci }}</span></div>
+        </sc-for>
+      </div>
+      <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <a href="{{ packHref }}" style="display:inline-flex;align-items:center;background:linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.45) 50%, rgba(255,255,255,.22) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;border:1px solid transparent;box-shadow:0 3px 6px rgba(0,0,0,.03), 1px 10px 10px rgba(0,0,0,.03), 2px 23px 14px rgba(0,0,0,.02), inset 0 2px 3px rgba(255,255,255,.9);color:#383A48;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;transition:background .2s ease" style-hover="background:linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.7) 50%, rgba(255,255,255,.45) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;color:#383A48" style-active="transform:scale(.98)">Request Franchise Information Pack</a>
+        <span style="font-size:11.5px;color:var(--soft)">{{ territoryNote }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPLICATION ============ -->
+<section id="apply" data-screen-label="Franchise application" style="padding:120px 0 110px;scroll-margin-top:90px">
+  <div style="max-width:760px;margin:0 auto;padding:0 24px">
+
+    <sc-if value="{{ showClosed }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Applications closed" style="background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3vw,34px)">
+        <div style="font-size:13px;font-weight:650;color:var(--blue)">Franchise interest</div>
+        <h2 style="margin:10px 0 0;font-size:22px;font-weight:700;letter-spacing:-0.015em;color:var(--ink)">Applications are paused</h2>
+        <p style="margin:10px 0 0;max-width:420px;font-size:13px;line-height:1.6;color:var(--muted)">Franchise expressions of interest are temporarily paused. Write to <a href="mailto:hello@kallisto.in" style="color:var(--blue);font-weight:650">hello@kallisto.in</a> and the team will contact you when they reopen.</p>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+      <div data-reveal="0" style="font-size:13px;font-weight:650;color:var(--blue)">Franchise interest</div>
+      <h2 data-reveal="1" style="margin:10px 0 0;font-size:clamp(24px,2.8vw,30px);font-weight:650;letter-spacing:-0.02em;color:var(--ink)">Begin the qualification process</h2>
+      <p data-reveal="2" style="margin:10px 0 0;max-width:520px;font-size:13px;line-height:1.6;color:var(--muted)">A short qualification — around three minutes, one step at a time. Submission does not guarantee selection, and this is separate from partner onboarding.</p>
+
+      <form onSubmit="{{ onSubmit }}" noValidate="{{ true }}" aria-busy="{{ submitting }}" style="margin-top:24px;background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,32px);box-shadow:0 24px 60px -40px rgba(20,20,18,.2)">
+
+        <!-- Stepper (desktop) -->
+        <div data-step-desk style="display:flex;align-items:center;gap:0">
+          <sc-for list="{{ stepper }}" as="sp" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;gap:9px;flex: {{ sp.wrapFlex }};min-width:0">
+              <button type="button" onClick="{{ sp.onClick }}" aria-label="{{ sp.label }}" style="flex:none;width:28px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;background: {{ sp.bg }};color: {{ sp.col }};border:1px solid {{ sp.bd }};transition:all .25s ease">
+                <sc-if value="{{ sp.done }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 12 12" style="width:11px;height:11px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+                <sc-if value="{{ sp.showNum }}" hint-placeholder-val="{{ true }}">{{ sp.num }}</sc-if>
+              </button>
+              <span style="font-size:12px;font-weight:600;color: {{ sp.lcol }};white-space:nowrap">{{ sp.label }}</span>
+              <sc-if value="{{ sp.showConn }}" hint-placeholder-val="{{ false }}"><div style="flex:1;height:1.5px;border-radius:2px;background: {{ sp.connBg }};min-width:14px;margin:0 4px"></div></sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <!-- Stepper (mobile) -->
+        <div data-step-mob>
+          <div style="display:flex;align-items:baseline;justify-content:space-between"><span style="font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--soft)">STEP {{ mobStep }} OF 5</span><span style="font-size:12.5px;font-weight:700;color:var(--ink)">{{ stepTitle }}</span></div>
+          <div style="margin-top:9px;height:5px;background:var(--panel);border-radius:999px;overflow:hidden"><div style="width: {{ barPct }};height:100%;background:var(--ink);border-radius:999px;transition:width .3s ease"></div></div>
+        </div>
+
+        <div style="margin-top:22px">
+          <div style="font-size:18px;font-weight:700;letter-spacing:-0.015em;color:var(--ink)">{{ stepTitle }}</div>
+          <p style="margin:5px 0 0;font-size:12.5px;line-height:1.55;color:var(--soft)">{{ stepDesc }}</p>
+        </div>
+
+        <!-- STEP 1 — Personal information -->
+        <sc-if value="{{ showStep1 }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top:18px">
+            <div data-frow style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <label for="fr-fullName" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Full name</label>
+                <input id="fr-fullName" value="{{ v_fullName }}" onChange="{{ set_fullName }}" autoComplete="name" placeholder="Your full name" aria-invalid="{{ inv_fullName }}" style="margin-top:5px;width:100%;box-sizing:border-box;min-height:44px;border:1px solid {{ bd_fullName }};border-radius:8px;padding:9px 12px;font-size:13.5px;color:var(--ink);background:#FFFFFF;outline:none;font-family:inherit" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                <sc-if value="{{ err_fullName }}" hint-placeholder-val="{{ false }}"><div style="margin-top:5px;font-size:11.5px;font-weight:600;color:#C4402F">{{ err_fullName }}</div></sc-if>
+              </div>
+              <div>
+                <label for="fr-phone" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Phone number</label>
+                <div style="margin-top:5px;display:flex;gap:8px">
+                  <div style="position:relative;flex:0 0 92px">
+                    <select id="fr-countryCode" value="{{ v_countryCode }}" onChange="{{ set_countryCode }}" aria-label="Country code" style="appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;min-height:44px;border:1px solid {{ bd_phone }};border-radius:8px;padding:9px 24px 9px 12px;font-size:13.5px;color:var(--ink);background:#FFFFFF;outline:none;font-family:inherit;cursor:pointer" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                      <sc-for list="{{ optCountryCode }}" as="o" hint-placeholder-count="4"><option value="{{ o }}">{{ o }}</option></sc-for>
+                    </select>
+                    <span aria-hidden="true" style="position:absolute;right:10px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--soft);border-bottom:1.6px solid var(--soft);transform:translateY(-70%) rotate(45deg);pointer-events:none"></span>
+                  </div>
+                  <input id="fr-phone" type="tel" value="{{ v_phone }}" onChange="{{ set_phone }}" autoComplete="tel" inputMode="tel" placeholder="98470 12345" aria-invalid="{{ inv_phone }}" style="flex:1;min-width:0;box-sizing:border-box;min-height:44px;border:1px solid {{ bd_phone }};border-radius:8px;padding:9px 12px;font-size:13.5px;color:var(--ink);background:#FFFFFF;outline:none;font-family:inherit" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                </div>
+                <sc-if value="{{ err_phone }}" hint-placeholder-val="{{ false }}"><div style="margin-top:5px;font-size:11.5px;font-weight:600;color:#C4402F">{{ err_phone }}</div></sc-if>
+              </div>
+            </div>
+            <div data-frow style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <label for="fr-email" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Email address</label>
+                <input id="fr-email" type="email" value="{{ v_email }}" onChange="{{ set_email }}" autoComplete="email" inputMode="email" placeholder="you@business.in" aria-invalid="{{ inv_email }}" style="margin-top:5px;width:100%;box-sizing:border-box;min-height:44px;border:1px solid {{ bd_email }};border-radius:8px;padding:9px 12px;font-size:13.5px;color:var(--ink);background:#FFFFFF;outline:none;font-family:inherit" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                <sc-if value="{{ err_email }}" hint-placeholder-val="{{ false }}"><div style="margin-top:5px;font-size:11.5px;font-weight:600;color:#C4402F">{{ err_email }}</div></sc-if>
+              </div>
+              <div>
+                <label for="fr-applicantType" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Applying as</label>
+                <div style="position:relative;margin-top:5px">
+                  <select id="fr-applicantType" value="{{ v_applicantType }}" onChange="{{ set_applicantType }}" aria-invalid="{{ inv_applicantType }}" style="appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;min-height:44px;border:1px solid {{ bd_applicantType }};border-radius:8px;padding:9px 34px 9px 12px;font-size:13.5px;color: {{ cl_applicantType }};background:#FFFFFF;outline:none;font-family:inherit;cursor:pointer" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                    <option value="">Select&hellip;</option>
+                    <sc-for list="{{ optApplicant }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
+                  </select>
+                  <span aria-hidden="true" style="position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--soft);border-bottom:1.6px solid var(--soft);transform:translateY(-70%) rotate(45deg);pointer-events:none"></span>
+                </div>
+                <sc-if value="{{ err_applicantType }}" hint-placeholder-val="{{ false }}"><div style="margin-top:5px;font-size:11.5px;font-weight:600;color:#C4402F">{{ err_applicantType }}</div></sc-if>
+              </div>
+            </div>
+            <div data-frow style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <label for="fr-currentCity" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Current city</label>
+                <input id="fr-currentCity" value="{{ v_currentCity }}" onChange="{{ set_currentCity }}" autoComplete="address-level2" placeholder="e.g. Kochi" aria-invalid="{{ inv_currentCity }}" style="margin-top:5px;width:100%;box-sizing:border-box;min-height:44px;border:1px solid {{ bd_currentCity }};border-radius:8px;padding:9px 12px;font-size:13.5px;color:var(--ink);background:#FFFFFF;outline:none;font-family:inherit" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                <sc-if value="{{ err_currentCity }}" hint-placeholder-val="{{ false }}"><div style="margin-top:5px;font-size:11.5px;font-weight:600;color:#C4402F">{{ err_currentCity }}</div></sc-if>
+              </div>
+              <div>
+                <label for="fr-homeState" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">State</label>
+                <input id="fr-homeState" value="{{ v_homeState }}" onChange="{{ set_homeState }}" autoComplete="address-level1" placeholder="e.g. Kerala" aria-invalid="{{ inv_homeState }}" style="margin-top:5px;width:100%;box-sizing:border-box;min-height:44px;border:1px solid {{ bd_homeState }};border-radius:8px;padding:9px 12px;font-size:13.5px;color:var(--ink);background:#FFFFFF;outline:none;font-family:inherit" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                <sc-if value="{{ err_homeState }}" hint-placeholder-val="{{ false }}"><div style="margin-top:5px;font-size:11.5px;font-weight:600;color:#C4402F">{{ err_homeState }}</div></sc-if>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- STEP 2 — Territory preference -->
+        <sc-if value="{{ showStep2 }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:18px">
+            <div data-frow style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <label for="fr-prefState" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Preferred state</label>
+                <input id="fr-prefState" value="{{ v_prefState }}" onChange="{{ set_prefState }}" placeholder="e.g. Kerala" aria-invalid="{{ inv_prefState }}" style="margin-top:5px;width:100%;box-sizing:border-box;min-height:44px;border:1px solid {{ bd_prefState }};border-radius:8px;padding:9px 12px;font-size:13.5px;color:var(--ink);background:#FFFFFF;outline:none;font-family:inherit" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                <sc-if value="{{ err_prefState }}" hint-placeholder-val="{{ false }}"><div style="margin-top:5px;font-size:11.5px;font-weight:600;color:#C4402F">{{ err_prefState }}</div></sc-if>
+              </div>
+              <div>
+                <label for="fr-prefCity" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Preferred city</label>
+                <input id="fr-prefCity" value="{{ v_prefCity }}" onChange="{{ set_prefCity }}" placeholder="e.g. Kochi" aria-invalid="{{ inv_prefCity }}" style="margin-top:5px;width:100%;box-sizing:border-box;min-height:44px;border:1px solid {{ bd_prefCity }};border-radius:8px;padding:9px 12px;font-size:13.5px;color:var(--ink);background:#FFFFFF;outline:none;font-family:inherit" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                <sc-if value="{{ err_prefCity }}" hint-placeholder-val="{{ false }}"><div style="margin-top:5px;font-size:11.5px;font-weight:600;color:#C4402F">{{ err_prefCity }}</div></sc-if>
+              </div>
+            </div>
+            <div data-frow style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <label for="fr-prefDistrict" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Preferred district <span style="font-weight:500;color:var(--soft)">(optional)</span></label>
+                <input id="fr-prefDistrict" value="{{ v_prefDistrict }}" onChange="{{ set_prefDistrict }}" placeholder="e.g. Ernakulam" style="margin-top:5px;width:100%;box-sizing:border-box;min-height:44px;border:1px solid #DDDAD2;border-radius:8px;padding:9px 12px;font-size:13.5px;color:var(--ink);background:#FFFFFF;outline:none;font-family:inherit" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+              </div>
+              <div>
+                <label for="fr-altTerritory" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Alternative territory <span style="font-weight:500;color:var(--soft)">(optional)</span></label>
+                <input id="fr-altTerritory" value="{{ v_altTerritory }}" onChange="{{ set_altTerritory }}" placeholder="Second preference" style="margin-top:5px;width:100%;box-sizing:border-box;min-height:44px;border:1px solid #DDDAD2;border-radius:8px;padding:9px 12px;font-size:13.5px;color:var(--ink);background:#FFFFFF;outline:none;font-family:inherit" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+              </div>
+            </div>
+            <div style="margin-top:14px;background:var(--panel);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px">
+              <span style="flex:none;width:32px;height:32px;background:#FFFFFF;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center"><span style="width:12px;height:12px;background:var(--blue);border-radius:4px;display:block"></span></span>
+              <div><div style="font-size:8.5px;letter-spacing:.13em;color:var(--soft);font-weight:600">TERRITORY PREVIEW</div><div style="margin-top:2px;font-size:13px;font-weight:700;color:var(--ink)">{{ territoryPreview }}</div></div>
+            </div>
+            <div style="margin-top:8px;font-size:11.5px;color:var(--soft)">{{ territoryNote }}</div>
+          </div>
+        </sc-if>
+
+        <!-- STEP 3 — Business background -->
+        <sc-if value="{{ showStep3 }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:18px">
+            <div data-frow style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <label for="fr-bizName" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Existing business name <span style="font-weight:500;color:var(--soft)">(optional)</span></label>
+                <input id="fr-bizName" value="{{ v_bizName }}" onChange="{{ set_bizName }}" autoComplete="organization" placeholder="Business name" style="margin-top:5px;width:100%;box-sizing:border-box;min-height:44px;border:1px solid #DDDAD2;border-radius:8px;padding:9px 12px;font-size:13.5px;color:var(--ink);background:#FFFFFF;outline:none;font-family:inherit" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+              </div>
+              <div>
+                <label for="fr-industry" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Industry <span style="font-weight:500;color:var(--soft)">(optional)</span></label>
+                <input id="fr-industry" value="{{ v_industry }}" onChange="{{ set_industry }}" placeholder="e.g. Building materials" style="margin-top:5px;width:100%;box-sizing:border-box;min-height:44px;border:1px solid #DDDAD2;border-radius:8px;padding:9px 12px;font-size:13.5px;color:var(--ink);background:#FFFFFF;outline:none;font-family:inherit" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+              </div>
+            </div>
+            <div data-frow style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <label for="fr-yearsExp" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Years of experience</label>
+                <div style="position:relative;margin-top:5px">
+                  <select id="fr-yearsExp" value="{{ v_yearsExp }}" onChange="{{ set_yearsExp }}" style="appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;min-height:44px;border:1px solid #DDDAD2;border-radius:8px;padding:9px 34px 9px 12px;font-size:13.5px;color: {{ cl_yearsExp }};background:#FFFFFF;outline:none;font-family:inherit;cursor:pointer" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                    <option value="">Select&hellip;</option>
+                    <sc-for list="{{ optYears }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
+                  </select>
+                  <span aria-hidden="true" style="position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--soft);border-bottom:1.6px solid var(--soft);transform:translateY(-70%) rotate(45deg);pointer-events:none"></span>
+                </div>
+              </div>
+              <div>
+                <label for="fr-teamSize" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Current team size</label>
+                <div style="position:relative;margin-top:5px">
+                  <select id="fr-teamSize" value="{{ v_teamSize }}" onChange="{{ set_teamSize }}" style="appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;min-height:44px;border:1px solid #DDDAD2;border-radius:8px;padding:9px 34px 9px 12px;font-size:13.5px;color: {{ cl_teamSize }};background:#FFFFFF;outline:none;font-family:inherit;cursor:pointer" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                    <option value="">Select&hellip;</option>
+                    <sc-for list="{{ optTeam }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
+                  </select>
+                  <span aria-hidden="true" style="position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--soft);border-bottom:1.6px solid var(--soft);transform:translateY(-70%) rotate(45deg);pointer-events:none"></span>
+                </div>
+              </div>
+            </div>
+            <div data-frow style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <label for="fr-consExp" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Construction-sector experience</label>
+                <div style="position:relative;margin-top:5px">
+                  <select id="fr-consExp" value="{{ v_consExp }}" onChange="{{ set_consExp }}" style="appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;min-height:44px;border:1px solid #DDDAD2;border-radius:8px;padding:9px 34px 9px 12px;font-size:13.5px;color: {{ cl_consExp }};background:#FFFFFF;outline:none;font-family:inherit;cursor:pointer" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                    <option value="">Select&hellip;</option>
+                    <sc-for list="{{ optConsExp }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
+                  </select>
+                  <span aria-hidden="true" style="position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--soft);border-bottom:1.6px solid var(--soft);transform:translateY(-70%) rotate(45deg);pointer-events:none"></span>
+                </div>
+              </div>
+              <div>
+                <label for="fr-network" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Local business network</label>
+                <div style="position:relative;margin-top:5px">
+                  <select id="fr-network" value="{{ v_network }}" onChange="{{ set_network }}" style="appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;min-height:44px;border:1px solid #DDDAD2;border-radius:8px;padding:9px 34px 9px 12px;font-size:13.5px;color: {{ cl_network }};background:#FFFFFF;outline:none;font-family:inherit;cursor:pointer" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                    <option value="">Select&hellip;</option>
+                    <sc-for list="{{ optNetwork }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
+                  </select>
+                  <span aria-hidden="true" style="position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--soft);border-bottom:1.6px solid var(--soft);transform:translateY(-70%) rotate(45deg);pointer-events:none"></span>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:12px;max-width:360px">
+              <label for="fr-property" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Existing office or commercial property</label>
+              <div style="position:relative;margin-top:5px">
+                <select id="fr-property" value="{{ v_property }}" onChange="{{ set_property }}" style="appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;min-height:44px;border:1px solid #DDDAD2;border-radius:8px;padding:9px 34px 9px 12px;font-size:13.5px;color: {{ cl_property }};background:#FFFFFF;outline:none;font-family:inherit;cursor:pointer" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                  <option value="">Select&hellip;</option>
+                  <sc-for list="{{ optProperty }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
+                </select>
+                <span aria-hidden="true" style="position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--soft);border-bottom:1.6px solid var(--soft);transform:translateY(-70%) rotate(45deg);pointer-events:none"></span>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- STEP 4 — Readiness -->
+        <sc-if value="{{ showStep4 }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:18px">
+            <div style="max-width:400px">
+              <label for="fr-invRange" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Indicative investment readiness</label>
+              <div style="position:relative;margin-top:5px">
+                <select id="fr-invRange" value="{{ v_invRange }}" onChange="{{ set_invRange }}" aria-invalid="{{ inv_invRange }}" style="appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;min-height:44px;border:1px solid {{ bd_invRange }};border-radius:8px;padding:9px 34px 9px 12px;font-size:13.5px;color: {{ cl_invRange }};background:#FFFFFF;outline:none;font-family:inherit;cursor:pointer" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                  <option value="">Select a range&hellip;</option>
+                  <sc-for list="{{ optInv }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
+                </select>
+                <span aria-hidden="true" style="position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--soft);border-bottom:1.6px solid var(--soft);transform:translateY(-70%) rotate(45deg);pointer-events:none"></span>
+              </div>
+              <div style="margin-top:8px;font-size:11.5px;line-height:1.55;color:var(--soft)">Used only for preliminary qualification — this does not represent an official franchise cost.</div>
+              <sc-if value="{{ err_invRange }}" hint-placeholder-val="{{ false }}"><div style="margin-top:5px;font-size:11.5px;font-weight:600;color:#C4402F">{{ err_invRange }}</div></sc-if>
+            </div>
+            <div data-frow style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <label for="fr-fullTime" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Can you operate full-time?</label>
+                <div style="position:relative;margin-top:5px">
+                  <select id="fr-fullTime" value="{{ v_fullTime }}" onChange="{{ set_fullTime }}" style="appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;min-height:44px;border:1px solid #DDDAD2;border-radius:8px;padding:9px 34px 9px 12px;font-size:13.5px;color: {{ cl_fullTime }};background:#FFFFFF;outline:none;font-family:inherit;cursor:pointer" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                    <option value="">Select&hellip;</option>
+                    <sc-for list="{{ optFullTime }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
+                  </select>
+                  <span aria-hidden="true" style="position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--soft);border-bottom:1.6px solid var(--soft);transform:translateY(-70%) rotate(45deg);pointer-events:none"></span>
+                </div>
+              </div>
+              <div>
+                <label for="fr-buildTeam" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Can you build a local team?</label>
+                <div style="position:relative;margin-top:5px">
+                  <select id="fr-buildTeam" value="{{ v_buildTeam }}" onChange="{{ set_buildTeam }}" style="appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;min-height:44px;border:1px solid #DDDAD2;border-radius:8px;padding:9px 34px 9px 12px;font-size:13.5px;color: {{ cl_buildTeam }};background:#FFFFFF;outline:none;font-family:inherit;cursor:pointer" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                    <option value="">Select&hellip;</option>
+                    <sc-for list="{{ optBuildTeam }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
+                  </select>
+                  <span aria-hidden="true" style="position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--soft);border-bottom:1.6px solid var(--soft);transform:translateY(-70%) rotate(45deg);pointer-events:none"></span>
+                </div>
+              </div>
+            </div>
+            <div data-frow style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <label for="fr-managing" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Do you currently manage a business?</label>
+                <div style="position:relative;margin-top:5px">
+                  <select id="fr-managing" value="{{ v_managing }}" onChange="{{ set_managing }}" style="appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;min-height:44px;border:1px solid #DDDAD2;border-radius:8px;padding:9px 34px 9px 12px;font-size:13.5px;color: {{ cl_managing }};background:#FFFFFF;outline:none;font-family:inherit;cursor:pointer" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                    <option value="">Select&hellip;</option>
+                    <sc-for list="{{ optYesNo }}" as="o" hint-placeholder-count="2"><option value="{{ o }}">{{ o }}</option></sc-for>
+                  </select>
+                  <span aria-hidden="true" style="position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--soft);border-bottom:1.6px solid var(--soft);transform:translateY(-70%) rotate(45deg);pointer-events:none"></span>
+                </div>
+              </div>
+              <div>
+                <label for="fr-standards" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Willing to follow central operating standards?</label>
+                <div style="position:relative;margin-top:5px">
+                  <select id="fr-standards" value="{{ v_standards }}" onChange="{{ set_standards }}" style="appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;min-height:44px;border:1px solid #DDDAD2;border-radius:8px;padding:9px 34px 9px 12px;font-size:13.5px;color: {{ cl_standards }};background:#FFFFFF;outline:none;font-family:inherit;cursor:pointer" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                    <option value="">Select&hellip;</option>
+                    <sc-for list="{{ optStandards }}" as="o" hint-placeholder-count="2"><option value="{{ o }}">{{ o }}</option></sc-for>
+                  </select>
+                  <span aria-hidden="true" style="position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--soft);border-bottom:1.6px solid var(--soft);transform:translateY(-70%) rotate(45deg);pointer-events:none"></span>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:12px;max-width:360px">
+              <label for="fr-timeline" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Expected launch timeline</label>
+              <div style="position:relative;margin-top:5px">
+                <select id="fr-timeline" value="{{ v_timeline }}" onChange="{{ set_timeline }}" style="appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;min-height:44px;border:1px solid #DDDAD2;border-radius:8px;padding:9px 34px 9px 12px;font-size:13.5px;color: {{ cl_timeline }};background:#FFFFFF;outline:none;font-family:inherit;cursor:pointer" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)">
+                  <option value="">Select&hellip;</option>
+                  <sc-for list="{{ optTimeline }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
+                </select>
+                <span aria-hidden="true" style="position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--soft);border-bottom:1.6px solid var(--soft);transform:translateY(-70%) rotate(45deg);pointer-events:none"></span>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- STEP 5 — Review & submit -->
+        <sc-if value="{{ showStep5 }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:18px">
+            <div>
+              <label for="fr-why" style="display:block;font-size:12px;font-weight:650;color:var(--ink)">Why do you want to operate a Kallisto franchise?</label>
+              <textarea id="fr-why" value="{{ v_why }}" onChange="{{ set_why }}" rows="4" placeholder="Your territory, your network, and how you would operate it" aria-invalid="{{ inv_why }}" style="margin-top:5px;width:100%;box-sizing:border-box;border:1px solid {{ bd_why }};border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.55;color:var(--ink);background:#FFFFFF;outline:none;font-family:inherit;resize:vertical" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(123,91,230,.1)"></textarea>
+              <sc-if value="{{ err_why }}" hint-placeholder-val="{{ false }}"><div style="margin-top:5px;font-size:11.5px;font-weight:600;color:#C4402F">{{ err_why }}</div></sc-if>
+            </div>
+
+            <div style="margin-top:18px;background:var(--panel);border-radius:12px;padding:16px">
+              <div style="font-size:8.5px;letter-spacing:.13em;color:var(--soft);font-weight:600">REVIEW SUMMARY</div>
+              <div style="margin-top:8px;display:flex;flex-direction:column">
+                <sc-for list="{{ summary }}" as="sm" hint-placeholder-count="5">
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:8px 0"><span style="font-size:11.5px;color:var(--soft)">{{ sm.label }}</span><span style="font-size:12.5px;font-weight:600;color:var(--ink);text-align:right">{{ sm.value }}</span></div>
+                </sc-for>
+              </div>
+              <div style="margin-top:8px;font-size:11px;color:var(--soft)">Need to change something? Use the steps above to go back.</div>
+            </div>
+
+            <label for="fr-consent" style="margin-top:18px;display:flex;gap:10px;align-items:flex-start;cursor:pointer">
+              <input id="fr-consent" type="checkbox" checked="{{ v_consent }}" onChange="{{ set_consent }}" aria-invalid="{{ inv_consent }}" style="margin:1px 0 0;width:18px;height:18px;flex:none;accent-color:var(--blue);cursor:pointer">
+              <span style="font-size:12px;line-height:1.55;color:var(--muted)">I understand that submission does not guarantee selection, territory approval is subject to evaluation, commercial terms are not confirmed through this form, and Kallisto may contact me for further assessment.</span>
+            </label>
+            <sc-if value="{{ err_consent }}" hint-placeholder-val="{{ false }}"><div style="margin-top:5px;font-size:11.5px;font-weight:600;color:#C4402F">{{ err_consent }}</div></sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ banner }}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="margin-top:16px;border:1px solid #EFD6C6;border-left:3px solid #C4402F;border-radius:8px;padding:11px 13px;background:#FDF7F3">
+            <div style="font-size:12.5px;font-weight:650;line-height:1.5;color:#9C4522">{{ banner }}</div>
+            <button type="button" onClick="{{ retry }}" style="margin-top:9px;background:var(--ink);color:#FFFFFF;border:none;border-radius:999px;padding:8px 16px;font-size:12px;font-weight:650;cursor:pointer;font-family:inherit;transition:background .2s ease" style-hover="background:#33312B" style-active="transform:scale(.98)">Try again</button>
+          </div>
+        </sc-if>
+
+        <!-- Wizard controls -->
+        <div style="margin-top:24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <sc-if value="{{ showBack }}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{ onBack }}" style="display:inline-flex;align-items:center;min-height:48px;background:linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.45) 50%, rgba(255,255,255,.22) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;border:1px solid transparent;box-shadow:0 3px 6px rgba(0,0,0,.03), 1px 10px 10px rgba(0,0,0,.03), inset 0 2px 3px rgba(255,255,255,.9);color:#383A48;border-radius:999px;padding:0 22px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit" style-active="transform:scale(.98)">Back</button>
+          </sc-if>
+          <div style="flex:1"></div>
+          <sc-if value="{{ showContinue }}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{ onNext }}" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--ink);color:#FFFFFF;border:none;border-radius:999px;padding:0 26px;font-size:14px;font-weight:650;cursor:pointer;font-family:inherit;transition:background .2s ease" style-hover="background:#33312B" style-active="transform:scale(.99)">Continue</button>
+          </sc-if>
+          <sc-if value="{{ showSubmit }}" hint-placeholder-val="{{ false }}">
+            <button type="submit" disabled="{{ submitting }}" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--ink);color:#FFFFFF;border:none;border-radius:999px;padding:0 26px;font-size:14px;font-weight:650;cursor:pointer;font-family:inherit;transition:background .2s ease, opacity .2s ease;opacity: {{ ctaOpacity }}" style-hover="background:#33312B" style-active="transform:scale(.99)">{{ ctaText }}</button>
+          </sc-if>
+        </div>
+        <div style="margin-top:12px;text-align:center;font-size:11.5px;color:var(--soft)">The Kallisto team contacts shortlisted applicants directly.</div>
+      </form>
+    </sc-if>
+
+    <sc-if value="{{ showSuccess }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Franchise success" style="background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3vw,34px)">
+        <div style="font-size:13px;font-weight:650;color:var(--blue)">Expression of interest received</div>
+        <div style="margin-top:14px;display:flex;align-items:center;gap:11px">
+          <span style="flex:none;width:34px;height:34px;border-radius:999px;background:var(--mint-pale);display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 12 12" style="width:14px;height:14px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#1E9E67" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <h2 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.015em;color:var(--ink)">Thank you — your interest is registered</h2>
+        </div>
+        <p style="margin:14px 0 0;max-width:460px;font-size:13px;line-height:1.6;color:var(--muted)">The Kallisto team will review your profile and contact you for the next stage of evaluation. Submission does not guarantee selection.</p>
+        <p style="margin:14px 0 0;max-width:460px;border-top:1px solid var(--line);padding-top:12px;font-size:12px;line-height:1.6;color:var(--soft)">Commercial terms are shared with shortlisted applicants after the initial evaluation. This application is separate from Partner Network onboarding.</p>
+        <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+          <a href="Kallisto Partners.dc.html" style="display:inline-flex;align-items:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:11px 20px;font-size:13px;font-weight:650;transition:background .2s ease" style-hover="background:#33312B;color:#FFFFFF" style-active="transform:scale(.98)">Return to Partner Network</a>
+          <a href="Kallisto Landing.dc.html" style="display:inline-flex;align-items:center;background:transparent;border:1px solid #D8D5CC;color:var(--ink);border-radius:999px;padding:11px 20px;font-size:13px;font-weight:650;transition:border-color .2s ease" style-hover="border-color:var(--ink);color:var(--ink)" style-active="transform:scale(.98)">Explore Kallisto Virtual Office</a>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showDuplicate }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Franchise duplicate" style="background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3vw,34px)">
+        <div style="font-size:13px;font-weight:650;color:var(--blue)">Already registered</div>
+        <h2 style="margin:12px 0 0;font-size:22px;font-weight:700;letter-spacing:-0.015em;color:var(--ink)">Your interest is already registered</h2>
+        <p style="margin:12px 0 0;max-width:460px;font-size:13px;line-height:1.6;color:var(--muted)">{{ duplicateMessage }}</p>
+        <div style="margin-top:22px">
+          <a href="Kallisto Partners.dc.html" style="display:inline-flex;align-items:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:11px 20px;font-size:13px;font-weight:650;transition:background .2s ease" style-hover="background:#33312B;color:#FFFFFF" style-active="transform:scale(.98)">Return to Partner Network</a>
+        </div>
+      </div>
+    </sc-if>
+
+    <div id="fr-status" aria-live="polite" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{{ liveMsg }}</div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section data-screen-label="Final CTA" style="padding:20px 0 0">
+  <div style="max-width:1060px;margin:0 auto;padding:0 24px;text-align:center">
+    <div data-reveal="0" style="display:inline-flex;align-items:center;background:color-mix(in srgb, var(--blue) 10%, #FFFFFF);color:var(--blue);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:650">Kallisto Franchise</div>
+    <h2 data-reveal="1" style="margin:14px auto 0;max-width:640px;font-size:clamp(30px,4vw,42px);line-height:1.1;font-weight:650;letter-spacing:-0.03em;color:var(--ink);text-wrap:balance">Ready to build the Kallisto ecosystem in your territory?</h2>
+    <p data-reveal="2" style="margin:14px auto 0;max-width:460px;font-size:13.5px;line-height:1.6;color:var(--soft)">Submit your interest and begin the qualification process for an approved Kallisto franchise territory.</p>
+    <div data-reveal="2" style="margin-top:22px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+      <a href="#apply" style="display:inline-flex;align-items:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;transition:background .2s ease, transform .2s ease" style-hover="background:#33312B;color:#FFFFFF;transform:translateY(-1px)" style-active="transform:translateY(0) scale(.98)">Apply for Franchise</a>
+      <a href="Kallisto Partners.dc.html" style="display:inline-flex;align-items:center;background:linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.45) 50%, rgba(255,255,255,.22) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;border:1px solid transparent;box-shadow:0 3px 6px rgba(0,0,0,.03), 1px 10px 10px rgba(0,0,0,.03), 2px 23px 14px rgba(0,0,0,.02), inset 0 2px 3px rgba(255,255,255,.9);color:#383A48;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;transition:background .2s ease" style-hover="background:linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.7) 50%, rgba(255,255,255,.45) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;color:#383A48" style-active="transform:scale(.98)">Return to Partner Network</a>
+    </div>
+    <div data-reveal="3" style="margin-top:16px;font-size:11.5px;color:var(--soft)">Franchise formats are under evaluation — no commercial terms are published.</div>
+    <div data-placeholder="final-cta-media" data-reveal="1" style="position:relative;margin-top:44px;height:clamp(280px,42vw,520px);background:#C9D4C4;border-radius:20px;overflow:hidden">
+      <div style="position:absolute;inset:0;background:repeating-linear-gradient(25deg,rgba(255,255,255,.07) 0 70px,rgba(30,50,30,.05) 70px 140px)"></div>
+      <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,20,18,.4)">Territory operations preview</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+  <div data-reveal="0" data-reveal-anim="fade" style="position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#FFFFFF;border-radius:999px;padding:10px 18px;font-size:12.5px;font-weight:600;box-shadow:0 16px 40px -16px rgba(20,20,18,.4);z-index:99">{{ toast }}</div>
+</sc-if>
+
+<!-- ============ FOOTER ============ -->
+<footer data-screen-label="Footer" style="background:var(--panel);border-top:1px solid var(--line)">
+  <div style="max-width:1060px;margin:0 auto;padding:64px 24px 0">
+    <div data-stack style="display:flex;gap:48px;align-items:flex-start">
+      <div style="flex:1.2;min-width:220px">
+        <svg viewBox="373 417 1155 293" style="height:15px;width:auto;display:block;color:var(--ink)" fill="currentColor" role="img" aria-label="Kallisto"><rect x="816.87" y="417.35" width="54" height="288" rx="10" ry="10"></rect><rect x="897.87" y="417.45" width="54" height="288" rx="10" ry="10"></rect><rect x="978.87" y="507.29" width="54" height="198.05" rx="10" ry="10"></rect><path d="M1295.62,544.33v87.32c0,15.84,12.84,28.68,28.68,28.68h6.3c5.52,0,10,4.48,10,10v25c0,5.52-4.48,10-10,10h-14.98c-40.87,0-74-33.13-74-74v-87c0-5.52-4.48-10-10-10h-7.02c-5.52,0-10-4.48-10-10v-25c0-5.52,4.48-10,10-10h7.02c5.52,0,10-4.48,10-10v-25c0-5.52,4.48-10,10-10h34c5.52,0,10,4.48,10,10v25c0,5.52,4.48,10,10,10h24.98c5.52,0,10,4.48,10,10v25c0,5.52-4.48,10-10,10h-24.98c-5.52,0-10,4.48-10,10Z"></path><rect x="978.87" y="444.29" width="54" height="54" rx="10" ry="10"></rect><path d="M488.05,602.4l50.8,88c3.85,6.67-.96,15-8.66,15h-39.27c-3.57,0-6.87-1.91-8.66-5l-56.58-98c-1.79-3.09-1.79-6.91,0-10l56.58-98c1.79-3.09,5.09-5,8.66-5h39.27c7.7,0,12.51,8.33,8.66,15l-50.8,88c-1.79,3.09-1.79,6.91,0,10Z"></path><rect x="373.3" y="417.33" width="54" height="288" rx="10" ry="10"></rect><path d="M668.16,499.83l-108.31,187.63c-4.59,7.94,1.15,17.87,10.32,17.87h216.77c9.17,0,14.91-9.93,10.32-17.87l-108.31-187.63c-4.62-8-16.17-8-20.79,0Z"></path><path d="M1209.52,647.02c0,20.02-5.28,34.74-15.87,44.17-1.23,1.1-2.54,2.13-3.93,3.09-10.12,7.07-24.56,10.75-43.3,11.05h-72.7c-5.52,0-10-4.48-10-10v-25c0-5.52,4.48-10,10-10h58.19c14.01,0,21.01-4.02,21.01-11.16v-2.15c0-6.29-6.14-12.72-18.44-19.29l-4.28-2.54h-.01s-36.87-20.49-36.87-20.49c-14.58-7.43-25.3-15.44-32.16-24.01-6.86-8.58-10.29-19.58-10.29-33.02,0-20.02,5.28-34.74,15.86-44.17,10.58-9.44,27.16-14.16,49.75-14.16h70.24c5.52,0,10,4.47,10,10v25c0,5.52-4.48,10-10.01,10h-10.84s-47.35-.01-47.35-.01c-14.01,0-21.05,4.05-21.05,11.19v2.15c0,6.29,6.14,12.72,18.44,19.29l4.28,2.54h.01s36.87,20.49,36.87,20.49c14.58,7.43,25.3,15.44,32.16,24.01,6.86,8.58,10.29,19.58,10.29,33.02Z"></path><path d="M1527.24,561.09v59.4c0,49.55-40.17,89.72-89.72,89.72h-14.56c-49.55,0-89.72-40.17-89.72-89.72v-59.4c0-49.55,40.17-89.72,89.72-89.72h14.56c49.55,0,89.72,40.17,89.72,89.72ZM1473.24,570.02c0-24.3-19.7-44-44-44h-6.56c-24.3,0-44,19.7-44,44v41.55c0,24.3,19.7,44,44,44h6.56c24.3,0,44-19.7,44-44v-41.55Z"></path></svg>
+        <div style="margin-top:16px;font-size:14.5px;font-weight:650;line-height:1.4;color:var(--ink);max-width:250px">Operate and grow the Kallisto ecosystem in your territory.</div>
+        <a href="#apply" style="margin-top:16px;display:inline-flex;align-items:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;transition:background .2s ease" style-hover="background:#33312B;color:#FFFFFF" style-active="transform:scale(.98)">Apply for Franchise</a>
+        <div style="margin-top:18px;font-size:11.5px;color:var(--soft)">Built in India for construction professionals</div>
+      </div>
+      <div data-fcols style="flex:2;display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--ink)">Franchise</div>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:9px;font-size:12px;color:var(--muted)">
+            <a href="#operates" style="color:var(--muted)" style-hover="color:var(--blue)">What a franchise operates</a>
+            <a href="#formats" style="color:var(--muted)" style-hover="color:var(--blue)">Franchise formats</a>
+            <a href="#process" style="color:var(--muted)" style-hover="color:var(--blue)">Selection process</a>
+            <a href="#commercial" style="color:var(--muted)" style-hover="color:var(--blue)">Commercial information</a>
+            <a href="#apply" style="color:var(--muted)" style-hover="color:var(--blue)">Application</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--ink)">Kallisto</div>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:9px;font-size:12px;color:var(--muted)">
+            <a href="Kallisto Partners.dc.html" style="color:var(--muted)" style-hover="color:var(--blue)">Partner Network</a>
+            <a href="Kallisto Landing.dc.html" style="color:var(--muted)" style-hover="color:var(--blue)">Virtual Office</a>
+            <a href="Kallisto Waitlist.dc.html?type=partner" style="color:var(--muted)" style-hover="color:var(--blue)">Join the Partner Network</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--ink)">Company</div>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:9px;font-size:12px;color:var(--muted)">
+            <a href="Kallisto Landing.dc.html#/contact" style="color:var(--muted)" style-hover="color:var(--blue)">Contact</a>
+            <a href="Kallisto Landing.dc.html#/privacy" style="color:var(--muted)" style-hover="color:var(--blue)">Privacy</a>
+            <a href="Kallisto Landing.dc.html#/terms" style="color:var(--muted)" style-hover="color:var(--blue)">Terms</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Below-footer product visual, cropped at page end -->
+    <div data-placeholder="footer-franchise-visual" data-reveal="0" data-reveal-anim="fade" style="position:relative;margin-top:64px;height:300px;overflow:hidden">
+      <div style="position:absolute;left:50%;transform:translateX(-50%);top:36px;width:min(720px,96%);display:flex;justify-content:center">
+        <div style="flex:1;max-width:220px;background:#FFFFFF;border:1px solid var(--line);border-radius:10px 10px 0 0;padding:20px;opacity:.55;transform:translateY(46px)">
+          <div style="font-size:8.5px;letter-spacing:.13em;color:var(--soft);font-weight:600">TERRITORY</div>
+          <div style="margin-top:10px;display:flex;align-items:center;gap:8px"><span style="width:18px;height:18px;background:var(--pink);border-radius:999px;display:block"></span><span style="font-size:12px;font-weight:700;color:var(--ink)">Kozhikode district</span></div>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px"><div style="width:80%;height:6px;background:#ECEAE3;border-radius:3px"></div><div style="width:62%;height:6px;background:#ECEAE3;border-radius:3px"></div></div>
+        </div>
+        <div style="flex:1.3;max-width:280px;background:#FFFFFF;border:1px solid var(--line);border-radius:12px 12px 0 0;box-shadow:0 -8px 40px -20px rgba(20,20,18,.18);padding:24px;position:relative;z-index:2;margin:0 -14px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-size:8.5px;letter-spacing:.13em;color:var(--soft);font-weight:600">TERRITORY</div>
+            <span style="display:inline-flex;align-items:center;gap:4px;background:var(--mint-pale);color:var(--mint);border-radius:999px;padding:2px 8px;font-size:8.5px;font-weight:700">Active</span>
+          </div>
+          <div style="margin-top:12px;display:flex;align-items:center;gap:9px"><span style="width:22px;height:22px;background:var(--purple);border-radius:999px;display:block"></span><div><div style="font-size:13.5px;font-weight:700;color:var(--ink)">Kochi Metro</div><div style="font-size:9.5px;color:var(--soft)">City Franchise · Ernakulam</div></div></div>
+          <div style="margin-top:14px;display:flex;flex-direction:column;gap:7px"><div style="width:86%;height:6px;background:#ECEAE3;border-radius:3px"></div><div style="width:70%;height:6px;background:#ECEAE3;border-radius:3px"></div><div style="width:78%;height:6px;background:#ECEAE3;border-radius:3px"></div></div>
+          <div style="margin-top:14px;display:flex;gap:7px"><div style="flex:1;height:40px;background:#EFEDE6;border-radius:5px"></div><div style="flex:1;height:40px;background:#E9E6DE;border-radius:5px"></div></div>
+        </div>
+        <div style="flex:1;max-width:220px;background:#FFFFFF;border:1px solid var(--line);border-radius:10px 10px 0 0;padding:20px;opacity:.55;transform:translateY(46px)">
+          <div style="font-size:8.5px;letter-spacing:.13em;color:var(--soft);font-weight:600">TERRITORY</div>
+          <div style="margin-top:10px;display:flex;align-items:center;gap:8px"><span style="width:18px;height:18px;background:var(--mint);border-radius:999px;display:block"></span><span style="font-size:12px;font-weight:700;color:var(--ink)">Thrissur city</span></div>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px"><div style="width:80%;height:6px;background:#ECEAE3;border-radius:3px"></div><div style="width:62%;height:6px;background:#ECEAE3;border-radius:3px"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;background&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;options&quot;:[&quot;#FCFBF8&quot;,&quot;#F6F6F4&quot;,&quot;#FAF6EE&quot;,&quot;#F2F1EC&quot;],&quot;default&quot;:&quot;#FCFBF8&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;options&quot;:[&quot;#7B5BE6&quot;,&quot;#5B4FCF&quot;,&quot;#2668E8&quot;],&quot;default&quot;:&quot;#7B5BE6&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;heroObjects&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;showClosed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Preview states&quot;}}">
+class Component extends DCLogic {
+  OPT = {
+    optApplicant: ['Individual', 'Existing business', 'Construction company', 'Partnership firm', 'Private limited company', 'Other'],
+    optYears: ['Under 2 years', '2\u20135 years', '5\u201310 years', 'More than 10 years'],
+    optTeam: ['Just me', '2\u20135', '6\u201320', '21\u201350', 'More than 50'],
+    optConsExp: ['None yet', 'Some exposure', 'Active in construction', 'Construction is my core business'],
+    optNetwork: ['Limited', 'Moderate', 'Strong', 'Very strong'],
+    optProperty: ['Yes', 'No', 'Planned'],
+    optInv: ['Under \u20B910 lakh', '\u20B910\u201325 lakh', '\u20B925\u201350 lakh', '\u20B950 lakh\u2013\u20B91 crore', 'Above \u20B91 crore', 'Prefer to discuss'],
+    optFullTime: ['Yes', 'No', 'Partially'],
+    optBuildTeam: ['Yes', 'No', 'Not sure yet'],
+    optYesNo: ['Yes', 'No'],
+    optStandards: ['Yes', 'Would like to discuss'],
+    optTimeline: ['Within 3 months', '3\u20136 months', '6\u201312 months', 'Exploring for now'],
+    optCountryCode: ['+91', '+1', '+44', '+61', '+65', '+971', '+966', '+974', '+880', '+94']
+  };
+  REQUIRED = ['fullName', 'phone', 'email', 'currentCity', 'homeState', 'applicantType', 'prefState', 'prefCity', 'invRange', 'why', 'consent'];
+  ERRMSG = {
+    fullName: 'Enter your full name.', phone: 'Enter a valid 10-digit mobile number.', email: 'Enter a valid email address.',
+    currentCity: 'Enter your current city.', homeState: 'Enter your state.', applicantType: 'Select how you are applying.',
+    prefState: 'Enter your preferred state.', prefCity: 'Enter your preferred city.', invRange: 'Select an indicative range.',
+    why: 'Tell us briefly why you want to operate a Kallisto franchise.', consent: 'Please acknowledge the evaluation terms to continue.'
+  };
+  STEP_FIELDS = {
+    1: ['fullName', 'phone', 'email', 'applicantType', 'currentCity', 'homeState'],
+    2: ['prefState', 'prefCity', 'prefDistrict', 'altTerritory'],
+    3: ['bizName', 'industry', 'yearsExp', 'teamSize', 'consExp', 'network', 'property'],
+    4: ['invRange', 'fullTime', 'buildTeam', 'managing', 'standards', 'timeline'],
+    5: ['why', 'consent']
+  };
+  STEP_META = [
+    { t: 'Personal information', d: 'Who you are and where you operate today.' },
+    { t: 'Territory preference', d: 'The city or district you would like to run.' },
+    { t: 'Business background', d: 'Your experience and current operation.' },
+    { t: 'Readiness', d: 'Your capacity to launch and operate a territory.' },
+    { t: 'Review & submit', d: 'Confirm your details and submit your interest.' }
+  ];
+  STEP_LABELS = ['Personal', 'Territory', 'Business', 'Readiness', 'Review'];
+  DRAFT_KEY = 'kallisto_franchise_draft';
+
+  state = {
+    menuOpen: false, scrolled: false, phase: 'form', submitting: false,
+    open: true, step: 1, opp: 'city',
+    f: { fullName: '', countryCode: '+91', phone: '', email: '', currentCity: '', homeState: '', applicantType: '', prefState: '', prefDistrict: '', prefCity: '', altTerritory: '', bizName: '', industry: '', yearsExp: '', teamSize: '', consExp: '', network: '', property: '', invRange: '', fullTime: '', buildTeam: '', managing: '', standards: '', timeline: '', why: '', consent: false },
+    errs: {}, banner: '', toast: '', liveMsg: '', dupMsg: ''
+  };
+
+  OPPS = [
+    { key: 'city', name: 'City Franchise', mark: 'var(--purple)', markR: '8px', tone: 'var(--purple-pale)', desc: 'Operate and grow Kallisto across a single approved city — the local Partner Network, customer activation and territory operations.', profile: 'Established local entrepreneur or construction business owner.' },
+    { key: 'district', name: 'District Franchise', mark: 'var(--pink)', markR: '999px', tone: 'var(--pink-pale)', desc: 'Lead activation across a district and its major towns, coordinating multiple local teams and provider categories.', profile: 'Operator able to coordinate several towns and a wider team.' },
+    { key: 'centre', name: 'Kallisto Experience Centre', mark: 'var(--blue)', markR: '4px', tone: 'var(--blue-pale)', desc: 'A physical touchpoint for customers, partners and onboarding — a local face for the Kallisto ecosystem.', profile: 'Operator with retail or commercial premises and local footfall.' },
+    { key: 'regional', name: 'Regional Operating Partner', mark: 'var(--mint)', markR: '999px', tone: 'var(--mint-pale)', desc: 'Multi-territory operations for established organisations with the capacity to run several markets.', profile: 'Established company with regional operating capacity.' }
+  ];
+
+  CONTENT = {
+    operates: ['Local provider acquisition and onboarding', 'Partner verification support', 'Customer and project coordination', 'Territory-level marketing and activation', 'Performance and quality monitoring'],
+    applicants: [
+      { t: 'Construction business owners', mark: 'var(--purple)', markR: '4px', tone: 'var(--purple-pale)' },
+      { t: 'Builders and contractors', mark: 'var(--pink)', markR: '999px', tone: 'var(--pink-pale)' },
+      { t: 'Material business operators', mark: 'var(--mint)', markR: '999px', tone: 'var(--mint-pale)' },
+      { t: 'Entrepreneurs with strong local networks', mark: 'var(--blue)', markR: '4px', tone: 'var(--blue-pale)' },
+      { t: 'Existing construction-service businesses', mark: 'var(--purple)', markR: '999px', tone: 'var(--purple-pale)' },
+      { t: 'Regional business developers', mark: 'var(--pink)', markR: '4px', tone: 'var(--pink-pale)' },
+      { t: 'Operators able to build a local team', mark: 'var(--mint)', markR: '4px', tone: 'var(--mint-pale)' }
+    ],
+    provides: ['Brand access', 'Platform access', 'Operating workflows', 'Partner onboarding tools', 'Training', 'Marketing assets', 'Territory support', 'Performance dashboard', 'Standard operating procedures', 'Central product support'],
+    responsibilities: ['Building the local provider network', 'Developing local partnerships', 'Maintaining service quality', 'Supporting customer activation', 'Managing the approved territory', 'Hiring and supervising the local team', 'Reporting performance', 'Protecting the Kallisto brand', 'Meeting operating standards'],
+    steps: [
+      { t: 'Submit interest', d: 'Share your profile, territory preference and operating background.', tone: '#E6D9C4' },
+      { t: 'Eligibility review', d: 'The Kallisto team reviews experience, network and readiness.', tone: '#D9DDDA' },
+      { t: 'Territory discussion', d: 'Alignment on the city or district and its current demand.', tone: '#E2DACB' },
+      { t: 'Operational assessment', d: 'Detailed commercial and operational evaluation with shortlisted applicants.', tone: '#D8D3C9' },
+      { t: 'Agreement and onboarding', d: 'Operating standards, training and launch preparation.', tone: '#E6D9C4' },
+      { t: 'Territory launch', d: 'Activation with central support from the Kallisto team.', tone: '#C9D4C4' }
+    ],
+    commercialItems: ['Franchise fee', 'Investment amount', 'Revenue share', 'Royalty', 'Break-even claim', 'Territory guarantee'],
+    commercialNotice: 'Commercial terms are shared with shortlisted applicants after the initial evaluation.',
+    territoryNote: 'Territory availability is reviewed during the selection process.',
+    packEmail: 'hello@kallisto.in'
+  };
+
+  componentDidMount() {
+    document.title = 'Kallisto Franchise \u2014 Build the construction ecosystem in your city';
+    this.applyBrand();
+    this._onScroll = () => { const s = window.scrollY > 10; if (s !== this.state.scrolled) this.setState({ scrolled: s }); };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    try {
+      const raw = localStorage.getItem(this.DRAFT_KEY);
+      if (raw) { const d = JSON.parse(raw); if (d && d.f) this.setState({ f: Object.assign({}, this.state.f, d.f), step: Math.min(5, Math.max(1, d.step || 1)) }); }
+    } catch (e) {}
+    import('./franchise-data.js').then((m) => {
+      this.FR = m.FranchiseData;
+      const pub = m.FranchiseData.getPublished();
+      this.setState({ open: pub.applicationOpen !== false });
+    }).catch(() => {});
+    this._revealScan();
+  }
+  componentDidUpdate() { this.applyBrand(); this._revealScan(); }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    if (this._revealIO) this._revealIO.disconnect();
+    if (this._toastT) clearTimeout(this._toastT);
+  }
+
+  applyBrand() {
+    const accent = this.props.accent || '#7B5BE6';
+    const bg = this.props.background || '#FCFBF8';
+    document.body.style.setProperty('--blue', accent);
+    document.body.style.setProperty('--bg', bg);
+    try { localStorage.setItem('kallisto_theme_accent', accent); localStorage.setItem('kallisto_theme_bg', bg); } catch (e) {}
+  }
+
+  flash(msg) {
+    this.setState({ toast: msg });
+    if (this._toastT) clearTimeout(this._toastT);
+    this._toastT = setTimeout(() => this.setState({ toast: '' }), 2600);
+  }
+
+  saveDraft() { try { localStorage.setItem(this.DRAFT_KEY, JSON.stringify({ f: this.state.f, step: this.state.step })); } catch (e) {} }
+
+  setF(key) {
+    return (e) => {
+      const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+      this.setState((s) => ({ f: Object.assign({}, s.f, { [key]: v }), errs: Object.assign({}, s.errs, { [key]: undefined }) }), () => this.saveDraft());
+    };
+  }
+
+  _fieldErrors(keys) {
+    const f = this.state.f;
+    const errs = {};
+    keys.forEach((k) => {
+      if (this.REQUIRED.indexOf(k) < 0) return;
+      if (k === 'consent') { if (f.consent !== true) errs.consent = this.ERRMSG.consent; }
+      else if (!String(f[k] || '').trim()) errs[k] = this.ERRMSG[k];
+    });
+    if (keys.indexOf('email') >= 0 && !errs.email && String(f.email || '').trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(f.email).trim().toLowerCase())) errs.email = this.ERRMSG.email;
+    if (keys.indexOf('phone') >= 0 && !errs.phone && String(f.phone || '').trim()) {
+      let d = String(f.phone).replace(/\D/g, '');
+      if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
+      if (d.length === 11 && d[0] === '0') d = d.slice(1);
+      if (!/^[6-9]\d{9}$/.test(d)) errs.phone = this.ERRMSG.phone;
+    }
+    if (keys.indexOf('why') >= 0 && !errs.why && String(f.why || '').trim().length < 20) errs.why = 'A sentence or two helps the team evaluate your application.';
+    return errs;
+  }
+
+  validate() {
+    const all = [];
+    for (const s in this.STEP_FIELDS) this.STEP_FIELDS[s].forEach((k) => all.push(k));
+    return this._fieldErrors(all);
+  }
+
+  validateStep(step) { return this._fieldErrors(this.STEP_FIELDS[step] || []); }
+
+  _stepOfField(k) { for (const s in this.STEP_FIELDS) { if (this.STEP_FIELDS[s].indexOf(k) >= 0) return parseInt(s, 10); } return 1; }
+
+  _focusFirst(errs) {
+    const order = ['fullName', 'phone', 'email', 'applicantType', 'currentCity', 'homeState', 'prefState', 'prefCity', 'invRange', 'why', 'consent'];
+    for (const k of order) { if (errs[k]) { const el = document.getElementById('fr-' + k); if (el) el.focus(); return; } }
+  }
+
+  _scrollForm() {
+    try { const el = document.getElementById('apply'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); } catch (e) {}
+  }
+
+  next() {
+    const step = this.state.step;
+    const errs = this.validateStep(step);
+    const n = Object.keys(errs).filter((k) => errs[k]).length;
+    if (n) { this.setState({ errs, liveMsg: 'Please review ' + n + ' highlighted field' + (n === 1 ? '' : 's') + '.' }); this._focusFirst(errs); return; }
+    const ns = Math.min(5, step + 1);
+    this.setState({ step: ns, errs: {}, banner: '', liveMsg: 'Step ' + ns + ' of 5: ' + this.STEP_META[ns - 1].t }, () => { this.saveDraft(); this._scrollForm(); });
+  }
+  back() {
+    const ns = Math.max(1, this.state.step - 1);
+    this.setState({ step: ns, banner: '', liveMsg: 'Step ' + ns + ' of 5: ' + this.STEP_META[ns - 1].t }, () => { this.saveDraft(); this._scrollForm(); });
+  }
+  goStep(target) {
+    if (target === this.state.step) return;
+    if (target < this.state.step) { this.setState({ step: target, banner: '' }, () => { this.saveDraft(); this._scrollForm(); }); return; }
+    for (let s = this.state.step; s < target; s++) {
+      const errs = this.validateStep(s);
+      if (Object.keys(errs).filter((k) => errs[k]).length) { this.setState({ step: s, errs, liveMsg: 'Please complete step ' + s + ' first.' }, () => this._focusFirst(errs)); return; }
+    }
+    this.setState({ step: target, errs: {}, banner: '' }, () => { this.saveDraft(); this._scrollForm(); });
+  }
+
+  async submit() {
+    if (this.state.submitting) return;
+    const errs = this.validate();
+    const bad = Object.keys(errs).filter((k) => errs[k]);
+    if (bad.length) {
+      const jump = Math.min.apply(null, bad.map((k) => this._stepOfField(k)));
+      this.setState({ errs, step: jump, liveMsg: 'Please review ' + bad.length + ' highlighted field' + (bad.length === 1 ? '' : 's') + '.' }, () => { this._focusFirst(errs); this._scrollForm(); });
+      return;
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      this.setState({ banner: 'You appear to be offline. Check your connection and try again \u2014 your details are kept in the form.', liveMsg: 'You appear to be offline.' });
+      return;
+    }
+    if (!this.FR) {
+      try { const m = await import('./franchise-data.js'); this.FR = m.FranchiseData; }
+      catch (e) { this.setState({ banner: 'Something went wrong while submitting. Your details are kept in the form \u2014 please try again.', liveMsg: 'Submission failed.' }); return; }
+    }
+    this.setState({ submitting: true, banner: '', liveMsg: 'Submitting your expression of interest\u2026' });
+    try {
+      const res = await this.FR.submit(Object.assign({}, this.state.f, { sourcePage: 'Kallisto Franchise.dc.html' }));
+      if (res.ok) {
+        try { localStorage.removeItem(this.DRAFT_KEY); } catch (e) {}
+        this.setState({ submitting: false, phase: 'success', liveMsg: 'Expression of interest received.' });
+        this._scrollForm();
+      } else if (res.error === 'duplicate') {
+        this.setState({ submitting: false, phase: 'duplicate', dupMsg: res.message, liveMsg: res.message });
+      } else if (res.error === 'invalid' && res.fields) {
+        const errs2 = {};
+        Object.keys(res.fields).forEach((k) => { errs2[k] = this.ERRMSG[k] || 'Please review this field.'; });
+        const jump = Math.min.apply(null, Object.keys(errs2).map((k) => this._stepOfField(k)));
+        this.setState({ submitting: false, errs: errs2, step: jump, liveMsg: 'Please review the highlighted fields.' }, () => { this._focusFirst(errs2); this._scrollForm(); });
+      } else {
+        this.setState({ submitting: false, banner: (res.message || 'Your application could not be saved.') + ' Your details are kept in the form.', liveMsg: 'Submission failed. Please try again.' });
+      }
+    } catch (e) {
+      this.setState({ submitting: false, banner: 'Something went wrong while submitting. Your details are kept in the form \u2014 please try again.', liveMsg: 'Submission failed. Please try again.' });
+    }
+  }
+
+  _revealScan() {
+    if (!this._revealSeen) this._revealSeen = new WeakSet();
+    const els = document.querySelectorAll('[data-reveal]');
+    if (!els.length) return;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!this._revealIO && 'IntersectionObserver' in window) {
+      this._revealIO = new IntersectionObserver((entries) => {
+        for (const en of entries) { if (en.isIntersecting) { this._revealIO.unobserve(en.target); this._revealPlay(en.target); } }
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
+    }
+    for (const el of els) {
+      if (this._revealSeen.has(el)) continue;
+      this._revealSeen.add(el);
+      if (reduced || !el.animate || !this._revealIO) continue;
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) this._revealPlay(el);
+      else this._revealIO.observe(el);
+    }
+  }
+  _revealPlay(el) {
+    const i = Math.min(parseFloat(el.getAttribute('data-reveal')) || 0, 6);
+    const kind = el.getAttribute('data-reveal-anim') || 'up';
+    let from = { opacity: 0, transform: 'translateY(22px)' }, to = { opacity: 1, transform: 'translateY(0)' }, dur = 750;
+    if (kind === 'fade') { from = { opacity: 0 }; to = { opacity: 1 }; dur = 700; }
+    if (kind === 'pop') { from = { opacity: 0, transform: 'translateY(9px) scale(.975)' }; to = { opacity: 1, transform: 'translateY(0) scale(1)' }; dur = 420; }
+    try { el.animate([from, to], { duration: dur, delay: i * 90, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }); } catch (e) {}
+  }
+
+  _summary() {
+    const f = this.state.f;
+    const rows = [];
+    const push = (label, value) => { if (value && String(value).trim()) rows.push({ label, value: String(value) }); };
+    push('Name', f.fullName);
+    push('Email', f.email);
+    push('Phone', f.phone);
+    push('Applying as', f.applicantType);
+    const terr = [f.prefCity, f.prefState].filter(Boolean).join(', ');
+    push('Preferred territory', terr);
+    push('Investment readiness', f.invRange);
+    push('Launch timeline', f.timeline);
+    return rows;
+  }
+
+  renderVals() {
+    const s = this.state;
+    const c = this.CONTENT;
+    const open = this.props.showClosed ? false : s.open !== false;
+    const step = s.step;
+    const meta = this.STEP_META[step - 1] || this.STEP_META[0];
+
+    const stepper = this.STEP_LABELS.map((label, i) => {
+      const idx = i + 1;
+      const done = idx < step;
+      const active = idx === step;
+      return {
+        num: String(idx), label, done, showNum: !done,
+        showConn: idx < 5, wrapFlex: idx < 5 ? '1 1 0' : '0 0 auto',
+        bg: done ? 'var(--ink)' : (active ? '#FFFFFF' : '#FFFFFF'),
+        col: done ? '#FFFFFF' : (active ? 'var(--ink)' : 'var(--soft)'),
+        bd: done ? 'var(--ink)' : (active ? 'var(--ink)' : 'var(--line)'),
+        lcol: (done || active) ? 'var(--ink)' : 'var(--soft)',
+        connBg: done ? 'var(--ink)' : 'var(--line)',
+        onClick: () => this.goStep(idx)
+      };
+    });
+
+    const selOpp = this.OPPS.find((o) => o.key === s.opp) || this.OPPS[0];
+
+    const vals = {
+      navShadow: s.scrolled
+        ? '0 16px 40px -18px rgba(20,20,18,.26), inset 0 1px 1px rgba(255,255,255,.9), inset 0 -1px 1px rgba(255,255,255,.25)'
+        : '0 8px 24px -16px rgba(20,20,18,.12), inset 0 1px 1px rgba(255,255,255,.9), inset 0 -1px 1px rgba(255,255,255,.25)',
+      menuOpen: s.menuOpen,
+      toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      showObjects: this.props.heroObjects ?? true,
+
+      operates: c.operates,
+      applicants: c.applicants,
+      provides: c.provides,
+      responsibilities: c.responsibilities,
+      steps: c.steps.map((st, i) => ({ ...st, n: '0' + (i + 1) })),
+      commercialItems: c.commercialItems,
+      commercialNotice: c.commercialNotice,
+      territoryNote: c.territoryNote,
+      packHref: 'mailto:' + c.packEmail + '?subject=' + encodeURIComponent('Kallisto Franchise Information Pack request'),
+
+      opps: this.OPPS.map((o) => ({
+        name: o.name, desc: o.desc, profile: o.profile, mark: o.mark, markR: o.markR,
+        rows: o.key === s.opp ? '1fr' : '0fr',
+        plus: o.key === s.opp ? 'rotate(45deg)' : 'rotate(0deg)',
+        aria: o.key === s.opp ? 'true' : 'false',
+        sel: () => this.setState({ opp: o.key })
+      })),
+      oppTone: selOpp.tone, oppMark: selOpp.mark, oppMarkR: selOpp.markR,
+      oppName: selOpp.name, oppDesc: selOpp.desc, oppProfile: selOpp.profile,
+
+      showClosed: !open,
+      showForm: open && s.phase === 'form',
+      showSuccess: open && s.phase === 'success',
+      showDuplicate: open && s.phase === 'duplicate',
+      duplicateMessage: s.dupMsg || 'A franchise expression of interest already exists for this email or phone number.',
+
+      stepper,
+      mobStep: String(step),
+      stepTitle: meta.t,
+      stepDesc: meta.d,
+      barPct: (step / 5 * 100) + '%',
+      showStep1: step === 1, showStep2: step === 2, showStep3: step === 3, showStep4: step === 4, showStep5: step === 5,
+      showBack: step > 1,
+      showContinue: step < 5,
+      showSubmit: step === 5,
+      onNext: () => this.next(),
+      onBack: () => this.back(),
+      territoryPreview: [s.f.prefCity, s.f.prefDistrict, s.f.prefState].filter(Boolean).join(' · ') || 'Your preferred territory appears here',
+      summary: this._summary(),
+
+      onSubmit: (ev) => { ev.preventDefault(); this.submit(); },
+      submitting: s.submitting,
+      ctaText: s.submitting ? 'Submitting\u2026' : 'Submit Franchise Interest',
+      ctaOpacity: s.submitting ? '.65' : '1',
+      banner: s.banner || false,
+      retry: () => this.submit(),
+      toast: s.toast || false,
+      liveMsg: s.liveMsg
+    };
+
+    Object.keys(this.OPT).forEach((k) => { vals[k] = this.OPT[k]; });
+    Object.keys(s.f).forEach((k) => {
+      vals['v_' + k] = s.f[k];
+      vals['set_' + k] = this.setF(k);
+      vals['err_' + k] = s.errs[k] || false;
+      vals['bd_' + k] = s.errs[k] ? '#C4402F' : '#DDDAD2';
+      vals['inv_' + k] = s.errs[k] ? 'true' : null;
+      vals['cl_' + k] = s.f[k] ? 'var(--ink)' : '#A8A59D';
+    });
+    return vals;
+  }
+}
+</script>
+</body>
+</html>
