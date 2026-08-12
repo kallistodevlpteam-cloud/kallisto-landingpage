@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..800;1,400..700&family=Caveat:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#FFFFFF;font-family:'Hanken Grotesk',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  a:hover{color:#2668E8}
+</style>
+</helmet>
+
+<div data-screen-label="Virtual Office preview" style="width:100%;max-width:448px;margin:0 auto;box-sizing:border-box;background: {{ rootBg }};border: {{ rootBorder }};border-radius:20px;box-shadow: {{ rootShadow }};padding: {{ rootPad }};font-family:'Hanken Grotesk',system-ui,-apple-system,sans-serif">
+
+  <sc-if value="{{ bigHead }}" hint-placeholder-val="{{ true }}">
+    <div>
+      <!-- OfficeCover — only rendered when the user actually uploaded one -->
+      <sc-if value="{{ showCoverArea }}" hint-placeholder-val="{{ false }}">
+      <div style="position:relative;height:148px;border-radius:14px;overflow:hidden;background-color:#E8E9E4">
+        <div style="position:absolute;inset:0;background-image: {{ coverBg }};background-size:cover;background-position:center"></div>
+      </div>
+      </sc-if>
+      <!-- OfficeLogo -->
+      <div style="position:relative;z-index:1;display:flex;margin: {{ logoML }}">
+        <span style="width:96px;height:96px;box-sizing:border-box;flex:none;border:3px solid #FFFFFF;border-radius:999px;background-color:#E9E6F2;background-image: {{ logoBg }};background-size:cover;background-position:center;box-shadow:0 5px 14px rgba(44,40,70,.13);display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:750;color:#6D6884;letter-spacing:.01em">
+          <sc-if value="{{ noLogo }}" hint-placeholder-val="{{ true }}"><span>{{ mono }}</span></sc-if>
+        </span>
+      </div>
+    </div>
+  </sc-if>
+
+  <div style="padding: {{ innerPad }}">
+    <!-- OfficeIdentity -->
+    <sc-if value="{{ bigHead }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:14px">
+        <div style="font-size:21px;font-weight:750;letter-spacing:-0.02em;line-height:1.2;color: {{ nameCol }}">{{ officeName }}</div>
+        <div style="margin-top:5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;font-weight:550">
+          <span style="color: {{ profCol }}">{{ prof }}</span>
+          <sc-if value="{{ showLocMeta }}" hint-placeholder-val="{{ true }}"><span style="color:#C9C6D6">·</span><span style="color: {{ locCol }}">{{ loc }}</span></sc-if>
+        </div>
+        <sc-if value="{{ showHandleLine }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:9px;font-size:11.5px;font-weight:600;color:#A5A2B2">{{ handleLine }}</div>
+        </sc-if>
+      </div>
+    </sc-if>
+    <sc-if value="{{ compactHead }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="width:46px;height:46px;box-sizing:border-box;flex:none;border-radius:999px;border:1px solid #F0EFF5;background-color:#E9E6F2;background-image: {{ logoBg }};background-size:cover;background-position:center;box-shadow:0 2px 6px rgba(44,40,70,.08);display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:750;color:#6D6884">
+          <sc-if value="{{ noLogo }}" hint-placeholder-val="{{ true }}"><span>{{ mono }}</span></sc-if>
+        </span>
+        <span style="min-width:0">
+          <span style="display:block;font-size:15.5px;font-weight:750;letter-spacing:-0.015em;color: {{ nameCol }}">{{ officeName }}</span>
+          <span style="display:block;margin-top:2px;font-size:11.5px;font-weight:550;color: {{ profCol }}">{{ prof }} · {{ loc }}</span>
+        </span>
+      </div>
+    </sc-if>
+
+    <!-- OfficeTags -->
+    <sc-if value="{{ showTags }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{ tags }}" as="t" hint-placeholder-count="3">
+          <span style="background: {{ t.bg }};color: {{ t.col }};opacity: {{ t.op }};border-radius:9px;padding:6px 11px;font-size:11px;font-weight:650;white-space:nowrap">{{ t.label }}</span>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- OfficeAbout -->
+    <sc-if value="{{ showAbout }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <div style="height:1px;background:#EDECF3;margin-top:19px"></div>
+        <div style="margin-top:17px">
+          <div style="font-size:9.5px;font-weight:750;letter-spacing:.15em;color:#928EA3">{{ aboutLabel }}</div>
+          <div style="margin-top:9px;font-size:13.5px;font-weight:650;line-height:1.5;letter-spacing:-0.005em;color: {{ tagCol }}">{{ tagline }}</div>
+          <sc-if value="{{ hasAbout }}" hint-placeholder-val="{{ true }}">
+            <p style="margin:8px 0 0;font-size:12px;line-height:1.6;color:#6E6B7B;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{{ about }}</p>
+          </sc-if>
+          <sc-if value="{{ aboutSkel }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:8px 0 0;font-size:12px;line-height:1.6;color:#A6A2B4">{{ aboutPlaceholder }}</p>
+          </sc-if>
+          <sc-if value="{{ hasYear }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:9px;font-size:11px;font-weight:600;color:#928EA3">{{ yearLine }}</div>
+          </sc-if>
+          <sc-if value="{{ hasLang }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:9px;font-size:11px;font-weight:600;color:#928EA3">Languages · {{ langs }}</div>
+          </sc-if>
+          <sc-if value="{{ showSocial }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:7px;font-size:11px;font-weight:600;color:#928EA3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Links · {{ social }}</div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- OfficeServices -->
+    <sc-if value="{{ showServices }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <div style="height:1px;background:#EDECF3;margin-top:17px"></div>
+        <div style="margin-top:17px">
+          <div style="font-size:9.5px;font-weight:750;letter-spacing:.15em;color:#928EA3">SERVICES</div>
+          <sc-if value="{{ hasPrimary }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:11px"><span style="display:inline-flex;align-items:center;background:rgba(38,104,232,.10);color:#2668E8;border-radius:999px;padding:4px 11px;font-size:10.5px;font-weight:700">Primary · {{ primaryName }}</span></div>
+          </sc-if>
+          <sc-if value="{{ hasSvc }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-top:11px;display:grid;grid-template-columns:1fr 1fr;gap:9px 14px">
+              <sc-for list="{{ svcRows }}" as="v" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:8px;min-width:0">
+                  <span style="flex:none;width:7px;height:7px;border-radius:999px;background: {{ v.dot }};opacity: {{ v.op }}"></span>
+                  <span style="font-size:12px;font-weight:600;color: {{ v.col }};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ v.name }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <sc-if value="{{ svcMore }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:8px;font-size:11px;font-weight:600;color:#928EA3">{{ svcMore }}</div>
+            </sc-if>
+          </sc-if>
+          <sc-if value="{{ svcEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:11px;font-size:12px;line-height:1.5;color:#A6A2B4">{{ svcEmptyText }}</div>
+          </sc-if>
+          <sc-if value="{{ hasPtypes }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:11px;font-size:11px;font-weight:600;color:#928EA3">Project types · {{ ptypes }}</div>
+          </sc-if>
+          <sc-if value="{{ hasAreasLine }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:9px;font-size:11px;font-weight:600;color:#928EA3">Areas served · {{ areasLine }}</div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- OfficeStatus -->
+    <sc-if value="{{ showStatus }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <div style="height:1px;background:#EDECF3;margin-top:18px"></div>
+        <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <span style="flex:none;border:1px dashed #D6D3E2;background:#FFFFFF;color:#8F8B9E;border-radius:999px;padding:4px 11px;font-size:10px;font-weight:700">{{ status }}</span>
+          <sc-if value="{{ showHandle }}" hint-placeholder-val="{{ true }}"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;font-weight:600;color:#A5A2B2">{{ handleLine }}</span></sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- Enquiry configuration summary (enquiries step) — never a simulated enquiry -->
+    <sc-if value="{{ showEnq }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <div style="height:1px;background:#EDECF3;margin-top:18px"></div>
+        <div style="margin-top:16px">
+          <div style="font-size:9.5px;font-weight:750;letter-spacing:.15em;color:#928EA3">ENQUIRY SETTINGS</div>
+          <div style="margin-top:11px;display:flex;flex-direction:column;gap:9px">
+            <sc-for list="{{ enqRows }}" as="r" hint-placeholder-count="4">
+              <div style="display:flex;align-items:center;gap:9px;min-width:0">
+                <span style="flex:none;width:7px;height:7px;border-radius:999px;background: {{ r.dot }}"></span>
+                <span style="font-size:12px;font-weight:600;color:#3E3B49;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- OfficeEnquiryCTA — public review preview only -->
+    <sc-if value="{{ showCta }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:16px">
+        <div style="background:#17161C;color:#FFFFFF;border-radius:999px;padding:11px;text-align:center;font-size:13px;font-weight:650;cursor:default">Send an enquiry</div>
+        <div style="margin:9px 2px 0;text-align:center;font-size:10.5px;line-height:1.5;color:#A5A2B2">{{ contact }}</div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:490,&quot;height&quot;:860},&quot;stage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;office&quot;,&quot;profile&quot;,&quot;services&quot;,&quot;enquiries&quot;,&quot;review&quot;],&quot;default&quot;:&quot;review&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Stage&quot;},&quot;officeName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Sthira Works&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Identity&quot;},&quot;prof&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Architect&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Identity&quot;},&quot;loc&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Kochi, Kerala&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Identity&quot;},&quot;mono&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;SW&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Identity&quot;},&quot;tagline&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Thoughtful architecture and interiors for contemporary homes.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;About&quot;},&quot;about&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;A small studio practice designing calm, climate-responsive homes and interiors across Kerala.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;About&quot;},&quot;areasLine&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Services&quot;},&quot;status&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Draft · Unverified&quot;,&quot;Live · Unverified&quot;],&quot;default&quot;:&quot;Draft · Unverified&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Status&quot;},&quot;handleLine&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;kallisto.in/office/sthira-works&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Status&quot;},&quot;tags&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{label:string,bg:string,col:string,op:string}[]&quot;},&quot;svcRows&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{name:string,dot:string,col:string,op:string}[]&quot;},&quot;enqRows&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{label:string,dot:string}[]&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const stage = p.stage ?? 'review';
+    const bare = stage !== 'review';
+    const bigHead = stage === 'office' || stage === 'profile' || stage === 'services' || stage === 'review';
+    const hasCover = p.hasCover ?? false;
+    // Cover renders only when a real upload exists — never a decorative placeholder.
+    const showCoverArea = stage === 'review' && !!hasCover;
+    return {
+      bare: bare,
+      bigHead: bigHead,
+      compactHead: !bigHead,
+      showCoverArea: showCoverArea,
+      showLocMeta: stage === 'office' ? !!(p.hasLoc ?? true) : true,
+      showHandle: stage === 'review',
+      showHandleLine: (stage === 'office' || stage === 'profile' || stage === 'services') && !!(p.hasHandle ?? false),
+      showTags: stage === 'review',
+      showAbout: stage === 'profile' || stage === 'services' || stage === 'review',
+      showSocial: false,
+      showServices: stage === 'services' || stage === 'review',
+      showStatus: bigHead,
+      showEnq: stage === 'enquiries',
+      showCta: stage === 'review',
+      rootBg: bare ? 'transparent' : '#FAF9FF',
+      rootBorder: bare ? 'none' : '1px solid #EDEBF6',
+      rootShadow: bare ? 'none' : '0 2px 4px rgba(174,172,190,.16), 0 26px 52px -34px rgba(38,34,64,.2)',
+      rootPad: bare ? '0px' : '15px 15px 24px',
+      innerPad: bare ? '0 4px' : '0 24px',
+      logoML: stage === 'review' ? (showCoverArea ? '-48px 0 0 24px' : '8px 0 0 24px') : '2px 0 0 4px',
+      hasCover: hasCover,
+      coverBg: p.coverBg ?? null,
+      logoBg: p.logoBg ?? null,
+      noLogo: p.noLogo ?? true,
+      mono: p.mono ?? 'SW',
+      officeName: p.officeName ?? 'Sthira Works',
+      nameCol: p.nameCol ?? '#18161F',
+      prof: p.prof ?? 'Architect',
+      profCol: p.profCol ?? '#75727E',
+      loc: p.loc ?? 'Kochi, Kerala',
+      locCol: p.locCol ?? '#75727E',
+      tags: p.tags ?? [
+        { label: 'Architect', bg: 'rgba(150,137,190,.18)', col: '#5C5380', op: '1' },
+        { label: 'Residential Design', bg: '#DCEEE3', col: '#2F6B4D', op: '1' },
+        { label: 'Kochi', bg: '#F8F1DF', col: '#87682B', op: '1' }
+      ],
+      tagline: p.tagline ?? 'Thoughtful architecture and interiors for contemporary homes.',
+      tagCol: p.tagCol ?? '#3A3744',
+      aboutLabel: p.aboutLabel ?? 'ABOUT THE PRACTICE',
+      aboutPlaceholder: p.aboutPlaceholder ?? 'Tell clients about your experience, work and approach.',
+      hasYear: p.hasYear ?? false,
+      yearLine: p.yearLine ?? '',
+      hasAbout: p.hasAbout ?? true,
+      about: p.about ?? 'A small studio practice designing calm, climate-responsive homes and interiors across Kerala.',
+      aboutSkel: p.aboutSkel ?? !(p.hasAbout ?? true),
+      hasLang: p.hasLang ?? false,
+      langs: p.langs ?? '',
+      social: p.social ?? '',
+      svcRows: p.svcRows ?? [
+        { name: 'Architectural Design', dot: '#8477B3', col: '#3E3B49', op: '1' },
+        { name: 'Residential Design', dot: '#4FA684', col: '#3E3B49', op: '1' },
+        { name: 'Interior Architecture', dot: '#D9AC4C', col: '#3E3B49', op: '1' },
+        { name: 'Site Supervision', dot: '#6E9BC6', col: '#3E3B49', op: '1' }
+      ],
+      svcMore: p.svcMore ?? '',
+      hasSvc: p.hasSvc ?? true,
+      svcEmpty: p.svcEmpty ?? false,
+      svcEmptyText: p.svcEmptyText ?? 'Your selected services will appear here.',
+      hasPrimary: p.hasPrimary ?? false,
+      primaryName: p.primaryName ?? '',
+      hasPtypes: p.hasPtypes ?? false,
+      ptypes: p.ptypes ?? '',
+      hasAreasLine: stage === 'review' && !!String(p.areasLine ?? '').trim(),
+      areasLine: p.areasLine ?? '',
+      enqRows: p.enqRows ?? [
+        { label: 'Accepting enquiries for 4 services', dot: '#8477B3' },
+        { label: 'Serving 2 areas', dot: '#4FA684' },
+        { label: 'Email notifications on', dot: '#D9AC4C' },
+        { label: 'Phone hidden', dot: '#6E9BC6' }
+      ],
+      status: p.status ?? 'Draft · Unverified',
+      handleLine: p.handleLine ?? 'kallisto.in/office/sthira-works',
+      contact: p.contact ?? 'Direct contact stays private unless you share it'
+    };
+  }
+}
+</script>
+</body>
+</html>
