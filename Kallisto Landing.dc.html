@@ -505,7 +505,7 @@
             <p style="margin:6px 0 0;max-width:460px;font-size:13px;line-height:1.6;color:var(--soft)">{{ st.d }}</p>
           </div>
           <div data-placeholder="how-step-media" style="flex:0 0 200px;height:96px;border-radius:12px;background: {{ st.tone }};position:relative;overflow:hidden">
-            <sc-if value="{{ st.hasImg }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;inset:0;background-image: {{ st.img }};background-size:contain;background-repeat:no-repeat;background-position:center;display:block"></span></sc-if>
+            <sc-if value="{{ st.hasImg }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;inset:0;background-image: {{ st.img }};background-size:{{ st.imgSize }};background-repeat:no-repeat;background-position:center;display:block"></span></sc-if>
           </div>
         </div>
       </sc-for>
@@ -1365,7 +1365,7 @@ class Component extends DCLogic {
           col: on ? 'var(--ink)' : '#3C3A35', wt: on ? '650' : '550', ariaCur: on ? 'page' : null
         };
       }),
-      howSteps: this.HIW.map((h, i) => { const imgUrl = im['hiw' + (i + 1)] || ('assets/hiw' + (i + 1) + '.webp'); return { ...h, hasImg: !!imgUrl, img: iu(imgUrl), imgSrc: imgUrl }; }),
+      howSteps: this.HIW.map((h, i) => { const defaultImg = i === 0 ? 'assets/create-your-office.png?v=create-office-20260812' : ('assets/hiw' + (i + 1) + '.webp'); const imgUrl = im['hiw' + (i + 1)] || defaultImg; return { ...h, hasImg: !!imgUrl, img: iu(imgUrl), imgSrc: imgUrl, imgSize: i === 0 ? '110% auto' : 'contain' }; }),
       featGroups: this.FGROUPS.map((group) => ({
         ...group,
         items: group.items.map((item) => {

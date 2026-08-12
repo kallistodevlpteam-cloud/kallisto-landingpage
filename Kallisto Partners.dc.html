@@ -30,8 +30,8 @@
   .hero-content{position:relative;z-index:5;width:100%;max-width:1060px;margin:0 auto;padding:0 24px;box-sizing:border-box;text-align:center;transform:translateY(clamp(24px,3.7vw,50px))}
   @keyframes kDrift{from{transform:translateY(0)}to{transform:translateY(-8px)}}
   [data-problem-grid] > *{min-width:0}
-  [data-problem-panel]{height:220px;box-sizing:border-box;padding:28px;overflow:hidden;background-size:cover;background-position:center;background-repeat:no-repeat}
-  [data-problem-panel] img{display:block;width:100%;height:100%;object-fit:contain}
+  [data-problem-panel]{height:220px;box-sizing:border-box;padding:0;overflow:hidden;background-size:cover;background-position:center;background-repeat:no-repeat}
+  [data-problem-panel] img{display:block;width:100%;height:100%;object-fit:cover}
   @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}html{scroll-behavior:auto !important}}
   @media (max-width:1023px){[data-g3]{grid-template-columns:repeat(2,1fr) !important}[data-problem-panel]{height:200px}}
   @media (max-width:899px){[data-dt]{display:none !important}[data-2col]{grid-template-columns:1fr !important;gap:14px !important}[data-stack]{flex-direction:column !important}}
@@ -81,19 +81,19 @@
 <section id="top" class="hero">
   <sc-if value="{{ showObjects }}" hint-placeholder-val="{{ true }}">
     <div class="hero-background" data-placeholder="hero-photo" aria-hidden="true">
-      <img src="assets/kallisto-partner-franchise-hero.webp?v=20260718" alt="" fetchpriority="high" decoding="async">
+      <img src="assets/partner-network-hero-background.png?v=20260812" alt="" fetchpriority="high" decoding="async">
     </div>
   </sc-if>
 
   <div class="hero-content">
-    <div data-reveal="0" style="display:inline-flex;align-items:center;background:color-mix(in srgb, var(--blue) 10%, #FFFFFF);color:var(--blue);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;letter-spacing:.01em">Kallisto Partner Network</div>
-    <h1 data-reveal="1" style="margin:18px auto 0;max-width:820px;font-size:clamp(42px,5.4vw,76px);line-height:1.04;font-weight:620;letter-spacing:-0.035em;color:var(--ink);text-wrap:balance">A verified network for the people who make construction happen</h1>
-    <p data-reveal="2" style="margin:18px auto 0;max-width:560px;font-size:15px;line-height:1.55;color:var(--muted)">Create your partner identity, present what you supply or execute, and receive structured requirements from verified construction businesses.</p>
+    <div data-reveal="0" style="display:inline-flex;align-items:center;background:color-mix(in srgb, var(--blue) 10%, #FFFFFF);color:var(--blue);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;letter-spacing:.01em">For contractors, suppliers and specialist teams</div>
+    <h1 data-reveal="1" style="margin:18px auto 0;max-width:820px;font-size:clamp(42px,5.4vw,76px);line-height:1.04;font-weight:620;letter-spacing:-0.035em;color:var(--ink);text-wrap:balance">Get discovered. Win better construction work.</h1>
+    <p data-reveal="2" style="margin:18px auto 0;max-width:560px;font-size:15px;line-height:1.55;color:var(--muted)">Build a verified partner profile, showcase your capabilities, and receive structured requirements from construction businesses.</p>
     <div data-reveal="3" style="margin-top:26px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
-      <a href="Kallisto Waitlist.dc.html?type=partner" style="display:inline-flex;align-items:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;transition:background .2s ease, transform .2s ease" style-hover="background:#33312B;color:#FFFFFF;transform:translateY(-1px)" style-active="transform:translateY(0) scale(.98)">Join as a Partner</a>
+      <a href="Kallisto Waitlist.dc.html?type=partner" style="display:inline-flex;align-items:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;transition:background .2s ease, transform .2s ease" style-hover="background:#33312B;color:#FFFFFF;transform:translateY(-1px)" style-active="transform:translateY(0) scale(.98)">Join the Partner Network</a>
       <a href="#how" style="display:inline-flex;align-items:center;background:linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.45) 50%, rgba(255,255,255,.22) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;border:1px solid transparent;box-shadow:0 3px 6px rgba(0,0,0,.03), 1px 10px 10px rgba(0,0,0,.03), 2px 23px 14px rgba(0,0,0,.02), inset 0 2px 3px rgba(255,255,255,.9);color:#383A48;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;transition:background .2s ease" style-hover="background:linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.7) 50%, rgba(255,255,255,.45) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;color:#383A48" style-active="transform:scale(.98)">See how it works</a>
     </div>
-    <div data-reveal="4" style="margin-top:14px;font-size:12px;color:var(--soft)">For labour teams, material suppliers and specialist contractors.</div>
+    <div data-reveal="4" style="margin-top:14px;font-size:12px;color:var(--soft)">For contractors, suppliers and specialist teams.</div>
     <div data-reveal="4" style="margin-top:22px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;font-size:13px;font-weight:600;color:var(--blue)">
       <span style="display:inline-flex;align-items:center;gap:7px"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;background:var(--blue);border-radius:999px"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Verified partner identity</span>
       <span style="display:inline-flex;align-items:center;gap:7px"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;background:var(--blue);border-radius:999px"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Structured project requirements</span>
@@ -113,22 +113,22 @@
       <div data-reveal="0">
         <div style="font-size:12.5px;font-weight:700;color:var(--purple)">Invisible</div>
         <p style="margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--soft)"><strong style="color:var(--ink);font-weight:650">Good teams and suppliers are difficult to discover</strong> — outside their existing contacts, capable businesses simply don&rsquo;t exist.</p>
-        <div data-problem-panel data-placeholder="problem-card-purple" style="margin-top:18px;background:var(--purple-pale);border-radius:14px;display:flex;align-items:center;justify-content:center;transition:transform .3s ease" style-hover="transform:translateY(-4px)">
-          <span style="width:30px;height:30px;background:var(--purple);border-radius:999px;display:flex;align-items:center;justify-content:center"><span style="width:12px;height:12px;border:2.5px solid #FFFFFF;border-radius:4px;display:block"></span></span>
+        <div data-problem-panel data-placeholder="problem-card-purple" style="margin-top:18px;padding:0;background:var(--purple-pale);border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:transform .3s ease" style-hover="transform:translateY(-4px)">
+          <img src="assets/problem-invisible.png" alt="Invisible" style="width:100%;height:100%;object-fit:cover;display:block">
         </div>
       </div>
       <div data-reveal="1">
         <div style="font-size:12.5px;font-weight:700;color:var(--pink)">Unstructured</div>
         <p style="margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--soft)"><strong style="color:var(--ink);font-weight:650">Requirements arrive without structure</strong> — scope, location, quantity, timing and responsibility are often unclear until work has already started.</p>
-        <div data-problem-panel data-placeholder="problem-card-pink" style="margin-top:18px;background:var(--pink-pale);border-radius:14px;display:flex;align-items:center;justify-content:center;transition:transform .3s ease" style-hover="transform:translateY(-4px)">
-          <span style="width:30px;height:30px;background:var(--pink);border-radius:999px;display:flex;align-items:center;justify-content:center"><span style="width:12px;height:12px;border:2.5px solid #FFFFFF;border-radius:999px;display:block"></span></span>
+        <div data-problem-panel data-placeholder="problem-card-pink" style="margin-top:18px;padding:0;background:var(--pink-pale);border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:transform .3s ease" style-hover="transform:translateY(-4px)">
+          <img src="assets/problem-unstructured.png" alt="Unstructured" style="width:100%;height:100%;object-fit:cover;display:block">
         </div>
       </div>
       <div data-reveal="2">
         <div style="font-size:12.5px;font-weight:700;color:var(--mint)">Unproven</div>
         <p style="margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--soft)"><strong style="color:var(--ink);font-weight:650">Trust is difficult to establish</strong> — project providers have limited information about capability, availability and past work.</p>
-        <div data-problem-panel data-placeholder="problem-card-mint" style="margin-top:18px;background:var(--mint-pale);border-radius:14px;display:flex;align-items:center;justify-content:center;transition:transform .3s ease" style-hover="transform:translateY(-4px)">
-          <span style="width:30px;height:30px;background:var(--mint);border-radius:999px;display:flex;align-items:center;justify-content:center"><span style="width:12px;height:12px;border:2.5px solid #FFFFFF;border-radius:4px;transform:rotate(45deg);display:block"></span></span>
+        <div data-problem-panel data-placeholder="problem-card-mint" style="margin-top:18px;padding:0;background:var(--mint-pale);border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:transform .3s ease" style-hover="transform:translateY(-4px)">
+          <img src="assets/problem-unproven.png" alt="Unproven" style="width:100%;height:100%;object-fit:cover;display:block">
         </div>
       </div>
     </div>
