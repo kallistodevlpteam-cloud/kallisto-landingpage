@@ -12,7 +12,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..800;1,400..700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/workforce-fixed-worker.webp" as="image">
+<link rel="preload" href="assets/materials-fixed-worker.webp" as="image">
+<link rel="preload" href="assets/systems-fixed-worker.webp" as="image">
 <style>
+  .provider-image-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 20px;
+  }
+  .provider-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    transition: opacity 600ms ease;
+    pointer-events: none;
+  }
+  .provider-image.is-active {
+    opacity: 1;
+  }
+  @media (max-width: 899px) {
+    .provider-preview {
+      position: relative !important;
+      top: auto !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .provider-image {
+      transition: none !important;
+    }
+  }
   html{scroll-behavior:smooth}
   *{scrollbar-width:none;-ms-overflow-style:none}
   *::-webkit-scrollbar{display:none;width:0;height:0}
@@ -278,11 +313,11 @@
         </div>
       </div>
 
-      <div data-screen-label="Category preview" data-reveal="2" style="position:sticky;top:96px">
-        <div style="background: {{ pvTone }};border-radius:20px;padding:clamp(24px,3vw,34px);transition:background .3s ease">
-          <div style="min-height:clamp(220px,26vw,300px);display:flex;align-items:center;justify-content:center">
-            <div style="font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,20,18,.42)">{{ pvCap }}</div>
-          </div>
+      <div class="provider-preview" data-screen-label="Category preview" data-reveal="2" style="position:sticky;top:96px">
+        <div class="provider-image-frame">
+          <img src="assets/workforce-fixed-worker.webp" alt="Labour Contractors" class="provider-image {{ c1ImgActive }}" fetchpriority="high" loading="eager" decoding="sync">
+          <img src="assets/materials-fixed-worker.webp" alt="Material Providers" class="provider-image {{ c2ImgActive }}" fetchpriority="high" loading="eager" decoding="sync">
+          <img src="assets/systems-fixed-worker.webp" alt="Specialist Service Providers" class="provider-image {{ c3ImgActive }}" fetchpriority="high" loading="eager" decoding="sync">
         </div>
       </div>
     </div>
@@ -631,6 +666,9 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       showObjects: this.props.deskObjects ?? true,
       heroBg: u(im.hero) || "url('assets/hero-desk-2.webp')",
+      c1ImgActive: s.cat === 'labour' ? 'is-active' : '',
+      c2ImgActive: s.cat === 'material' ? 'is-active' : '',
+      c3ImgActive: s.cat === 'specialist' ? 'is-active' : '',
       ...acc(1), ...acc(2), ...acc(3),
       selLab: () => this.setState({ cat: 'labour' }),
       selMat: () => this.setState({ cat: 'material' }),
