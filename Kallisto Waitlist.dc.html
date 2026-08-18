@@ -93,8 +93,7 @@
             </div>
           </div>
 
-          <button type="button" onClick="{{ goStep2 }}" disabled="{{ step1Disabled }}" style="margin-top:18px;width:100%;min-height:48px;background:var(--ink);color:#FFFFFF;border:none;border-radius:999px;font-size:13.5px;font-weight:650;cursor:pointer;font-family:inherit;transition:background .2s ease, opacity .2s ease;opacity: {{ step1Opacity }}" style-hover="background:#33312B" style-active="transform:scale(.99)">Continue</button>
-          <div style="margin-top:14px;font-size:11.5px;color:var(--soft)">Step 1 of 2</div>
+          <div style="margin-top:18px;font-size:11.5px;color:var(--soft)">Step 1 of 2</div>
 
           <div style="margin-top:26px;border-top:1px solid var(--line);padding-top:16px">
             <div style="font-size:12px;line-height:1.5;color:var(--muted)">{{ switchPrompt }}</div>
@@ -207,7 +206,7 @@
         <div data-screen-label="Waitlist success">
           <div style="font-size:10.5px;letter-spacing:.16em;font-weight:650;color:var(--soft)">REQUEST RECEIVED</div>
           <div style="margin-top:16px;display:flex;align-items:center;gap:11px">
-            <span style="flex:none;width:34px;height:34px;border-radius:999px;background:var(--mint-pale);display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 12 12" style="width:14px;height:14px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#1E9E67" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <img src="assets/kallisto-check-badge-green.svg" alt="" aria-hidden="true" style="flex:none;width:34px;height:34px">
             <h1 id="wl-success-h" tabindex="-1" style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.015em;color:var(--ink);outline:none">{{ successHeading }}</h1>
           </div>
           <p style="margin:14px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)">{{ successMessage }}</p>
@@ -400,24 +399,30 @@ class Component extends DCLogic {
   }
 
   selType(t) {
-    this.setState((s) => ({ f: Object.assign({}, s.f, { applicantType: t, category: '' }), errs: Object.assign({}, s.errs, { applicantType: undefined, category: undefined }) }));
-  }
-  selPartner(kind) {
-    this.setState((s) => ({ f: Object.assign({}, s.f, { partnerKind: kind, applicantType: 'firm', category: '' }), errs: Object.assign({}, s.errs, { partnerKind: undefined, applicantType: undefined, category: undefined }) }));
-  }
-
-  _step1Ready() {
-    const f = this.state.f;
-    return this.state.mode === 'partner' ? !!f.partnerKind : (f.applicantType === 'independent' || f.applicantType === 'firm');
-  }
-  goStep2() {
-    if (!this._step1Ready()) return;
-    this.setState({ step: 2, liveMsg: 'Step 2 of 2. Contact and practice details.' }, () => {
+    this.setState((s) => ({
+      f: Object.assign({}, s.f, { applicantType: t, category: '' }),
+      errs: Object.assign({}, s.errs, { applicantType: undefined, category: undefined }),
+      step: 2,
+      liveMsg: 'Step 2 of 2. Contact and practice details.'
+    }), () => {
       const el = document.getElementById('wl-name');
       if (el) el.focus();
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
     });
   }
+  selPartner(kind) {
+    this.setState((s) => ({
+      f: Object.assign({}, s.f, { partnerKind: kind, applicantType: 'firm', category: '' }),
+      errs: Object.assign({}, s.errs, { partnerKind: undefined, applicantType: undefined, category: undefined }),
+      step: 2,
+      liveMsg: 'Step 2 of 2. Contact and practice details.'
+    }), () => {
+      const el = document.getElementById('wl-name');
+      if (el) el.focus();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+    });
+  }
+
   backStep1() {
     this.setState({ step: 1, banner: '', liveMsg: 'Step 1 of 2.' }, () => {
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
@@ -560,7 +565,6 @@ class Component extends DCLogic {
     const enabled = this.props.showClosed ? false : c.enabled !== false;
     const border = (k) => e[k] ? 'var(--red)' : '#DCE3EC';
     const inv = (k) => e[k] ? 'true' : null;
-    const step1Disabled = !this._step1Ready();
     const firm = !partner && f.applicantType === 'firm';
     return {
       landingHref: 'Kallisto Landing.dc.html',
@@ -579,9 +583,6 @@ class Component extends DCLogic {
 
       s1Heading: cp.s1Heading, s1Support: cp.s1Support, s1Question: cp.s1Question,
       step1Cards: this._step1Cards(),
-      goStep2: () => this.goStep2(),
-      step1Disabled: step1Disabled,
-      step1Opacity: step1Disabled ? '.5' : '1',
       switchPrompt: cp.switchPrompt, switchLabel: cp.switchLabel, switchHref: cp.switchHref,
       switchGo: (ev) => { ev.preventDefault(); this.setMode(partner ? 'vo' : 'partner'); },
 

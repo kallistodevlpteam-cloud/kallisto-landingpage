@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..800;1,400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/franchise-hero-ecosystem.webp" type="image/webp" imagesrcset="assets/franchise-hero-ecosystem-1200.webp 1200w, assets/franchise-hero-ecosystem-2400.webp 2400w, assets/franchise-hero-ecosystem.webp 5504w" imagesizes="100vw">
 <style>
   html{scroll-behavior:smooth}
   *{scrollbar-width:none;-ms-overflow-style:none}
@@ -24,24 +25,36 @@
   a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
   ::selection{background:rgba(123,91,230,.15)}
-  .hero{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;min-height:100vh;min-height:100svh;margin-top:-66px;padding:130px 0 clamp(72px,10vh,104px);background:var(--bg)}
+  .hero{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;min-height:clamp(760px,92vh,940px);margin-top:-66px;padding:clamp(142px,16vh,168px) 0 clamp(180px,23vh,240px);background:var(--bg)}
   .hero-background{position:absolute;inset:0;z-index:0;pointer-events:none}
-  .hero-background img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center center}
-  .hero-content{position:relative;z-index:5;width:100%;max-width:1060px;margin:0 auto;padding:0 24px;box-sizing:border-box;text-align:center;transform:translateY(clamp(24px,3.7vw,50px))}
+  .hero-background picture,.hero-background img{display:block;width:100%;height:100%}
+  .hero-background img{max-width:none;object-fit:cover;object-position:center bottom}
+  .hero-background::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.22) 55%,rgba(255,255,255,.04) 100%)}
+  .hero-content{position:relative;z-index:5;width:100%;max-width:820px;margin:0 auto;padding:0 32px;box-sizing:border-box;text-align:center}
+  .hero-title{margin:16px auto 0;max-width:820px;font-size:clamp(52px,3.7vw,56px);line-height:1.01;font-weight:620;letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
+  .hero-title span{white-space:nowrap}
+  .hero-description{margin:16px auto 0;max-width:680px;font-size:16px;line-height:1.55;color:#5F625E}
+  .hero-actions{margin-top:22px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  .hero-cta{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;border-radius:999px;padding:0 24px;font-size:14px;font-weight:650}
+  .hero-secondary{background:#FFFFFF;border:1px solid rgba(19,19,18,.12);box-shadow:0 6px 18px rgba(35,37,32,.08);color:#30322E}
+  .hero-note{margin-top:12px;font-size:13px;line-height:1.5;color:#555852}
+  .hero-benefits{margin:18px auto 0;display:flex;justify-content:center;flex-wrap:wrap;gap:12px 24px;max-width:790px;font-size:13px;font-weight:650;color:#343630}
+  .hero-benefit{display:inline-flex;align-items:center;gap:8px}
+  .hero-benefit::before{content:"";flex:none;width:8px;height:8px;border-radius:999px;background:#8A927F;box-shadow:0 0 0 4px rgba(138,146,127,.13)}
+  .hero-condition{margin:12px auto 0;max-width:620px;font-size:12px;line-height:1.55;color:#62655F}
   input::placeholder,textarea::placeholder{color:#A8A59D}
   @keyframes kDrift{from{transform:translateY(0)}to{transform:translateY(-8px)}}
-  [data-protection-timeline]{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:24px 16px 22px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-  [data-protection-timeline]::before{content:"";position:absolute;left:10%;right:10%;top:59px;height:1px;background:var(--line)}
-  [data-protection-milestone]{position:relative;min-width:0;text-align:center}
-  [data-protection-marker]{position:relative;z-index:1;display:block;width:10px;height:10px;box-sizing:content-box;margin:12px auto 14px;background:var(--blue);border:4px solid var(--card);border-radius:999px}
   @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}html{scroll-behavior:auto !important}}
+  @media (min-width:1200px){.hero{min-height:max(clamp(760px,92vh,940px),55.814vw)}.hero-background img{object-fit:contain;object-position:center bottom}}
+  @media (min-width:900px) and (max-height:800px){.hero{min-height:840px}}
   @media (max-width:1023px){[data-g3]{grid-template-columns:repeat(2,1fr) !important}}
-  @media (max-width:899px){[data-dt]{display:none !important}[data-2col]{grid-template-columns:1fr !important;gap:14px !important}[data-protection-grid]{gap:32px !important}[data-stack]{flex-direction:column !important}}
+  @media (max-width:899px){[data-dt]{display:none !important}[data-2col]{grid-template-columns:1fr !important;gap:14px !important}[data-stack]{flex-direction:column !important}.hero{min-height:clamp(820px,92svh,940px);padding-top:142px}.hero-title{font-size:clamp(46px,7vw,54px)}.hero-benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:650px;text-align:left}.hero-benefit:last-child{grid-column:1/-1;justify-self:center}}
   @media (min-width:900px){[data-mb]{display:none !important}}
   @media (max-width:719px){[data-g3]{grid-template-columns:1fr !important}[data-hero-side]{display:none !important}[data-fcols]{grid-template-columns:1fr 1fr !important}[data-g4]{grid-template-columns:1fr !important}}
   @media (min-width:720px) and (max-width:1023px){[data-g4]{grid-template-columns:repeat(2,1fr) !important}}
+  @media (max-width:599px){.hero{min-height:980px;padding:118px 0 360px}.hero-background{inset:auto 0 0;height:35%}.hero-background::after{background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.18) 22%,rgba(255,255,255,.02) 100%)}.hero-content{padding:0 20px}.hero-title{margin-top:17px;font-size:clamp(38px,11vw,46px);line-height:1.02;letter-spacing:-.035em}.hero-title span{white-space:normal}.hero-title-break{display:none}.hero-description{margin-top:17px;font-size:16px;line-height:1.5}.hero-actions{margin-top:23px;flex-direction:column;align-items:stretch}.hero-cta{width:100%}.hero-note{font-size:13px}.hero-benefits{margin-top:22px;display:grid;grid-template-columns:1fr;gap:12px;text-align:left}.hero-benefit:last-child{grid-column:auto;justify-self:stretch}.hero-condition{font-size:12px}}
   @media (max-width:559px){[data-frow]{grid-template-columns:1fr !important}}
-  @media (max-width:639px){[data-step-desk]{display:none !important}[data-protection-actions]{align-items:stretch !important;gap:14px !important}[data-protection-primary]{display:flex !important;width:100%;box-sizing:border-box;justify-content:center}[data-protection-timeline]{grid-template-columns:1fr;padding:22px 20px}[data-protection-timeline]::before{left:104px;right:auto;top:54px;bottom:54px;width:1px;height:auto}[data-protection-milestone]{display:grid;grid-template-columns:62px 20px minmax(0,1fr);gap:12px;align-items:center;min-height:64px;text-align:left}[data-protection-month]{grid-column:1;grid-row:1;text-align:right}[data-protection-marker]{grid-column:2;grid-row:1;margin:0 auto}[data-protection-copy]{grid-column:3;grid-row:1}}
+  @media (max-width:639px){[data-step-desk]{display:none !important}[data-protection-actions]{align-items:stretch !important;gap:14px !important}[data-protection-primary]{display:flex !important;width:100%;box-sizing:border-box;justify-content:center}}
   @media (min-width:640px){[data-step-mob]{display:none !important}}
   @media (max-width:1023px){[data-workspace]{grid-template-columns:1fr !important;gap:22px !important}[data-rail]{display:none !important}}
   @media (min-width:1024px){[data-rail-mob]{display:none !important}}
@@ -62,7 +75,7 @@
     </nav>
     <div style="flex:1"></div>
     <a data-dt href="Kallisto Landing.dc.html" style="padding:6px 11px;border-radius:999px;font-size:13.5px;color:#3C3A35;font-weight:550;transition:background .25s ease, color .2s ease" style-hover="color:var(--blue);background:rgba(255,255,255,.5)">Log in</a>
-    <a href="Kallisto Waitlist.dc.html?type=partner" style="display:inline-flex;align-items:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:9px 18px;font-size:13.5px;font-weight:600;transition:background .2s ease" style-hover="background:#33312B;color:#FFFFFF" style-active="transform:scale(.98)">Join as Partner</a>
+    <a href="#apply" style="display:inline-flex;align-items:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:9px 18px;font-size:13.5px;font-weight:600;transition:background .2s ease" style-hover="background:#33312B;color:#FFFFFF" style-active="transform:scale(.98)">Apply for Franchise</a>
     <button data-mb onClick="{{ toggleMenu }}" aria-label="Menu" style="border:none;background:transparent;cursor:pointer;padding:8px;display:flex;flex-direction:column;gap:4px">
       <span style="display:block;width:16px;height:2px;background:var(--ink);border-radius:2px"></span>
       <span style="display:block;width:16px;height:2px;background:var(--ink);border-radius:2px"></span>
@@ -75,7 +88,7 @@
       <a href="Kallisto Landing.dc.html" onClick="{{ closeMenu }}" style="padding:12px 14px;font-size:15px;border-radius:10px;color:#3C3A35;font-weight:550" style-hover="background:var(--panel)">Virtual Office</a>
       <a href="Kallisto Landing.dc.html" onClick="{{ closeMenu }}" style="padding:12px 14px;font-size:15px;border-radius:10px;color:#3C3A35;font-weight:550" style-hover="background:var(--panel)">Log in</a>
       <div style="height:1px;background:var(--line);margin:8px 6px"></div>
-      <a href="Kallisto Waitlist.dc.html?type=partner" onClick="{{ closeMenu }}" style="margin:8px 6px 6px;text-align:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:12px 18px;font-size:14.5px;font-weight:600">Join as Partner</a>
+      <a href="#apply" onClick="{{ closeMenu }}" style="margin:8px 6px 6px;text-align:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:12px 18px;font-size:14.5px;font-weight:600">Apply for Franchise</a>
     </div>
   </sc-if>
 </div>
@@ -86,26 +99,28 @@
 <section id="top" class="hero">
   <sc-if value="{{ showObjects }}" hint-placeholder-val="{{ true }}">
     <div class="hero-background" data-placeholder="hero-photo" aria-hidden="true">
-      <img src="assets/kallisto-partner-franchise-hero.webp?v=20260718" alt="" fetchpriority="high" decoding="async">
+      <picture>
+        <source type="image/webp" srcset="assets/franchise-hero-ecosystem-1200.webp 1200w, assets/franchise-hero-ecosystem-2400.webp 2400w, assets/franchise-hero-ecosystem.webp 5504w" sizes="100vw">
+        <img src="assets/franchise-hero-ecosystem.jpg" width="5504" height="3072" alt="" fetchpriority="high" decoding="async">
+      </picture>
     </div>
   </sc-if>
 
   <div class="hero-content">
-    <div data-reveal="0" style="display:inline-flex;align-items:center;background:color-mix(in srgb, var(--blue) 10%, #FFFFFF);color:var(--blue);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;letter-spacing:.01em">Kallisto Franchise</div>
-    <h1 data-reveal="1" style="margin:18px auto 0;max-width:820px;font-size:clamp(42px,5.4vw,76px);line-height:1.04;font-weight:620;letter-spacing:-0.035em;color:var(--ink);text-wrap:balance">Build the Kallisto construction ecosystem in your city.</h1>
-    <p data-reveal="2" style="margin:18px auto 0;max-width:580px;font-size:15px;line-height:1.55;color:var(--muted)">Operate and grow the local Kallisto Partner Network, activate construction businesses and build a trusted execution ecosystem within an approved territory.</p>
-    <div data-reveal="3" style="margin-top:26px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
-      <a href="#apply" style="display:inline-flex;align-items:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;transition:background .2s ease, transform .2s ease" style-hover="background:#33312B;color:#FFFFFF;transform:translateY(-1px)" style-active="transform:translateY(0) scale(.98)">Apply for Franchise</a>
-      <a href="#process" style="display:inline-flex;align-items:center;background:linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.45) 50%, rgba(255,255,255,.22) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;border:1px solid transparent;box-shadow:0 3px 6px rgba(0,0,0,.03), 1px 10px 10px rgba(0,0,0,.03), 2px 23px 14px rgba(0,0,0,.02), inset 0 2px 3px rgba(255,255,255,.9);color:#383A48;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;transition:background .2s ease" style-hover="background:linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.7) 50%, rgba(255,255,255,.45) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;color:#383A48" style-active="transform:scale(.98)">See How It Works</a>
+    <div data-reveal="0" style="display:inline-flex;align-items:center;background:rgba(255,255,255,.84);border:1px solid rgba(19,19,18,.08);color:#4E5449;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:650;letter-spacing:.01em">Kallisto Territory Franchise</div>
+    <h1 data-reveal="1" class="hero-title"><span>Operate Kallisto’s construction</span><br class="hero-title-break"><span>network in your city.</span></h1>
+    <p data-reveal="2" class="hero-description">Run the local Kallisto office that onboards partners, supports active projects and coordinates construction delivery across an approved territory.</p>
+    <div data-reveal="3" class="hero-actions">
+      <a href="#apply" class="hero-cta" style="background:var(--ink);color:#FFFFFF;transition:background .2s ease, transform .2s ease" style-hover="background:#33312B;color:#FFFFFF;transform:translateY(-1px)" style-active="transform:translateY(0) scale(.98)">Apply for a Territory</a>
+      <a href="#operates" class="hero-cta hero-secondary" style-hover="background:#F7F7F3;color:#30322E" style-active="transform:scale(.98)">Explore the Franchise Model</a>
     </div>
-    <div data-reveal="4" style="margin-top:14px;font-size:12px;color:var(--soft)">An active local operating role — not a passive investment.</div>
-    <div data-reveal="4" style="margin-top:22px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;font-size:13px;font-weight:600;color:var(--blue)">
-      <span style="display:inline-flex;align-items:center;gap:7px"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;background:var(--blue);border-radius:999px"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Approved territory</span>
-      <span style="display:inline-flex;align-items:center;gap:7px"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;background:var(--blue);border-radius:999px"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Local Partner Network</span>
-      <span style="display:inline-flex;align-items:center;gap:7px"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;background:var(--blue);border-radius:999px"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Central platform &amp; tools</span>
-      <span style="display:inline-flex;align-items:center;gap:7px"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;background:var(--blue);border-radius:999px"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Operating playbook</span>
+    <div data-reveal="4" class="hero-note">A hands-on local operating role—not a passive investment.</div>
+    <div data-reveal="4" class="hero-benefits">
+      <span class="hero-benefit">Approved territory</span>
+      <span class="hero-benefit">Local office and partner operations</span>
+      <span class="hero-benefit">Platform, playbooks and launch support</span>
     </div>
-    <div data-reveal="4" style="margin:14px auto 0;max-width:620px;font-size:11.5px;line-height:1.55;color:var(--soft)">Eligible operators may qualify for 24-Month Break-Even Protection. Terms and performance conditions apply.</div>
+    <div data-reveal="4" class="hero-condition">Territory availability and operator approval criteria apply.</div>
 
   </div>
 </section>
@@ -114,29 +129,30 @@
 <section id="operates" data-screen-label="What a franchise operates" style="padding:120px 0 0;scroll-margin-top:90px">
   <div data-2col style="max-width:1060px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:40px 60px;align-items:center">
     <div>
-      <div data-reveal="0" style="font-size:13px;font-weight:650;color:var(--blue)">The operating layer</div>
+      <div data-reveal="0" style="font-size:13px;font-weight:650;color:var(--blue)">The physical operating layer</div>
       <h2 data-reveal="0" style="margin:10px 0 0;max-width:420px;font-size:clamp(25px,2.9vw,31px);line-height:1.18;font-weight:650;letter-spacing:-0.02em;color:var(--ink)">What a Kallisto Franchise operates</h2>
-      <p data-reveal="1" style="margin:14px 0 0;max-width:440px;font-size:13px;line-height:1.6;color:var(--soft)"><strong style="color:var(--ink);font-weight:650">The local operating layer of the Kallisto ecosystem.</strong> The platform and technology stay owned and operated centrally by Kallisto — the franchise runs the territory on top of it.</p>
+      <p data-reveal="1" style="margin:14px 0 0;max-width:440px;font-size:13px;line-height:1.6;color:var(--soft)"><strong style="color:var(--ink);font-weight:650">The Kallisto Territory Office is the physical operating hub for clients, service providers and projects within the territory.</strong> Kallisto operates the technology centrally; the franchise operates the local ecosystem on the ground.</p>
       <div data-reveal="2" style="margin-top:24px;display:flex;flex-direction:column;gap:11px">
-        <sc-for list="{{ operates }}" as="o" hint-placeholder-count="5">
-          <div style="display:flex;align-items:center;gap:10px"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;background:var(--blue);border-radius:999px"><svg viewBox="0 0 12 12" style="width:8px;height:8px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="font-size:13px;font-weight:600;color:var(--ink)">{{ o }}</span></div>
+        <sc-for list="{{ operates }}" as="o" hint-placeholder-count="6">
+          <div style="display:flex;align-items:center;gap:10px"><img src="assets/kallisto-check-badge-green.svg" alt="" aria-hidden="true" style="flex:none;width:15px;height:15px"><span style="font-size:13px;font-weight:600;color:var(--ink)">{{ o }}</span></div>
         </sc-for>
       </div>
     </div>
     <div data-reveal="1">
-      <div style="background:var(--blue-pale);border-radius:20px;padding:clamp(20px,3vw,30px)">
-        <div style="min-height:clamp(220px,26vw,300px);display:flex;align-items:center;justify-content:center"><div style="font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,20,18,.42)">Territory workspace preview</div></div>
-      </div>
+      <picture style="display:block">
+        <source type="image/webp" srcset="assets/franchise-territory-workspace-720.webp 720w, assets/franchise-territory-workspace.webp 1448w" sizes="(max-width:899px) calc(100vw - 48px), 500px">
+        <img src="assets/franchise-territory-workspace.png" width="1448" height="1086" alt="Kallisto Territory Office workspace with a client meeting area, project model and provider workstations" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px">
+      </picture>
     </div>
   </div>
 </section>
 
 <!-- ============ SECTION B — OPPORTUNITY TYPES ============ -->
-<section id="formats" data-screen-label="Franchise formats" style="padding:120px 0 0;scroll-margin-top:90px">
+<section id="formats" data-screen-label="Territory models" style="padding:120px 0 0;scroll-margin-top:90px">
   <div style="max-width:1060px;margin:0 auto;padding:0 24px">
-    <div data-reveal="0" style="text-align:center;font-size:13px;font-weight:650;color:var(--blue)">Franchise formats</div>
+    <div data-reveal="0" style="text-align:center;font-size:13px;font-weight:650;color:var(--blue)">Territory models</div>
     <h2 data-reveal="1" style="margin:10px auto 0;max-width:560px;text-align:center;font-size:clamp(26px,3vw,32px);line-height:1.15;font-weight:650;letter-spacing:-0.02em;color:var(--ink);text-wrap:balance">Four ways to operate a territory</h2>
-    <p data-reveal="2" style="margin:14px auto 0;max-width:480px;text-align:center;font-size:13.5px;line-height:1.6;color:var(--muted)">Each format is under evaluation — final formats are confirmed with shortlisted applicants during the selection process.</p>
+    <p data-reveal="2" style="margin:14px auto 0;max-width:480px;text-align:center;font-size:13.5px;line-height:1.6;color:var(--muted)">Territory models are finalized during the selection process based on market potential, operating capability and local requirements.</p>
 
     <div data-2col style="margin-top:44px;display:grid;grid-template-columns:1.05fr 0.95fr;gap:32px 64px;align-items:start">
       <div data-screen-label="Format index" data-reveal="1">
@@ -149,11 +165,7 @@
             <div style="display:grid;grid-template-rows: {{ op.rows }};transition:grid-template-rows .28s ease">
               <div style="overflow:hidden">
                 <div style="padding:0 2px 22px">
-                  <p style="margin:0;max-width:440px;font-size:12.5px;line-height:1.55;color:var(--soft)">{{ op.desc }}</p>
-                  <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center">
-                    <span style="background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:9.5px;font-weight:700;letter-spacing:.04em">Under evaluation</span>
-                    <span style="font-size:12px;color:var(--muted)"><strong style="color:var(--ink);font-weight:650">Suits:</strong> {{ op.profile }}</span>
-                  </div>
+                  <p style="margin:0;max-width:470px;font-size:12.5px;line-height:1.6;color:var(--soft)">{{ op.desc }}</p>
                 </div>
               </div>
             </div>
@@ -162,8 +174,11 @@
       </div>
 
       <div data-screen-label="Format preview" data-reveal="2" style="position:sticky;top:96px">
-        <div style="background: {{ oppTone }};border-radius:20px;padding:clamp(22px,3vw,32px);transition:background .3s ease">
-          <div style="min-height:clamp(200px,24vw,260px);display:flex;align-items:center;justify-content:center"><div style="font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,20,18,.42)">Franchise format preview</div></div>
+        <div style="background: {{ oppTone }};border-radius:20px;overflow:hidden;transition:background .3s ease">
+          <picture style="display:block">
+            <source type="image/webp" srcset="{{ oppImage }}">
+            <img src="{{ oppFallback }}" width="1516" height="1038" alt="{{ oppAlt }}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:1516/1038;object-fit:cover">
+          </picture>
         </div>
       </div>
     </div>
@@ -178,12 +193,12 @@
         <div style="font-size:13px;font-weight:650;color:var(--blue)">Applicant profile</div>
         <h2 style="margin:10px 0 0;max-width:400px;font-size:clamp(25px,2.9vw,31px);line-height:1.18;font-weight:650;letter-spacing:-0.02em;color:var(--ink)">Who should apply</h2>
       </div>
-      <p style="margin:0;font-size:13px;line-height:1.6;color:var(--soft)"><strong style="color:var(--ink);font-weight:650">This is a qualification, not a pitch.</strong> Applications are evaluated on operating capability, construction-sector context and the strength of your local network — for construction business owners, builders, material operators and entrepreneurs able to build a local team.</p>
+      <p style="margin:0;font-size:13px;line-height:1.6;color:var(--soft)"><strong style="color:var(--ink);font-weight:650">This is a qualification, not a pitch.</strong> We select operators with strong local construction networks, proven operational capability and the ability to build and manage the Kallisto ecosystem within a territory.</p>
     </div>
-    <div data-placeholder="who-should-apply-media" data-reveal="1" style="position:relative;margin-top:28px;min-height:clamp(300px,42vw,440px);background:#E6D9C4;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:36px 20px;box-sizing:border-box">
-      <div style="position:absolute;inset:0;background:repeating-linear-gradient(-35deg,rgba(255,255,255,.05) 0 60px,rgba(60,40,20,.05) 60px 120px)"></div>
-      <div style="position:relative;font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,20,18,.4)">Applicant profiles</div>
-    </div>
+    <picture data-reveal="1" style="display:block;margin-top:28px">
+      <source type="image/webp" srcset="assets/franchise-applicant-profile-1200.webp 1200w, assets/franchise-applicant-profile.webp 1942w" sizes="(max-width:1108px) calc(100vw - 48px), 1060px">
+      <img src="assets/franchise-applicant-profile.png" width="1942" height="809" alt="A prospective Kallisto territory operator reviewing local office, project, market and ecosystem models" loading="lazy" decoding="async" style="display:block;width:100%;height:clamp(300px,42vw,440px);object-fit:cover;object-position:center center;border-radius:20px">
+    </picture>
   </div>
 </section>
 
@@ -193,18 +208,24 @@
     <div>
       <div data-reveal="0" style="font-size:13px;font-weight:650;color:var(--blue)">Central support</div>
       <h2 data-reveal="0" style="margin:10px 0 0;max-width:400px;font-size:clamp(25px,2.9vw,31px);line-height:1.18;font-weight:650;letter-spacing:-0.02em;color:var(--ink)">What Kallisto provides</h2>
-      <p data-reveal="1" style="margin:14px 0 0;max-width:440px;font-size:13px;line-height:1.6;color:var(--soft)"><strong style="color:var(--ink);font-weight:650">The brand, platform and operating infrastructure.</strong> Kallisto runs the central product and operating system — you operate the territory on top of a system that is already built.</p>
-      <div data-reveal="2" data-frow style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:9px 24px">
-        <sc-for list="{{ provides }}" as="p" hint-placeholder-count="10">
-          <div style="display:flex;align-items:center;gap:9px"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;background:var(--blue);border-radius:999px"><svg viewBox="0 0 12 12" style="width:7px;height:7px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="font-size:12.5px;font-weight:600;color:var(--ink)">{{ p }}</span></div>
+      <p data-reveal="1" style="margin:14px 0 0;max-width:440px;font-size:13px;line-height:1.6;color:var(--soft)"><strong style="color:var(--ink);font-weight:650">Kallisto provides the brand, technology, operating systems and ecosystem infrastructure.</strong> You operate the Territory Office and execute the local layer on top of it.</p>
+      <div data-reveal="2" data-frow style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px 24px">
+        <sc-for list="{{ provides }}" as="group" hint-placeholder-count="4">
+          <div>
+            <div style="font-size:12.5px;font-weight:700;line-height:1.4;color:var(--ink)">{{ group.title }}</div>
+            <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
+              <sc-for list="{{ group.items }}" as="p" hint-placeholder-count="4">
+                <div style="display:flex;align-items:flex-start;gap:8px"><img src="assets/kallisto-check-badge-green.svg" alt="" aria-hidden="true" style="flex:none;width:13px;height:13px;margin-top:2px"><span style="font-size:12px;line-height:1.45;color:var(--soft)">{{ p }}</span></div>
+              </sc-for>
+            </div>
+          </div>
         </sc-for>
       </div>
     </div>
-    <div data-reveal="1">
-      <div style="background:var(--purple-pale);border-radius:20px;padding:clamp(20px,3vw,30px)">
-        <div style="min-height:clamp(220px,26vw,300px);display:flex;align-items:center;justify-content:center"><div style="font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,20,18,.42)">Kallisto operating system preview</div></div>
-      </div>
-    </div>
+    <picture data-reveal="1" style="display:block">
+      <source type="image/webp" srcset="assets/franchise-operating-system-720.webp 720w, assets/franchise-operating-system.webp 1468w" sizes="(max-width:899px) calc(100vw - 48px), 500px">
+      <img src="assets/franchise-operating-system.png" width="1468" height="1071" alt="Kallisto operating system infrastructure with technology, workflows, brand resources and central support" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:1468/1071;object-fit:cover;object-position:center center;border-radius:20px">
+    </picture>
   </div>
 </section>
 
@@ -214,57 +235,27 @@
     <div data-2col data-reveal="0" style="display:grid;grid-template-columns:1fr 1fr;gap:24px 60px;align-items:start">
       <div>
         <div style="font-size:13px;font-weight:650;color:var(--pink)">Operator accountability</div>
-        <h2 style="margin:10px 0 0;max-width:400px;font-size:clamp(25px,2.9vw,31px);line-height:1.18;font-weight:650;letter-spacing:-0.02em;color:var(--ink)">What you run</h2>
+        <h2 style="margin:10px 0 0;max-width:430px;font-size:clamp(25px,2.9vw,31px);line-height:1.18;font-weight:650;letter-spacing:-0.02em;color:var(--ink)">What you run</h2>
       </div>
       <p style="margin:0;font-size:13px;line-height:1.6;color:var(--soft)"><strong style="color:var(--ink);font-weight:650">An operating role, not a passive investment.</strong> Kallisto provides the system; the franchise is accountable for running the territory to standard — the local provider network, partnerships, service quality, the local team and the Kallisto brand.</p>
     </div>
-    <div data-placeholder="responsibilities-media" data-reveal="1" style="position:relative;margin-top:28px;min-height:clamp(300px,42vw,440px);background:#D9DDDA;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:36px 20px;box-sizing:border-box">
-      <div style="position:absolute;inset:0;background:repeating-linear-gradient(50deg,rgba(255,255,255,.07) 0 80px,rgba(30,40,35,.04) 80px 160px)"></div>
-      <div style="position:relative;font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,20,18,.4)">Operating responsibilities</div>
-    </div>
+    <picture data-reveal="1" style="display:block;margin-top:28px">
+      <source type="image/webp" srcset="assets/franchise-operating-responsibilities-1200.webp 1200w, assets/franchise-operating-responsibilities.webp 1942w" sizes="(max-width:1108px) calc(100vw - 48px), 1060px">
+      <img src="assets/franchise-operating-responsibilities.png" width="1942" height="809" alt="A Kallisto territory operator coordinating the local office, project delivery, materials, logistics and professional workspace" loading="lazy" decoding="async" style="display:block;width:100%;height:clamp(300px,42vw,440px);object-fit:cover;object-position:center center;border-radius:20px">
+    </picture>
   </div>
 </section>
 
 <!-- ============ 24-MONTH BREAK-EVEN PROTECTION ============ -->
 <section id="break-even-protection" data-screen-label="24-Month Break-Even Protection" style="padding:120px 0 0;scroll-margin-top:90px">
-  <div data-2col data-protection-grid style="max-width:1060px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:42fr 58fr;gap:40px 60px;align-items:center">
-    <div>
-      <div data-reveal="0" style="font-size:13px;font-weight:650;color:var(--blue)">Franchise protection</div>
-      <h2 data-reveal="0" style="margin:10px 0 0;max-width:440px;font-size:clamp(25px,2.9vw,31px);line-height:1.18;font-weight:650;letter-spacing:-0.02em;color:var(--ink)">24-Month Break-Even Protection</h2>
-      <p data-reveal="1" style="margin:14px 0 0;max-width:460px;font-size:13.5px;line-height:1.6;color:var(--muted)">Eligible Kallisto franchise operators may qualify for structured break-even protection during their first 24 months, subject to the approved operating model, performance requirements and final franchise agreement.</p>
-      <p data-reveal="1" style="margin:16px 0 0;max-width:460px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.55;color:var(--soft)">Protection eligibility does not apply automatically. The applicable break-even definition, operator requirements, assessment process and eligible refundable amount are confirmed during commercial evaluation.</p>
-      <div data-reveal="2" data-protection-actions style="margin-top:26px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
-        <a data-protection-primary href="#commercial" style="display:inline-flex;align-items:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;transition:background .2s ease, transform .2s ease" style-hover="background:#33312B;color:#FFFFFF;transform:translateY(-1px)" style-active="transform:translateY(0) scale(.98)">Understand Protection Eligibility</a>
-        <a href="#apply" style="display:inline-flex;align-items:center;font-size:13px;font-weight:650;color:var(--blue);transition:transform .2s ease" style-hover="transform:translateX(3px)">Begin Qualification &rarr;</a>
-      </div>
-    </div>
-
-    <div data-reveal="1" data-protection-timeline aria-label="24-month operating timeline">
-      <div data-protection-milestone>
-        <div data-protection-month style="font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--blue)">Month 0</div>
-        <span data-protection-marker aria-hidden="true"></span>
-        <div data-protection-copy style="font-size:12px;line-height:1.45;font-weight:600;color:var(--ink)">Territory launch</div>
-      </div>
-      <div data-protection-milestone>
-        <div data-protection-month style="font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--blue)">Month 6</div>
-        <span data-protection-marker aria-hidden="true"></span>
-        <div data-protection-copy style="font-size:12px;line-height:1.45;font-weight:600;color:var(--ink)">Operating review</div>
-      </div>
-      <div data-protection-milestone>
-        <div data-protection-month style="font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--blue)">Month 12</div>
-        <span data-protection-marker aria-hidden="true"></span>
-        <div data-protection-copy style="font-size:12px;line-height:1.45;font-weight:600;color:var(--ink)">Performance assessment</div>
-      </div>
-      <div data-protection-milestone>
-        <div data-protection-month style="font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--blue)">Month 18</div>
-        <span data-protection-marker aria-hidden="true"></span>
-        <div data-protection-copy style="font-size:12px;line-height:1.45;font-weight:600;color:var(--ink)">Corrective support review</div>
-      </div>
-      <div data-protection-milestone>
-        <div data-protection-month style="font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--blue)">Month 24</div>
-        <span data-protection-marker aria-hidden="true"></span>
-        <div data-protection-copy style="font-size:12px;line-height:1.45;font-weight:600;color:var(--ink)">Protection assessment</div>
-      </div>
+  <div style="max-width:760px;margin:0 auto;padding:0 24px;text-align:center">
+    <div data-reveal="0" style="font-size:13px;font-weight:650;color:var(--blue)">Franchise protection</div>
+    <h2 data-reveal="0" style="margin:10px auto 0;max-width:440px;font-size:clamp(25px,2.9vw,31px);line-height:1.18;font-weight:650;letter-spacing:-0.02em;color:var(--ink)">24-Month Break-Even Protection</h2>
+    <p data-reveal="1" style="margin:14px auto 0;max-width:560px;font-size:13.5px;line-height:1.6;color:var(--muted)">Eligible Kallisto franchise operators may qualify for structured break-even protection during their first 24 months, subject to the approved operating model, performance requirements and final franchise agreement.</p>
+    <p data-reveal="1" style="margin:16px auto 0;max-width:560px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.55;color:var(--soft)">Protection eligibility does not apply automatically. The applicable break-even definition, operator requirements, assessment process and eligible refundable amount are confirmed during commercial evaluation.</p>
+    <div data-reveal="2" data-protection-actions style="margin-top:26px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;align-items:center">
+      <a data-protection-primary href="#apply" style="display:inline-flex;align-items:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;transition:background .2s ease, transform .2s ease" style-hover="background:#33312B;color:#FFFFFF;transform:translateY(-1px)" style-active="transform:translateY(0) scale(.98)">Understand Protection Eligibility</a>
+      <a href="#apply" style="display:inline-flex;align-items:center;font-size:13px;font-weight:650;color:var(--blue);transition:transform .2s ease" style-hover="transform:translateX(3px)">Begin Qualification &rarr;</a>
     </div>
   </div>
 </section>
@@ -273,7 +264,7 @@
 <section id="process" data-screen-label="Selection process" style="padding:120px 0 0;scroll-margin-top:90px">
   <div style="max-width:1060px;margin:0 auto;padding:0 24px">
     <h2 data-reveal="0" style="margin:0;max-width:480px;font-size:clamp(25px,2.9vw,31px);line-height:1.18;font-weight:650;letter-spacing:-0.02em;color:var(--ink)">The selection process</h2>
-    <p data-reveal="1" style="margin:16px 0 0;max-width:460px;font-size:13px;line-height:1.6;color:var(--soft)"><strong style="color:var(--ink);font-weight:650">Six steps, each a real filter.</strong> Kallisto approves operators, not applications.</p>
+    <p data-reveal="1" style="margin:16px 0 0;max-width:480px;font-size:13px;line-height:1.6;color:var(--soft)"><strong style="color:var(--ink);font-weight:650">Six steps, each a real filter.</strong> Kallisto approves operators, not applications.</p>
     <div style="margin-top:36px">
       <sc-for list="{{ steps }}" as="st" hint-placeholder-count="6">
         <div data-reveal="0" style="display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;border-top:1px solid var(--line);padding:26px 0">
@@ -287,42 +278,6 @@
           </div>
         </div>
       </sc-for>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SECTION G — COMMERCIAL INFORMATION ============ -->
-<section id="commercial" data-screen-label="Commercial information" style="padding:clamp(56px,7vw,88px) 0 clamp(56px,6.4vw,80px);scroll-margin-top:90px">
-  <div style="max-width:1060px;margin:0 auto;padding:0 24px">
-    <div data-2col style="display:grid;grid-template-columns:44fr 56fr;gap:36px 60px;align-items:start">
-
-      <!-- LEFT — editorial -->
-      <div>
-        <div data-reveal="0" style="display:inline-flex;align-items:center;background:color-mix(in srgb, var(--blue) 10%, #FFFFFF);color:var(--blue);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:650">Commercial information</div>
-        <h2 data-reveal="1" style="margin:16px 0 0;max-width:420px;font-size:clamp(25px,2.9vw,31px);line-height:1.18;font-weight:650;letter-spacing:-0.02em;color:var(--ink)">Commercial terms follow qualification.</h2>
-        <p data-reveal="2" style="margin:14px 0 0;max-width:440px;font-size:13.5px;line-height:1.6;color:var(--muted)">Kallisto shares the applicable franchise model, territory structure and commercial terms only after the applicant completes the initial qualification process.</p>
-        <p data-reveal="2" style="margin:12px 0 0;max-width:440px;font-size:13px;line-height:1.6;color:var(--soft)">This ensures applicants receive information based on an approved territory and operating model rather than incomplete or unconfirmed assumptions.</p>
-        <div data-reveal="3" style="margin-top:26px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
-          <a href="{{ packHref }}" style="display:inline-flex;align-items:center;background:linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.45) 50%, rgba(255,255,255,.22) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;border:1px solid transparent;box-shadow:0 3px 6px rgba(0,0,0,.03), 1px 10px 10px rgba(0,0,0,.03), 2px 23px 14px rgba(0,0,0,.02), inset 0 2px 3px rgba(255,255,255,.9);color:#383A48;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;transition:background .2s ease" style-hover="background:linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.7) 50%, rgba(255,255,255,.45) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;color:#383A48" style-active="transform:scale(.98)">Request Franchise Information Pack</a>
-          <a href="#apply" style="display:inline-flex;align-items:center;font-size:13px;font-weight:650;color:var(--blue);transition:transform .2s ease" style-hover="transform:translateX(3px)">Begin qualification &rarr;</a>
-        </div>
-      </div>
-
-      <!-- RIGHT — information panel -->
-      <div data-reveal="1" style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,2.6vw,30px)">
-        <div style="font-size:15px;font-weight:700;letter-spacing:-0.01em;color:var(--ink)">Information shared with shortlisted applicants</div>
-        <div style="margin-top:16px">
-          <div style="border-top:1px solid var(--line);padding:12px 0;display:flex;gap:14px;align-items:baseline"><span style="flex:none;font-family:ui-monospace,Menlo,monospace;font-size:9.5px;letter-spacing:.12em;color:var(--soft)">01</span><span style="font-size:13.5px;line-height:1.5;font-weight:600;color:var(--ink)">Approved franchise format</span></div>
-          <div style="border-top:1px solid var(--line);padding:12px 0;display:flex;gap:14px;align-items:baseline"><span style="flex:none;font-family:ui-monospace,Menlo,monospace;font-size:9.5px;letter-spacing:.12em;color:var(--soft)">02</span><span style="font-size:13.5px;line-height:1.5;font-weight:600;color:var(--ink)">Territory availability</span></div>
-          <div style="border-top:1px solid var(--line);padding:12px 0;display:flex;gap:14px;align-items:baseline"><span style="flex:none;font-family:ui-monospace,Menlo,monospace;font-size:9.5px;letter-spacing:.12em;color:var(--soft)">03</span><span style="font-size:13.5px;line-height:1.5;font-weight:600;color:var(--ink)">Setup requirements</span></div>
-          <div style="border-top:1px solid var(--line);padding:12px 0;display:flex;gap:14px;align-items:baseline"><span style="flex:none;font-family:ui-monospace,Menlo,monospace;font-size:9.5px;letter-spacing:.12em;color:var(--soft)">04</span><span style="font-size:13.5px;line-height:1.5;font-weight:600;color:var(--ink)">Investment structure</span></div>
-          <div style="border-top:1px solid var(--line);padding:12px 0;display:flex;gap:14px;align-items:baseline"><span style="flex:none;font-family:ui-monospace,Menlo,monospace;font-size:9.5px;letter-spacing:.12em;color:var(--soft)">05</span><span style="font-size:13.5px;line-height:1.5;font-weight:600;color:var(--ink)">Revenue and operating model</span></div>
-          <div style="border-top:1px solid var(--line);padding:12px 0;display:flex;gap:14px;align-items:baseline"><span style="flex:none;font-family:ui-monospace,Menlo,monospace;font-size:9.5px;letter-spacing:.12em;color:var(--soft)">06</span><span style="font-size:13.5px;line-height:1.5;font-weight:600;color:var(--ink)">Agreement and launch conditions</span></div>
-          <div style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;display:flex;gap:14px;align-items:baseline"><span style="flex:none;font-family:ui-monospace,Menlo,monospace;font-size:9.5px;letter-spacing:.12em;color:var(--soft)">07</span><span style="font-size:13.5px;line-height:1.5;font-weight:600;color:var(--ink)">Break-even protection eligibility</span></div>
-        </div>
-        <p style="margin:16px 0 0;font-size:11.5px;line-height:1.55;color:var(--soft)">Commercial terms, protection eligibility, performance conditions and territory rights are confirmed only during formal evaluation.</p>
-      </div>
-
     </div>
   </div>
 </section>
@@ -702,7 +657,7 @@
       <div data-screen-label="Franchise success" style="max-width:620px;margin:0 auto;background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:clamp(24px,3vw,34px)">
         <div style="font-size:13px;font-weight:650;color:var(--blue)">Expression of interest received</div>
         <div style="margin-top:14px;display:flex;align-items:center;gap:11px">
-          <span style="flex:none;width:34px;height:34px;border-radius:999px;background:var(--mint-pale);display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 12 12" style="width:14px;height:14px"><path d="M2.5 6.4 L5 8.8 L9.5 3.6" fill="none" stroke="#1E9E67" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <img src="assets/kallisto-check-badge-green.svg" alt="" aria-hidden="true" style="flex:none;width:34px;height:34px">
           <h2 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.015em;color:var(--ink)">Thank you — your interest is registered</h2>
         </div>
         <p style="margin:14px 0 0;max-width:460px;font-size:13px;line-height:1.6;color:var(--muted)">The Kallisto team will review your profile and contact you for the next stage of evaluation. Submission does not guarantee selection.</p>
@@ -734,7 +689,7 @@
   <div style="max-width:1060px;margin:0 auto;padding:0 24px;text-align:center">
     <div data-reveal="0" style="display:inline-flex;align-items:center;background:color-mix(in srgb, var(--blue) 10%, #FFFFFF);color:var(--blue);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:650">Kallisto Franchise</div>
     <h2 data-reveal="1" style="margin:14px auto 0;max-width:640px;font-size:clamp(30px,4vw,42px);line-height:1.1;font-weight:650;letter-spacing:-0.03em;color:var(--ink);text-wrap:balance">Ready to build the Kallisto ecosystem in your territory?</h2>
-    <p data-reveal="2" style="margin:14px auto 0;max-width:460px;font-size:13.5px;line-height:1.6;color:var(--soft)">Submit your interest and begin the qualification process for an approved Kallisto franchise territory.</p>
+    <p data-reveal="2" style="margin:14px auto 0;max-width:540px;font-size:13.5px;line-height:1.6;color:var(--soft)">Submit your interest and begin the qualification process for an approved Kallisto franchise territory.</p>
     <div data-reveal="2" style="margin-top:22px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
       <a href="#apply" style="display:inline-flex;align-items:center;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;transition:background .2s ease, transform .2s ease" style-hover="background:#33312B;color:#FFFFFF;transform:translateY(-1px)" style-active="transform:translateY(0) scale(.98)">Apply for Franchise</a>
       <a href="Kallisto Partners.dc.html" style="display:inline-flex;align-items:center;background:linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.45) 50%, rgba(255,255,255,.22) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;border:1px solid transparent;box-shadow:0 3px 6px rgba(0,0,0,.03), 1px 10px 10px rgba(0,0,0,.03), 2px 23px 14px rgba(0,0,0,.02), inset 0 2px 3px rgba(255,255,255,.9);color:#383A48;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;transition:background .2s ease" style-hover="background:linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.7) 50%, rgba(255,255,255,.45) 100%) padding-box, linear-gradient(0deg, #FFFFFF 0%, rgba(101,104,111,.45) 68%, rgba(255,255,255,.85) 100%) border-box;color:#383A48" style-active="transform:scale(.98)">Return to Partner Network</a>
@@ -769,7 +724,6 @@
             <a href="#operates" style="color:var(--muted)" style-hover="color:var(--blue)">What a franchise operates</a>
             <a href="#formats" style="color:var(--muted)" style-hover="color:var(--blue)">Franchise formats</a>
             <a href="#process" style="color:var(--muted)" style-hover="color:var(--blue)">Selection process</a>
-            <a href="#commercial" style="color:var(--muted)" style-hover="color:var(--blue)">Commercial information</a>
             <a href="#apply" style="color:var(--muted)" style-hover="color:var(--blue)">Application</a>
           </div>
         </div>
@@ -927,14 +881,14 @@ class Component extends DCLogic {
   };
 
   OPPS = [
-    { key: 'city', name: 'City Franchise', mark: 'var(--purple)', markR: '8px', tone: 'var(--purple-pale)', desc: 'Operate and grow Kallisto across a single approved city — the local Partner Network, customer activation and territory operations.', profile: 'Established local entrepreneur or construction business owner.' },
-    { key: 'district', name: 'District Franchise', mark: 'var(--pink)', markR: '999px', tone: 'var(--pink-pale)', desc: 'Lead activation across a district and its major towns, coordinating multiple local teams and provider categories.', profile: 'Operator able to coordinate several towns and a wider team.' },
-    { key: 'centre', name: 'Kallisto Experience Centre', mark: 'var(--blue)', markR: '4px', tone: 'var(--blue-pale)', desc: 'A physical touchpoint for customers, partners and onboarding — a local face for the Kallisto ecosystem.', profile: 'Operator with retail or commercial premises and local footfall.' },
-    { key: 'regional', name: 'Regional Operating Partner', mark: 'var(--mint)', markR: '999px', tone: 'var(--mint-pale)', desc: 'Multi-territory operations for established organisations with the capacity to run several markets.', profile: 'Established company with regional operating capacity.' }
+    { key: 'city', name: 'City Territory Partner', mark: 'var(--purple)', markR: '8px', tone: 'var(--purple-pale)', image: 'assets/territory-model-city.webp', fallback: 'assets/territory-model-city.png', alt: 'City Territory Partner model with one central Kallisto office connected to varied local project locations', desc: 'Operate Kallisto across one approved city through a dedicated Territory Office, managing the provider network, client coordination and local ecosystem operations. This model suits hands-on local operators with strong construction-market relationships and established city networks.' },
+    { key: 'district', name: 'District Territory Partner', mark: 'var(--pink)', markR: '999px', tone: 'var(--pink-pale)', image: 'assets/territory-model-district.webp', fallback: 'assets/territory-model-district.png', alt: 'District Territory Partner model with a primary Kallisto office coordinating surrounding city locations', desc: 'Operate and develop Kallisto across an approved district, coordinating multiple cities, providers and projects through a primary Territory Office and additional local touchpoints where required. This model suits established operators capable of managing distributed teams and ecosystem participants.' },
+    { key: 'multi', name: 'Multi-Territory Operating Partner', mark: 'var(--blue)', markR: '4px', tone: 'var(--blue-pale)', image: 'assets/territory-model-multi.webp', fallback: 'assets/territory-model-multi.png', alt: 'Multi-Territory Operating Partner model showing several adjoining Kallisto Territory Offices', desc: 'Operate multiple adjoining Kallisto territories through a centralized operating team, with a local Territory Office in each approved territory. This model suits organisations with proven multi-location management and the capacity to coordinate project delivery across connected markets.' },
+    { key: 'regional', name: 'Regional Operating Partner', mark: 'var(--mint)', markR: '999px', tone: 'var(--mint-pale)', image: 'assets/territory-model-regional.webp', fallback: 'assets/territory-model-regional.png', alt: 'Regional Operating Partner model with a large central hub overseeing multiple local Kallisto offices', desc: 'Develop and oversee Kallisto operations across a larger region, maintaining territory growth, operating standards and ecosystem expansion through a regional hub supported by local Territory Offices. This model suits established regional organisations with senior operational leadership and expansion capability.' }
   ];
 
   CONTENT = {
-    operates: ['Local provider acquisition and onboarding', 'Partner verification support', 'Customer and project coordination', 'Territory-level marketing and activation', 'Performance and quality monitoring'],
+    operates: ['Operate the Kallisto Territory Office', 'Provide workspace for Kallisto service providers', 'Host client meetings and project presentations', 'Coordinate projects and local site requirements', 'Connect projects with Hands, Hub, Wheels and Build', 'Grow the local provider and partner ecosystem'],
     applicants: [
       { t: 'Construction business owners', mark: 'var(--purple)', markR: '4px', tone: 'var(--purple-pale)' },
       { t: 'Builders and contractors', mark: 'var(--pink)', markR: '999px', tone: 'var(--pink-pale)' },
@@ -944,7 +898,12 @@ class Component extends DCLogic {
       { t: 'Regional business developers', mark: 'var(--pink)', markR: '4px', tone: 'var(--pink-pale)' },
       { t: 'Operators able to build a local team', mark: 'var(--mint)', markR: '4px', tone: 'var(--mint-pale)' }
     ],
-    provides: ['Brand access', 'Platform access', 'Operating workflows', 'Partner onboarding tools', 'Training', 'Marketing assets', 'Territory support', 'Performance dashboard', 'Standard operating procedures', 'Central product support'],
+    provides: [
+      { title: 'Platform & Technology', items: ['Virtual Office access', 'Territory operating dashboard', 'Project and provider systems', 'Hive Studio and AI tools'] },
+      { title: 'Operating System', items: ['Standard operating procedures', 'Provider onboarding workflows', 'Project coordination workflows', 'Performance and quality systems'] },
+      { title: 'Brand & Growth', items: ['Kallisto brand access', 'Marketing assets and campaigns', 'Territory launch support', 'Local growth playbooks'] },
+      { title: 'Central Support', items: ['Training', 'Product support', 'Territory operations support', 'Continuous platform updates'] }
+    ],
     responsibilities: ['Building the local provider network', 'Developing local partnerships', 'Maintaining service quality', 'Supporting customer activation', 'Managing the approved territory', 'Hiring and supervising the local team', 'Reporting performance', 'Protecting the Kallisto brand', 'Meeting operating standards'],
     steps: [
       { t: 'Submit interest', d: 'Share your profile, territory preference and operating background.', tone: '#E6D9C4' },
@@ -1195,14 +1154,15 @@ class Component extends DCLogic {
       packHref: 'mailto:' + c.packEmail + '?subject=' + encodeURIComponent('Kallisto Franchise Information Pack request'),
 
       opps: this.OPPS.map((o) => ({
-        name: o.name, desc: o.desc, profile: o.profile, mark: o.mark, markR: o.markR,
+        name: o.name, desc: o.desc, mark: o.mark, markR: o.markR,
         rows: o.key === s.opp ? '1fr' : '0fr',
         plus: o.key === s.opp ? 'rotate(45deg)' : 'rotate(0deg)',
         aria: o.key === s.opp ? 'true' : 'false',
         sel: () => this.setState({ opp: o.key })
       })),
       oppTone: selOpp.tone, oppMark: selOpp.mark, oppMarkR: selOpp.markR,
-      oppName: selOpp.name, oppDesc: selOpp.desc, oppProfile: selOpp.profile,
+      oppImage: selOpp.image, oppFallback: selOpp.fallback, oppAlt: selOpp.alt,
+      oppName: selOpp.name, oppDesc: selOpp.desc,
 
       showClosed: !open,
       showForm: open && s.phase === 'form',
