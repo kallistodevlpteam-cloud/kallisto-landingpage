@@ -1,0 +1,49 @@
+{
+  "rewrites": [
+    { "source": "/how-it-works", "destination": "/how-it-works/index.html" },
+    { "source": "/features", "destination": "/features/index.html" },
+    { "source": "/pricing", "destination": "/pricing/index.html" },
+    { "source": "/who-its-for", "destination": "/who-its-for/index.html" },
+    { "source": "/blog", "destination": "/blog/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/privacy", "destination": "/privacy/index.html" },
+    { "source": "/terms", "destination": "/terms/index.html" },
+    { "source": "/franchise", "destination": "/franchise/index.html" },
+    { "source": "/partners", "destination": "/partners/index.html" },
+    { "source": "/waitlist", "destination": "/waitlist/index.html" },
+    { "source": "/onboarding", "destination": "/onboarding/index.html" },
+    { "source": "/admin", "destination": "/admin/index.html" },
+    { "source": "/blog/:slug", "destination": "/blog/:slug/index.html" },
+    { "source": "/((?!assets|public|.*\\.[^/]+$).*)", "destination": "/index.html" }
+  ],
+  "redirects": [
+    { "source": "/Kallisto%20Landing.dc.html", "destination": "/", "permanent": true },
+    { "source": "/Kallisto%20Franchise.dc.html", "destination": "/franchise", "permanent": true },
+    { "source": "/Kallisto%20Partners.dc.html", "destination": "/partners", "permanent": true },
+    { "source": "/Kallisto%20Waitlist.dc.html", "destination": "/waitlist", "permanent": true },
+    { "source": "/Kallisto%20Onboarding.dc.html", "destination": "/onboarding", "permanent": true },
+    { "source": "/Kallisto%20Admin.dc.html", "destination": "/admin", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/public/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}

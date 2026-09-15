@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+Allow: /how-it-works/
+Allow: /features/
+Allow: /pricing/
+Allow: /who-its-for/
+Allow: /blog/
+Allow: /contact/
+Allow: /privacy/
+Allow: /terms/
+Allow: /franchise/
+Allow: /partners/
+Allow: /waitlist/
+Allow: /assets/
+Allow: /public/
+
+# Internal and admin files
+Disallow: /admin/
+Disallow: /Kallisto Admin.dc.html
+Disallow: /Kallisto Franchise.before-application-redesign.dc.html
+Disallow: /Kallisto Franchise.before-application-workspace.dc.html
+Disallow: /Kallisto Franchise.before-commercial-redesign.dc.html
+Disallow: /VirtualOfficePreviewCard.dc.html
+Disallow: /import_blogs.html
+Disallow: /*.dc.html
+
+# Sitemap location
+Sitemap: https://kallisto.in/sitemap.xml

@@ -1,2 +1,7 @@
-
 .env
+.env*
+*.env
+*.env.local
+.netlify
+.vercel
+.DS_Store

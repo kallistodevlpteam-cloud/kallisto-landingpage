@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Verified">
+  <g fill="#1E9E67">
+    <circle cx="12" cy="12" r="8.8"/>
+    <circle cx="20.7" cy="12" r="3"/>
+    <circle cx="20.04" cy="15.33" r="3"/>
+    <circle cx="18.15" cy="18.15" r="3"/>
+    <circle cx="15.33" cy="20.04" r="3"/>
+    <circle cx="12" cy="20.7" r="3"/>
+    <circle cx="8.67" cy="20.04" r="3"/>
+    <circle cx="5.85" cy="18.15" r="3"/>
+    <circle cx="3.96" cy="15.33" r="3"/>
+    <circle cx="3.3" cy="12" r="3"/>
+    <circle cx="3.96" cy="8.67" r="3"/>
+    <circle cx="5.85" cy="5.85" r="3"/>
+    <circle cx="8.67" cy="3.96" r="3"/>
+    <circle cx="12" cy="3.3" r="3"/>
+    <circle cx="15.33" cy="3.96" r="3"/>
+    <circle cx="18.15" cy="5.85" r="3"/>
+    <circle cx="20.04" cy="8.67" r="3"/>
+  </g>
+  <path d="M6.8 12.25 10.3 15.65 17.45 8.35" fill="none" stroke="#F7FFF9" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+

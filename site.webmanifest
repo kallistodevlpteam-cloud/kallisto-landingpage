@@ -1,0 +1,13 @@
+{
+  "name": "Kallisto",
+  "short_name": "Kallisto",
+  "description": "A connected virtual office for architects, engineers, designers and construction teams.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FCFBF8",
+  "theme_color": "#FCFBF8",
+  "icons": [
+    { "src": "android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
